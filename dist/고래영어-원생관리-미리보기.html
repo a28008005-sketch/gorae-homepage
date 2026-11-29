@@ -12601,6 +12601,17 @@ Views.resources = (function () {
     return knownSubFolders(cat).map(function (s) { return '<option value="' + U.esc(s) + '"></option>'; }).join('');
   }
 
+  // 수정 창의 분류 목록 — 기본 분류에 없는 분류(예: 센텐스빌더)에 든 자료를 고칠 때
+  // 목록 첫 칸(원서)으로 바뀌어 저장되지 않도록, 지금 분류와 이미 쓰는 분류를 함께 넣습니다.
+  function catChoices(cur) {
+    var list = Store.RESOURCE_CATEGORIES.slice();
+    Store.resources().forEach(function (x) {
+      if (x.category && list.indexOf(x.category) < 0) list.push(x.category);
+    });
+    if (cur && list.indexOf(cur) < 0) list.push(cur);
+    return list;
+  }
+
   function form(r) {
     r = r || {};
     var f = r.file && r.file.key ? r.file : null;
@@ -12621,7 +12632,7 @@ Views.resources = (function () {
     return '<div class="form-grid">' +
       '<label class="fld full">제목<input type="text" id="r-title" value="' + U.esc(r.title || '') + '" placeholder="고래 데일리 듣기"></label>' +
       '<label class="fld">분류(큰 폴더)<select id="r-cat">' +
-        UI.options(Store.RESOURCE_CATEGORIES, cat) + '</select></label>' +
+        UI.options(catChoices(cat), cat) + '</select></label>' +
       '<label class="fld">등록일<input type="date" id="r-date" value="' + U.esc(r.date || U.ymd()) + '"></label>' +
       '<label class="fld full">하위 폴더 <span class="hint" style="font-weight:400">(예: 240 · Phonics — 비워 두면 큰 폴더 바로 아래에 놓입니다)</span>' +
         '<input type="text" id="r-folder" list="r-folder-list" value="' + U.esc(r.folder || '') + '" placeholder="' +

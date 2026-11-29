@@ -94,5 +94,20 @@ const sw = await page.evaluate(() => document.documentElement.scrollWidth);
 ok(sw <= 392, '휴대폰 화면에서 옆으로 넘치지 않음 (' + sw + ')');
 await page.screenshot({ path: SHOT + '/res-folders-mobile.png', fullPage: true });
 
+// 기본 목록에 없는 분류(센텐스빌더)의 자료를 고쳐도 분류가 '원서'로 바뀌지 않아야 합니다.
+{
+  const id = await page.evaluate(() => {
+    var r = Store.saveResource({ title: '240 1권', category: '센텐스빌더', folder: '240', date: '2026-11-23', url: 'https://example.com/sb240' });
+    App.rerender(); return (r && r.id) || Store.resources().filter(function (x) { return x.title === '240 1권'; })[0].id;
+  });
+  await page.evaluate(() => { location.hash = '#/resources'; App.rerender(); });
+  await page.evaluate((id) => document.querySelector('[data-edit="' + id + '"]').click(), id);
+  await page.waitForSelector('#r-cat');
+  ok(await page.$eval('#r-cat', s => s.value) === '센텐스빌더', '수정 창 분류가 지금 분류(센텐스빌더)로 선택됨');
+  await page.click('#r-save');
+  await page.waitForTimeout(300);
+  ok(await page.evaluate((id) => Store.resource(id).category, id) === '센텐스빌더', '저장해도 분류가 센텐스빌더 그대로');
+}
+
 ok(errors.length === 0, '스크립트 오류 없음' + (errors.length ? ' ' + errors.join(' / ') : ''));
 await browser.close();
