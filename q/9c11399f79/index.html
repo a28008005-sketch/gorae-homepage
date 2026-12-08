@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>사실관계 확인 질문지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 정중한 서류 / IDEA: 변호사 사무실의 질문지 한 장 / PICTURE: 질문 카드 자체
+   COLOUR: 흰 바탕, 짙은 먹색, 녹음 버튼만 붉은색 / TYPE: Noto Sans KR / LAYOUT: 한 줄 세로, 휴대폰 우선 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#14171a);--card:light-dark(#fff,#1d2126);--ink:light-dark(#16191d,#eceae6);--sub:light-dark(#5b6168,#a3a9b0);--line:light-dark(#dcdcd6,#30353b);--rec:#d6332a;--ok:light-dark(#1f6f4a,#5ec795);--soft:light-dark(#eef2f6,#232a31)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;padding-bottom:120px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:32px 0 8px}
+h1{font-size:28px;line-height:1.25;margin:0 0 10px;text-wrap:balance}
+.lead{color:var(--sub);margin:0 0 18px}
+.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.how ol{margin:6px 0 0;padding-left:22px}.how li{margin:4px 0}
+.warn{display:none;background:#fff4d6;color:#5a4300;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-size:15px}
+.who{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:22px}
+.who label{display:block;font-weight:700;margin-bottom:6px}
+.who input{width:100%;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+</style>
+<div class="wrap">
+<header>
+  <h1>사실관계 확인 질문지</h1>
+  <p class="lead">답변서 작성에 필요한 내용을 여쭙니다. 기억나는 대로 편하게 말씀해 주시면 됩니다.</p>
+</header>
+<div class="warn" id="kakaoWarn">카카오톡 안에서 열면 녹음이 안 될 수 있어요. 오른쪽 위 <b>⋮(또는 공유 버튼) → 다른 브라우저로 열기</b>(크롬·사파리)로 열어 주세요.</div>
+<div class="how">
+  <b>답하는 방법</b>
+  <ol>
+    <li>질문마다 <b>🎙 말로 답하기</b>를 누르고 편하게 말씀하신 뒤 <b>■ 녹음 끝</b>을 누르세요.</li>
+    <li>글로 쓰셔도 되고, 녹음과 글을 같이 남기셔도 됩니다. 모르는 부분은 “모름”이라고 하시면 됩니다.</li>
+    <li>관련 사진·서류가 있으면 <b>자료 첨부</b>로 올려 주세요.</li>
+    <li>중간에 닫아도 이 기기에 저장되니, 나중에 같은 링크로 이어서 하시면 됩니다.</li>
+    <li>다 끝나면 맨 아래 <b>답변 보내기</b>를 눌러 카카오톡으로 보내 주세요.</li>
+  </ol>
+</div>
+<div class="who">
+  <label for="who">답변하시는 분 성함</label>
+  <input id="who" type="text" autocomplete="name" placeholder="성함을 적어 주세요">
+</div>
+</div>
+
+<style>
+.sec{margin:28px 0 10px;font-size:20px;line-height:1.3}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.q.done{border-color:var(--ok)}
+.qn{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.qn .tick{display:none;color:var(--ok)}.q.done .tick{display:inline}
+.qt{margin:0 0 14px;font-weight:500}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{min-height:48px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:var(--soft);font-weight:700;font-size:16px}
+.btn.rec{background:var(--rec);border-color:var(--rec);color:#fff}
+.btn.stop{background:#111;color:#fff;border-color:#111}
+.btn.small{min-height:44px;padding:8px 14px;font-weight:500;font-size:15px}
+.timer{font-variant-numeric:tabular-nums;color:var(--rec);font-weight:700;display:none;align-items:center;gap:6px}
+.timer::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--rec);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.clips{list-style:none;margin:10px 0 0;padding:0}
+.clips li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed var(--line)}
+.clips audio{flex:1 1 220px;height:40px}
+.clips .lbl{font-size:14px;color:var(--sub);white-space:nowrap}
+textarea{width:100%;min-height:84px;margin-top:12px;padding:12px 14px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);resize:vertical}
+.files{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--sub)}
+.files li{display:flex;gap:8px;align-items:center;padding:4px 0}
+.files button{border:0;background:none;color:var(--rec);min-height:36px}
+.attach{position:relative;overflow:hidden}
+.attach input{position:absolute;inset:0;opacity:0;cursor:pointer}
+</style>
+<div class="wrap" id="list"></div>
+
+<style>
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:5}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.prog{flex:1}
+.prog small{display:block;color:var(--sub);font-size:14px}
+.track{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.send{min-height:52px;padding:10px 22px;border:0;border-radius:12px;background:#16191d;color:#fff;font-weight:700;font-size:17px}
+:root[data-theme=dark] .send{background:#eceae6;color:#16191d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .send{background:#eceae6;color:#16191d}}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.modal.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.sheet h2{margin:0 0 8px;font-size:22px}
+.sheet p{margin:6px 0;color:var(--sub)}
+.sheet .row{margin-top:16px}
+.sheet .btn{flex:1 1 200px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:15px;display:none;z-index:10;max-width:90vw}
+</style>
+<div class="bar"><div class="in">
+  <div class="prog"><small id="progTxt">0 / 0 답변</small><div class="track"><i id="progBar"></i></div></div>
+  <button class="send" id="sendBtn" type="button">답변 보내기</button>
+</div></div>
+
+<div class="modal" id="modal"><div class="sheet">
+  <h2 id="mTitle">답변 보내기</h2>
+  <p id="mBody">녹음과 글을 파일 하나로 묶고 있어요…</p>
+  <div class="row" id="mBtns"></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const Q = [
+ {s:"1. 용성산업 거래", id:"1", t:"2026. 6. 30. 소외 용성산업에 Y지주대 2,700개를 판매한 경위를 말씀해 주세요."},
+ {id:"1-1", t:"박영규 님은 오산시에 거주하면서 엘지이노텍 주식회사에 근무해 오셨나요? 실제 근무지를 알려 주세요."},
+ {id:"1-2", t:"박혜지 님은 주민등록상 주소지가 망인의 최후 주소지(구미)였지만, 실제로는 서울에 살며 직장생활을 하다가 2026년에 혼인해 지금 주소지에서 남편과 생활해 왔나요? 주민등록 주소, 실제 거주지·직업, 결혼 시기를 알려 주세요."},
+ {id:"1-3", t:"망인은 대림농자재를 직원 3명을 두고 운영했나요? 직원 수와 관계(사촌동생인지 등)를 알려 주세요. 피고들은 영업 업무를 전혀 몰랐고 사후 수습 방법을 몰라 당황했던 상황이었는지, 당시 상황을 구체적으로 설명해 주세요."},
+ {id:"1-4", t:"용성산업이 망인과 오래 거래한 거래처라며 창고의 Y지주대 2,700개를 급하게 팔아 달라고 요청한 경위와, 판매하게 된 구체적인 사정을 자세히 말씀해 주세요."},
+ {id:"1-5", t:"용성산업이 현금 4,320,000원을 지급한 경위와, 현금으로 거래하게 된 이유를 설명해 주세요."},
+ {id:"1-6", t:"현금을 받은 뒤 쓰지 않고 보관하다가 2026. 7. 28. 망인 계좌에 입금한 경위를 말씀해 주세요. 바로 계좌에 넣지 않고 보관한 이유와, 임의로 쓰지 않은 이유도 함께 설명해 주세요."},
+ {id:"1-7", t:"용성산업이 무엇을 요청해서 판매하게 되었는지 솔직하고 구체적으로 말씀해 주세요."},
+ {id:"1-8", t:"원고 측 직원들의 반복적인 전화와 겁박으로 느끼셨던 상황, 화물차량 분실 신고, 창고 농자재가 줄어든 정황 등을 설명해 주세요."},
+ {s:"2. 사망신고 · 상속재산 조회", id:"2", t:"2026. 7. 1. 사망신고와 함께 상속재산 조회를 신청하셨습니다. 7. 1. 사망신고 전까지 있었던 일, 조회 방법을 알게 된 경위, 법적 상담을 받은 경위를 말씀해 주세요."},
+ {id:"2-1", t:"2026. 7. 9. 농협 대출채무를 갚고, 7. 10. 아파트 잔금을 망인 계좌에 입금할 당시, 재산과 빚을 아직 파악하지 못해 상속 여부를 정하지 못하고 조회 결과를 기다리던 상황이었나요? 실제 상황을 자세히 말씀해 주세요."},
+ {id:"2-2", t:"아파트 매매계약 사실을 어떻게 알게 되셨나요? (매수인·중개인 연락, 유품 정리 중 계약서 발견 등) 그때 상속 여부를 정한 상태였는지, 원고나 금융채권자에게 연락이 왔었는지, 빚을 어느 정도 알고 계셨는지 설명해 주세요."},
+ {id:"2-3", t:"아파트 잔금으로 대출채무를 갚고 남은 돈을 망인 계좌에 보관하게 된 경위와, 법무사가 어떻게 안내했는지 말씀해 주세요."},
+ {id:"2-4", t:"아파트 잔금은 망인 계좌에 넣으면서, 2026. 6. 30. Y지주대 판매대금 432만 원은 그때 넣지 않은 이유를 자세히 말씀해 주세요. (현금으로 받은 이유, 세금계산서 없는 거래였는지, 깜빡 잊으셨는지 등)"},
+ {id:"2-5", t:"아파트를 비워 준 과정(박미숙)과 망인의 가구·짐을 어떻게 처리하셨는지 말씀해 주세요. 버리거나 중고로 판 물건이 있다면 알려 주세요."},
+ {id:"2-6", t:"화물차량 도난 신고를 하셨나요? 창고 자재가 없어진 시점과 경찰 신고 여부, 현금을 받은 뒤 어떻게 보관하셨는지(봉투에 따로 보관했는지, 본인 계좌에 넣었다 뺐는지) 알려 주세요."},
+ {id:"2-7", t:"본인 계좌에 432만 원이 입금되거나 인출된 내역이 있나요?"},
+ {s:"3. 한정승인 준비", id:"3", t:"2026년 7월 중순 이후 망인의 빚과 재산의 윤곽이 드러나기 시작한 시점, 한정승인(박영규)과 상속포기(박혜지)를 결정한 시점, 서류를 준비한 경위를 말씀해 주세요."},
+ {id:"3-1", t:"2026. 7. 28. Y지주대 판매대금 432만 원을 현금으로 보관 중이라고 법무사에게 알리셨고, 법무사가 망인 계좌에 입금하라고 안내했나요?"},
+ {id:"3-2", t:"상속 신청서에 적은 재산과 빚을 어떻게 확인하셨나요? (사실조회 등) 법무사가 작성한 서류 내용을 어느 정도 알고 계셨는지 말씀해 주세요."},
+ {id:"3-3", t:"2026. 8. 30. 신청서를 접수하셨나요? 접수 뒤 새로 밝혀진 빚과 1·2차 정정신청 내용, 2026. 11. 9. 수리되기까지의 경위를 알려 주세요."},
+ {id:"3-4", t:"그 사이 원고의 내용증명이나 전화가 언제 왔고 어떻게 대응하셨나요? 다른 거래처의 독촉이 있었는지, 빚을 갚거나 돈을 받은 일이 있었는지도 말씀해 주세요."},
+ {s:"4. 가압류 · 지급명령 이후", id:"4", t:"2026. 11. 9. 한정승인이 수리된 뒤 원고가 채권·부동산 가압류와 지급명령을 신청한 사실을 법무사에게 알렸을 때, 법무사가 어떻게 설명하고 어떤 조치를 했는지 말씀해 주세요."},
+ {id:"4-1", t:"재산을 빠뜨린 것이 아니라 망인 계좌에 보관되어 있었고, 잔고를 신고하면서 Y지주대 판매대금과 아파트 잔금이 들어온 경위를 따로 적지 않아 원고가 오해했을 가능성이 있는지 설명해 주세요."}
+];
+
+const DB_NAME = "fact-survey-v1";
+let idb = null;
+const state = {};   // id -> {text, clips:[{k,blob,type,sec}], files:[{k,name,blob}]}
+Q.forEach(q => state[q.id] = {text:"", clips:[], files:[]});
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => { s = Math.round(s); return Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); };
+const toast = m => { const t = $("#toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 2600); };
+
+if (/KAKAOTALK/i.test(navigator.userAgent)) $("#kakaoWarn").style.display = "block";
+
+/* ---------- 저장 (IndexedDB) ---------- */
+function openDB(){
+  return new Promise(res => {
+    try {
+      const r = indexedDB.open(DB_NAME, 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("kv");
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => res(null);
+    } catch(e){ res(null); }
+  });
+}
+function put(key, val){
+  if (!idb) return;
+  try { idb.transaction("kv","readwrite").objectStore("kv").put(val, key); } catch(e){}
+}
+function getAll(){
+  return new Promise(res => {
+    if (!idb) return res({});
+    try {
+      const out = {}, st = idb.transaction("kv").objectStore("kv"), c = st.openCursor();
+      c.onsuccess = () => { const cur = c.result; if (cur){ out[cur.key] = cur.value; cur.continue(); } else res(out); };
+      c.onerror = () => res({});
+    } catch(e){ res({}); }
+  });
+}
+const saveQ = id => put("q:" + id, state[id]);
+
+/* ---------- 화면 ---------- */
+function render(){
+  $("#list").innerHTML = Q.map(q =>
+    (q.s ? '<h2 class="sec">' + esc(q.s) + '</h2>' : '') +
+    '<section class="q" id="q' + q.id + '">' +
+      '<div class="qn">질문 ' + q.id + ' <span class="tick">✓ 답변함</span></div>' +
+      '<p class="qt">' + esc(q.t) + '</p>' +
+      '<div class="row">' +
+        '<button class="btn rec" type="button" data-rec="' + q.id + '">🎙 말로 답하기</button>' +
+        '<span class="timer" data-timer="' + q.id + '">0:00</span>' +
+        '<label class="btn small attach">📎 자료 첨부<input type="file" multiple accept="image/*,application/pdf" data-file="' + q.id + '"></label>' +
+      '</div>' +
+      '<ul class="clips" data-clips="' + q.id + '"></ul>' +
+      '<ul class="files" data-files="' + q.id + '"></ul>' +
+      '<textarea data-text="' + q.id + '" placeholder="글로 적으셔도 됩니다 (선택)"></textarea>' +
+    '</section>').join("");
+  Q.forEach(q => { $('[data-text="' + q.id + '"]').value = state[q.id].text; drawClips(q.id); drawFiles(q.id); });
+  progress();
+}
+function drawClips(id){
+  const ul = $('[data-clips="' + id + '"]');
+  ul.innerHTML = state[id].clips.map((c, i) =>
+    '<li><span class="lbl">녹음 ' + (i+1) + ' · ' + fmt(c.sec) + '</span><audio controls preload="metadata" data-a="' + c.k + '"></audio>' +
+    '<button class="btn small" type="button" data-del="' + id + '|' + c.k + '">지우기</button></li>').join("");
+  state[id].clips.forEach(c => { const a = ul.querySelector('[data-a="' + c.k + '"]'); if (a){ if (!c.url) c.url = URL.createObjectURL(c.blob); a.src = c.url; } });
+}
+function drawFiles(id){
+  $('[data-files="' + id + '"]').innerHTML = state[id].files.map(f =>
+    '<li>📄 ' + esc(f.name) + ' <button type="button" data-fdel="' + id + '|' + f.k + '">삭제</button></li>').join("");
+}
+function answered(id){ const s = state[id]; return s.text.trim() || s.clips.length || s.files.length; }
+function progress(){
+  let n = 0;
+  Q.forEach(q => { const on = !!answered(q.id); if (on) n++; const el = $("#q" + q.id); if (el) el.classList.toggle("done", on); });
+  $("#progTxt").textContent = n + " / " + Q.length + " 답변";
+  $("#progBar").style.width = (n / Q.length * 100) + "%";
+}
+
+/* ---------- 녹음 ---------- */
+let rec = null;
+function pickType(){
+  const list = ["audio/webm;codecs=opus","audio/mp4","audio/webm","audio/ogg;codecs=opus"];
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return "";
+  for (const t of list) if (MediaRecorder.isTypeSupported(t)) return t;
+  return "";
+}
+async function startRec(id){
+  if (rec) { if (rec.id === id) return stopRec(); stopRec(); }
+  if (!navigator.mediaDevices || !window.MediaRecorder){
+    sheet("녹음을 쓸 수 없어요", "이 화면에서는 녹음이 지원되지 않아요. 크롬(안드로이드)이나 사파리(아이폰)로 링크를 열어 주세요. 글로 적어 주셔도 됩니다.", [["확인", close]]);
+    return;
+  }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({audio:true}); }
+  catch(e){
+    sheet("마이크를 켤 수 없어요", "마이크 사용을 ‘허용’해 주셔야 녹음이 돼요. 주소창 옆 자물쇠(또는 설정)에서 마이크를 허용한 뒤 다시 눌러 주세요. 카카오톡 안에서 여셨다면 다른 브라우저로 열어 주세요.", [["확인", close]]);
+    return;
+  }
+  const type = pickType();
+  let mr;
+  try { mr = type ? new MediaRecorder(stream, {mimeType:type, audioBitsPerSecond:48000}) : new MediaRecorder(stream); }
+  catch(e){ mr = new MediaRecorder(stream); }
+  const chunks = [], t0 = Date.now();
+  mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  mr.onstop = () => {
+    stream.getTracks().forEach(t => t.stop());
+    const blob = new Blob(chunks, {type: mr.mimeType || type || "audio/webm"});
+    const sec = (Date.now() - t0) / 1000;
+    if (blob.size > 0 && sec > 0.8){
+      state[id].clips.push({k: Date.now().toString(36), blob, type: blob.type, sec});
+      saveQ(id); drawClips(id); progress(); toast("녹음이 저장됐어요");
+    }
+  };
+  mr.start(1000);
+  const btn = $('[data-rec="' + id + '"]'), tm = $('[data-timer="' + id + '"]');
+  btn.textContent = "■ 녹음 끝"; btn.classList.replace("rec","stop");
+  tm.style.display = "inline-flex"; tm.textContent = "0:00";
+  rec = {id, mr, iv: setInterval(() => tm.textContent = fmt((Date.now() - t0) / 1000), 500)};
+}
+function stopRec(){
+  if (!rec) return;
+  const {id, mr, iv} = rec; rec = null;
+  clearInterval(iv);
+  try { mr.stop(); } catch(e){}
+  const btn = $('[data-rec="' + id + '"]');
+  btn.textContent = "🎙 말로 답하기"; btn.classList.replace("stop","rec");
+  $('[data-timer="' + id + '"]').style.display = "none";
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click", e => {
+  const r = e.target.closest("[data-rec]"); if (r) return startRec(r.dataset.rec);
+  const d = e.target.closest("[data-del]");
+  if (d){
+    const [id, k] = d.dataset.del.split("|");
+    sheet("녹음을 지울까요?", "지운 녹음은 되살릴 수 없어요.", [["지우기", () => {
+      state[id].clips = state[id].clips.filter(c => c.k !== k); saveQ(id); drawClips(id); progress(); close();
+    }], ["취소", close]]);
+    return;
+  }
+  const f = e.target.closest("[data-fdel]");
+  if (f){ const [id, k] = f.dataset.fdel.split("|"); state[id].files = state[id].files.filter(x => x.k !== k); saveQ(id); drawFiles(id); progress(); }
+});
+document.addEventListener("input", e => {
+  const id = e.target.dataset.text;
+  if (id){ state[id].text = e.target.value; clearTimeout(state[id].h); state[id].h = setTimeout(() => { const {h, ...rest} = state[id]; put("q:" + id, rest); progress(); }, 400); }
+  if (e.target.id === "who") put("who", e.target.value);
+});
+document.addEventListener("change", e => {
+  const id = e.target.dataset.file; if (!id) return;
+  Array.from(e.target.files || []).forEach((file, i) => state[id].files.push({k: Date.now().toString(36) + i, name: file.name, blob: file}));
+  e.target.value = ""; saveQ(id); drawFiles(id); progress();
+});
+
+/* ---------- 안내창 ---------- */
+function sheet(title, body, btns){
+  $("#mTitle").textContent = title; $("#mBody").textContent = body;
+  const box = $("#mBtns"); box.innerHTML = "";
+  btns.forEach(([label, fn], i) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn"; if (i === 0) b.classList.add("rec"); b.textContent = label; b.onclick = fn; box.appendChild(b); });
+  $("#modal").classList.add("on");
+}
+function close(){ $("#modal").classList.remove("on"); }
+
+
+/* ---------- 간단한 ZIP 만들기 (압축 없음, 외부 라이브러리 없음) ---------- */
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function MiniZip(){ this.items = []; }
+MiniZip.prototype.file = function(name, data){ this.items.push({name, data}); };
+MiniZip.prototype.generate = async function(){
+  const enc = new TextEncoder(), parts = [], central = [];
+  let off = 0;
+  const d = new Date(), dt = ((d.getFullYear()-1980) << 9) | ((d.getMonth()+1) << 5) | d.getDate(), tm = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  for (const it of this.items){
+    const nb = enc.encode(it.name);
+    const body = typeof it.data === "string" ? enc.encode(it.data) : new Uint8Array(await it.data.arrayBuffer());
+    const crc = crc32(body), sz = body.length;
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, tm, true); h.setUint16(12, dt, true); h.setUint32(14, crc, true); h.setUint32(18, sz, true); h.setUint32(22, sz, true);
+    h.setUint16(26, nb.length, true); h.setUint16(28, 0, true);
+    parts.push(h, nb, body);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, tm, true); c.setUint16(14, dt, true); c.setUint32(16, crc, true); c.setUint32(20, sz, true); c.setUint32(24, sz, true);
+    c.setUint16(28, nb.length, true); c.setUint32(42, off, true);
+    central.push(c, nb);
+    off += 30 + nb.length + sz;
+  }
+  const csize = central.reduce((a, x) => a + x.byteLength, 0);
+  const e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, this.items.length, true); e.setUint16(10, this.items.length, true);
+  e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...central, e], {type:"application/zip"});
+};
+
+/* ---------- 보내기 ---------- */
+const ext = t => /mp4|m4a|aac/.test(t) ? "m4a" : /ogg/.test(t) ? "ogg" : "webm";
+const stamp = () => { const d = new Date(), p = n => String(n).padStart(2,"0"); return d.getFullYear() + p(d.getMonth()+1) + p(d.getDate()) + "_" + p(d.getHours()) + p(d.getMinutes()); };
+
+async function buildZip(){
+  const who = $("#who").value.trim() || "답변자";
+  const zip = new MiniZip();
+  const now = new Date().toLocaleString("ko-KR");
+  let txt = "사실관계 확인 질문지 답변\n답변자: " + who + "\n작성: " + now + "\n\n";
+  let html = '<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(who) + ' 답변</title>' +
+    '<style>body{font:16px/1.6 sans-serif;max-width:760px;margin:24px auto;padding:0 16px}section{border-top:1px solid #ccc;padding:12px 0}h2{font-size:15px;color:#555;margin:0}p.q{font-weight:600}pre{white-space:pre-wrap;background:#f5f5f2;padding:10px;border-radius:8px}audio{width:100%;margin:4px 0}</style>' +
+    '<h1>' + esc(who) + ' 답변</h1><p>작성: ' + esc(now) + '</p>';
+  Q.forEach(q => {
+    const s = state[q.id], tag = "질문" + q.id;
+    txt += "■ 질문 " + q.id + "\n" + q.t + "\n";
+    html += '<section><h2>질문 ' + esc(q.id) + '</h2><p class="q">' + esc(q.t) + '</p>';
+    if (!answered(q.id)){ txt += "  (답변 없음)\n\n"; html += '<p>(답변 없음)</p></section>'; return; }
+    if (s.text.trim()){ txt += "  [글 답변]\n  " + s.text.trim().replace(/\n/g, "\n  ") + "\n"; html += '<pre>' + esc(s.text.trim()) + '</pre>'; }
+    s.clips.forEach((c, i) => {
+      const name = "녹음/" + tag + "_녹음" + (i+1) + "." + ext(c.type);
+      zip.file(name, c.blob);
+      txt += "  [녹음] " + name + " (" + fmt(c.sec) + ")\n";
+      html += '<div>녹음 ' + (i+1) + ' (' + fmt(c.sec) + ')</div><audio controls src="' + esc(name) + '"></audio>';
+    });
+    s.files.forEach((f, i) => {
+      const name = "첨부/" + tag + "_" + (i+1) + "_" + f.name.replace(/[\\/:*?"<>|]/g, "_");
+      zip.file(name, f.blob);
+      txt += "  [첨부] " + name + "\n";
+      html += '<div>📎 <a href="' + esc(name) + '">' + esc(f.name) + '</a></div>';
+    });
+    txt += "\n"; html += '</section>';
+  });
+  zip.file("답변_정리.txt", txt);
+  zip.file("답변_보기.html", html);
+  const blob = await zip.generate();
+  return new File([blob], who + "_답변_" + stamp() + ".zip", {type:"application/zip"});
+}
+
+async function send(){
+  if (rec) stopRec();
+  const n = Q.filter(q => answered(q.id)).length;
+  if (!n){ sheet("아직 답변이 없어요", "질문에 녹음이나 글로 답하신 뒤 보내 주세요.", [["확인", close]]); return; }
+  sheet("답변 보내기", "녹음과 글을 파일 하나로 묶고 있어요…", []);
+  await new Promise(r => setTimeout(r, 400));   // 마지막 녹음 저장 대기
+  let file;
+  try { file = await buildZip(); }
+  catch(e){ sheet("파일을 만들지 못했어요", "다시 한 번 눌러 주세요. 계속 안 되면 링크를 보내 준 분께 알려 주세요.", [["확인", close]]); return; }
+  const mb = (file.size / 1048576).toFixed(1);
+  const left = Q.length - n;
+  const msg = n + "개 질문에 답하셨어요" + (left ? " (남은 질문 " + left + "개)" : "") + ". 파일 크기 " + mb + "MB.\n‘카카오톡으로 보내기’를 누르고 링크를 보내 준 분을 골라 주세요.";
+  const canShare = navigator.canShare && navigator.canShare({files:[file]});
+  const dl = () => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    sheet("파일을 저장했어요", "‘" + file.name + "’ 파일이 다운로드 폴더에 저장됐어요. 카카오톡 채팅방에서 + → 파일로 이 파일을 보내 주세요.", [["확인", close]]);
+  };
+  const share = async () => {
+    try { await navigator.share({files:[file], title:"질문지 답변", text:"질문지 답변 보내드립니다."}); close(); toast("보내기 화면을 열었어요"); }
+    catch(e){ if (e && e.name === "AbortError") return; dl(); }
+  };
+  sheet("답변 보내기", msg, canShare ? [["카카오톡으로 보내기", share], ["파일로 저장", dl], ["닫기", close]] : [["파일로 저장", dl], ["닫기", close]]);
+}
+$("#sendBtn").addEventListener("click", send);
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal") close(); });
+
+/* ---------- 시작 ---------- */
+(async () => {
+  idb = await openDB();
+  const all = await getAll();
+  Q.forEach(q => { const v = all["q:" + q.id]; if (v) state[q.id] = {text: v.text || "", clips: (v.clips || []).map(c => ({k:c.k, blob:c.blob, type:c.type, sec:c.sec})), files: v.files || []}; });
+  if (all.who) $("#who").value = all.who;
+  render();
+})();
+render();
+}
+</script>
+</body>
+</html>
