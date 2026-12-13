@@ -1049,3 +1049,13 @@ tr.s-warn .bd-name{border-left-color:var(--warn)} tr.s-urgent .bd-name{border-le
 .tl-label .teacher-pick .hint{display:none}
 .tl-label .teacher-pick .chip{padding:2px 9px;font-size:11.5px}
 .tl-empty .tl-main{display:flex;align-items:center}
+
+/* 말하기 숙제 (웨일리 스피킹) */
+.sp-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.sp-row:last-child{border-bottom:0}
+.sp-who{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:2px}
+.sp-who b{font-size:15px}
+.sp-who span{font-size:12.5px;color:var(--muted,#6b7280)}
+.sp-score{flex:0 0 64px;text-align:center}
+.sp-meta{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 240px}
+.sp-act{display:flex;gap:6px;flex-wrap:wrap}
