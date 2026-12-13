@@ -1,0 +1,88 @@
+/* ===== 슈퍼노바 — 활동 화면(학생·선생님 공통) + 학생 태블릿 화면 ===== */
+.sn-act .en,.snk-app .en{font-family:inherit}
+.sn-q{background:#fff;border:1px solid #dbe2ea;border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.sn-qe{font-size:19px;line-height:2.1}
+.sn-no{color:#6b7a89;font-size:14px;margin-right:2px}
+.sn-hint{color:#5b6b7b;font-size:14px;line-height:1.6}
+.sn-choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.sn-ch{border:2px solid #dbe2ea;background:#f6f8fb;border-radius:10px;padding:8px 14px;font-size:16px;min-height:44px;cursor:pointer}
+.sn-ch.on,.sn-opt button.on{background:#003C70;border-color:#003C70;color:#fff}
+.sn-opt{display:inline-flex;gap:4px;margin:0 3px;vertical-align:middle}
+.sn-opt button{border:2px solid #dbe2ea;background:#f6f8fb;border-radius:9px;padding:2px 12px;font-size:17px;min-height:40px;cursor:pointer}
+.sn-bl{border:0;border-bottom:2px solid #003C70;background:#eef4fa;border-radius:6px 6px 0 0;padding:3px 6px;font-size:18px;text-align:center;margin:0 2px}
+.sn-line{min-height:52px;border:2px dashed #c9d3de;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sn-tiles{display:flex;flex-wrap:wrap;gap:8px}
+.sn-tile{border:1px solid #c9d3de;background:#f6f8fb;border-radius:10px;padding:7px 12px;font-size:17px;min-height:44px;cursor:pointer}
+.sn-line .sn-tile{background:#e6eef7;border-color:#003C70}
+.sn-tile.used{opacity:.25}
+.sn-w{display:inline}
+.sn-gap{display:inline-block;width:16px;height:30px;vertical-align:middle;border:0;background:transparent;cursor:pointer;position:relative;border-radius:4px}
+.sn-gap:hover{background:#eef4fa}
+.sn-gap.on::after{content:'/';position:absolute;left:3px;top:-2px;color:#d29b00;font-weight:900;font-size:22px}
+.sn-chunk{display:inline-flex;flex-direction:column;gap:2px;margin:4px 6px 4px 0;padding:6px 8px;background:#f6f8fb;border-radius:10px;vertical-align:top}
+.sn-sel{font-size:15px;padding:6px;border-radius:8px;border:1px solid #c9d3de;max-width:240px}
+.sn-map{margin-top:6px;width:100%;max-width:520px;padding:10px;border:1px solid #c9d3de;border-radius:10px;font-size:16px}
+.sn-res{display:flex;align-items:baseline;gap:14px;padding:18px 20px;border-radius:16px;background:#e9f6ef;margin-bottom:14px}
+.sn-res.low{background:#fdecec}
+.sn-res b{font-size:40px;color:#0f8a4b}.sn-res.low b{color:#c23b3b}
+.sn-h4{margin:14px 0 8px}
+.sn-wrong{background:#fff;border:1px solid #f0d4d4;border-radius:12px;padding:10px 14px;margin-bottom:8px;line-height:1.6}
+.sn-mine{color:#c23b3b}.sn-ans{color:#0f8a4b;font-weight:700}
+/* 학생 태블릿 화면 */
+.snk-body{background:#eef2f7;margin:0}
+.snk-app{min-height:100vh;display:flex;flex-direction:column}
+.snk-top{display:flex;align-items:center;gap:14px;background:#003C70;color:#fff;padding:10px 18px}
+.snk-logo{height:44px;width:auto;background:#fff;border-radius:10px;padding:4px 10px}
+.snk-title{font-weight:900;font-size:20px;flex:1}.snk-title small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.snk-gear{background:transparent;border:0;color:#fff;font-size:24px;width:44px;height:44px;cursor:pointer}
+.snk-main{flex:1;padding:20px clamp(12px,3vw,32px);max-width:1100px;width:100%;margin:0 auto;box-sizing:border-box}
+.snk-status{text-align:center;color:#6b7a89;font-size:12px;padding:6px}
+.snk-pad-wrap{max-width:420px;margin:20px auto;text-align:center}
+.snk-pad-wrap h2{margin:0 0 6px;font-size:26px}
+.snk-dots{display:flex;gap:12px;justify-content:center;margin:18px 0 6px}
+.snk-dot{width:52px;height:60px;border-radius:12px;background:#fff;border:2px solid #c9d3de;display:grid;place-items:center;font-size:22px;color:#003C70}
+.snk-dot.on{border-color:#003C70}
+.snk-msg{color:#c23b3b;min-height:1.4em}
+.snk-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.snk-key{height:68px;font-size:28px;font-weight:700;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 3px #0002;cursor:pointer}
+.snk-names{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.snk-name{font-size:20px;padding:14px 22px}
+.snk-home h2{margin:4px 0 16px}
+.snk-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.snk-book{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px #0001}
+.snk-book-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--c);padding-bottom:6px;margin-bottom:10px}
+.snk-book-h b{font-size:20px;color:var(--c)}.snk-book-h span{font-size:13px;color:#6b7a89}
+.snk-unit{font-weight:700;margin-bottom:4px}
+.snk-steps{display:grid;gap:8px;margin-top:10px}
+.snk-step{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:12px 14px;border:2px solid #c9d3de;background:#fff;font-size:16px;cursor:pointer;min-height:52px}
+.snk-step.todo{border-color:#003C70;background:#eef4fa}
+.snk-step.done{border-color:#9bd3b4;background:#e9f6ef}.snk-step.done span{color:#0f8a4b;font-weight:700}
+.snk-step.low span,.snk-step.retry span{color:#c23b3b;font-weight:700}
+.snk-step.retry{border-color:#f0b4b4;background:#fdecec}
+.snk-done{margin-top:10px;color:#0f8a4b;font-weight:700}
+.snk-foot{margin-top:20px;text-align:center}
+.snk-act-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.snk-act-h b{display:block;font-size:20px}.snk-act-h span{color:#6b7a89;font-size:14px}
+.snk-submit{text-align:center;margin:18px 0 40px}
+.btn.lg{font-size:18px;padding:14px 34px}
+.snk-self{display:grid;gap:8px;margin:8px 0}
+.snk-self label{background:#fff;border-radius:10px;padding:10px;border:1px solid #dbe2ea}
+/* 선생님 화면 */
+.sn-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px}
+.sn-mode{display:grid;gap:6px}
+.sn-grid{width:100%;border-collapse:collapse;font-size:13px}
+.sn-grid th,.sn-grid td{border-bottom:1px solid #e3e8ee;padding:7px 8px;text-align:left;vertical-align:top}
+.sn-cell{display:flex;flex-wrap:wrap;gap:3px}
+.sn-dot{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 5px;font-size:12px;background:#eef1f5;color:#6b7a89}
+.sn-dot.ok{background:#e1f3e9;color:#0f8a4b}.sn-dot.low{background:#fbe3e3;color:#c23b3b}.sn-dot.re{background:#fff2cc;color:#8a6a00}
+.sn-flag{font-size:12px;border-radius:6px;padding:1px 6px;background:#fbe3e3;color:#c23b3b;margin-left:4px}
+.sn-flag.gray{background:#eef1f5;color:#6b7a89}
+.sn-pres{position:fixed;inset:0;background:#003C70;color:#fff;z-index:90;display:flex;flex-direction:column;padding:24px clamp(16px,5vw,70px)}
+.sn-pres .pe{font-size:clamp(28px,4.4vw,60px);line-height:1.35;font-weight:700}
+.sn-pres .pe i{font-style:normal;color:#F5B700;padding:0 8px}
+.sn-pres .pk{font-size:clamp(20px,2.6vw,34px);color:#cfe0f2;min-height:1.4em}
+.sn-pres .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.sn-pres .ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.sn-pres .ctl button{background:#ffffff22;border:1px solid #ffffff66;color:#fff;border-radius:12px;padding:10px 18px;font-size:17px;min-height:50px;cursor:pointer}
+.sn-pres .ctl button.g{background:#F5B700;color:#003C70;font-weight:800}
+@media print{.sn-noprint{display:none!important}}

@@ -16,7 +16,7 @@ const path = require('path');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
-const PAGES = ['index.html', 'checkin.html'];
+const PAGES = ['index.html', 'checkin.html', 'supernova.html'];
 const check = process.argv.includes('--check');
 let stale = 0;
 

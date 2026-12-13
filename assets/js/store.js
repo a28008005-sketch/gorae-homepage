@@ -77,7 +77,10 @@ var Store = (function () {
     grades: [],       // 시험 성적 (본사 성적 목록에서 가져온 기록)
     counsels: [],     // 학생별 상담 이력 (후속 상담으로 이어집니다)
     points: [],       // 고래 포인트 — 보카 앱 적립(워커가 넣음)과 원장님 사용·적립 한 줄씩
-    boards: []        // 학습 현황판 — 학생 1명당 1줄 (웨일 프로그램·본사 교재·보유 교재·주간 숙제)
+    boards: [],       // 학습 현황판 — 학생 1명당 1줄 (웨일 프로그램·본사 교재·보유 교재·주간 숙제)
+    snContents: [],   // 슈퍼노바 교재 자료 (레벨 1개 = 1줄, 원장님이 파일로 한 번 불러옴)
+    snPlans: [],      // 슈퍼노바 운영 계획 — 반별(수업 방식 A/B/C·단체 배정), 학생별(개별 시작 유닛)
+    snWorks: []       // 슈퍼노바 학생 풀이 결과 — 활동 1번 = 1줄
   };
 
   var data = null;
@@ -92,7 +95,8 @@ var Store = (function () {
     vocab: 'vocabLogs', book: 'books', loan: 'loans',
     resource: 'resources', news: 'newsItems', newsprog: 'newsProgress',
     grade: 'grades', counsel: 'counsels', point: 'points',
-    board: 'boards'
+    board: 'boards',
+    sncontent: 'snContents', snplan: 'snPlans', snwork: 'snWorks'
   };
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -347,6 +351,7 @@ var Store = (function () {
     kill(d.grades, 'grade', function (g) { return g.studentId === id; });
     kill(d.counsels, 'counsel', function (c) { return c.studentId === id; });
     kill(d.boards, 'board', function (b) { return b.studentId === id; });
+    kill(d.snWorks || [], 'snwork', function (w) { return w.studentId === id; });
     save(changed);
   }
   /** 특정 요일에 수업이 있는 등록생 */
@@ -1539,6 +1544,45 @@ var Store = (function () {
     return rec;
   }
 
+
+  /* ---------- 슈퍼노바 (교재 자료 · 운영 계획 · 풀이 결과) ---------- */
+  function snList(name) { var d = get(); if (!d[name]) d[name] = []; return d[name]; }
+  function snFind(name, id) {
+    var list = snList(name);
+    for (var i = 0; i < list.length; i++) if (list[i].id === id && !list[i].deleted) return list[i];
+    return null;
+  }
+  function snUpsert(name, kind, rec) {
+    var list = snList(name), found = null;
+    for (var i = 0; i < list.length; i++) if (list[i].id === rec.id) { found = list[i]; break; }
+    if (found && found !== rec) { Object.keys(found).forEach(function (k) { delete found[k]; }); Object.assign(found, rec); rec = found; }
+    if (!found) list.push(rec);
+    if (rec.deleted) delete rec.deleted;
+    stamp(rec);
+    save({ kind: kind, id: rec.id });
+    return rec;
+  }
+  function snContent(id) { return snFind('snContents', id); }
+  function saveSnContent(rec) { return snUpsert('snContents', 'sncontent', rec); }
+  function snPlan(id) { return snFind('snPlans', id); }
+  function saveSnPlan(rec) { return snUpsert('snPlans', 'snplan', rec); }
+  /** opts: studentId, book, unit, step */
+  function snWorks(opts) {
+    opts = opts || {};
+    return alive(snList('snWorks')).filter(function (w) {
+      if (opts.studentId && w.studentId !== opts.studentId) return false;
+      if (opts.book && w.book !== opts.book) return false;
+      if (opts.unit && w.unit !== opts.unit) return false;
+      if (opts.step && w.step !== opts.step) return false;
+      return true;
+    }).sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); });
+  }
+  function snWork(id) { return snFind('snWorks', id); }
+  function saveSnWork(rec) {
+    if (!rec.id) rec.id = U.uid('snw');
+    return snUpsert('snWorks', 'snwork', rec);
+  }
+
   /* ---------- 백업 / 복원 ---------- */
   function exportJson() { return JSON.stringify(get(), null, 2); }
   function importJson(text) {
@@ -1671,6 +1715,8 @@ var Store = (function () {
     exportJson: exportJson, importJson: importJson, resetAll: resetAll, saveAcademy: saveAcademy,
     markOnce: markOnce,
     board: board, saveBoard: saveBoard,
+    snContent: snContent, saveSnContent: saveSnContent, snPlan: snPlan, saveSnPlan: saveSnPlan,
+    snWorks: snWorks, snWork: snWork, saveSnWork: saveSnWork,
     migratePatrols: migratePatrols, migrateSite: migrateSite,
     migrateAttitudes: migrateAttitudes
   };
