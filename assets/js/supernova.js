@@ -33,6 +33,7 @@ var SN = (function () {
     spell:  { short: '철자', name: '단어 스펠링', book: 'R' },
     trans:  { short: '해석', name: '해석 고르기', book: 'R' },
     comp:   { short: '내용', name: '내용 확인', book: 'R' },
+    book:   { short: '교재', name: '교재 문제', book: 'R' },
     gram:   { short: '어법', name: '어법 선택', book: 'G' },
     order:  { short: '배열', name: '문장 배열', book: 'G' },
     blank:  { short: '빈칸', name: '빈칸 채우기', book: 'G' },
@@ -135,6 +136,11 @@ var SN = (function () {
     var c = content(), q = c && c.rq && c.rq[u];
     return q && ((q.tf && q.tf.length) || q.mc) ? q : null;
   }
+  /** 리딩 교재에 실린 문제 [[질문, [보기], 정답번호, [근거 문장], 해설]] — 없으면 null */
+  function bookQOf(u) {
+    var c = content(), q = c && c.bq && c.bq[u];
+    return q && q.length ? q : null;
+  }
   /* 문장 성분 이름 (본사 Syntax 교재 표기) */
   var ROLES = ['S', 'V', 'O', 'C', 'OC', 'M'];
   var ROLE_KO = { S: '주어', V: '동사', O: '목적어', C: '보어', OC: '목적격보어', M: '수식어' };
@@ -146,6 +152,7 @@ var SN = (function () {
       if ((c.pv[u] || []).length >= 2) { out.push('voca'); out.push('spell'); }
       out.push('trans');
       if (compOf(u)) out.push('comp');
+      if (bookQOf(u)) out.push('book');
       return out;
     }
     if (book === 'G') {
@@ -398,11 +405,18 @@ var SN = (function () {
   }
 
   /** 교재처럼 보이는 본문 (제목 + 한 덩어리 문단). 문장 번호는 작게 붙입니다. */
-  function passageHtml(u) {
+  /** opt.mask: 빈칸으로 가릴 단어(교재의 빈칸 문제), opt.marks: 노랗게 칠할 근거 문장들 */
+  function passageHtml(u, opt) {
+    opt = opt || {};
     var c = content(), t = (c && c.titles[u]) || {}, S = sentences(u), r = c && c.reading && c.reading[u];
     var title = r && r.bt ? r.bt : (t.en || '');
     var body = r && r.t ? esc(r.t)   // 리딩 교재 지문 그대로
       : S.map(function (s) { return esc(s.en); }).join(' ');
+    if (opt.mask) body = body.replace(new RegExp('\\b' + opt.mask + '\\b'), '<span class="sn-mask">__________</span>');
+    (opt.marks || []).forEach(function (m) {
+      var e = esc(m), i = body.indexOf(e);
+      if (i >= 0) body = body.slice(0, i) + '<mark class="sn-evm">' + e + '</mark>' + body.slice(i + e.length);
+    });
     return '<div class="sn-book"><div class="sn-book-h"><span class="sn-book-no">' + String(u).padStart(2, '0') + '</span><div><b class="en">' + esc(title) + '</b>' +
       (t.ko ? '<small>' + esc(t.ko) + '</small>' : '') + '</div></div><p class="sn-book-p en">' + body + '</p></div>';
   }
@@ -550,6 +564,55 @@ var SN = (function () {
     };
   }
 
+  /* 리딩 교재 문제: 교재 객관식 + (38~45번) 보기 단어로 빈칸 채우기. 틀리면 근거 문장과 해설을 보여 줍니다. */
+  function buildBook(u) {
+    var c = content(), Q = bookQOf(u) || [], z = c.bz && c.bz[u], txt = (c.reading && c.reading[u] && c.reading[u].t) || '';
+    var mark = ['ⓐ', 'ⓑ', 'ⓒ', 'ⓓ', 'ⓔ'], items = [], html = '';
+    function sentAt(i) {   // 빈칸이 들어 있는 문장
+      var a = txt.lastIndexOf('. ', i), b = txt.indexOf('. ', i);
+      return txt.slice(a < 0 ? 0 : a + 2, b < 0 ? txt.length : b + 1).trim();
+    }
+    if (z) {
+      var body = '', pos = 0;
+      z.s.forEach(function (sp, k) {
+        items.push({ kind: 'cz', k: k, answer: txt.slice(sp[0], sp[1]), ev: [sentAt(sp[0])] });
+        body += esc(txt.slice(pos, sp[0])) + '<select class="sn-cz" data-z="' + k + '" aria-label="빈칸 ' + (k + 1) + '"><option value="">(' + (k + 1) + ')</option>' +
+          z.w.map(function (w) { return '<option>' + esc(w) + '</option>'; }).join('') + '</select>';
+        pos = sp[1];
+      });
+      body += esc(txt.slice(pos));
+      html += '<div class="sn-q sn-czq"><div class="sn-hint">보기 단어 중 알맞은 것을 골라 빈칸을 채우세요.</div>' +
+        '<div class="sn-czbox en">' + z.w.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div><p class="sn-czp en">' + body + '</p></div>';
+    }
+    var n0 = items.length;
+    Q.forEach(function (q, i) {
+      items.push({ kind: 'mc', q: q[0], opts: q[1], answer: q[2], ev: q[3], ex: q[4] });
+      var lines = q[0].split('\n');
+      html += qWrap(i + 1, esc(lines[0]) + (lines.length > 1 ? '<div class="sn-qbox">' + lines.slice(1).map(esc).join('<br>') + '</div>' : '') +
+        '<div class="sn-choices sn-col">' + q[1].map(function (o, j) {
+          return '<button type="button" class="sn-ch" data-i="' + (n0 + i) + '" data-j="' + j + '"><span class="sn-cn">' + mark[j] + '</span> ' + esc(o) + '</button>';
+        }).join('') + '</div>');
+    });
+    return {
+      items: items, passage: z ? 0 : u, mask: c.bk && c.bk[u], evUnit: u,
+      html: function () { return html; },
+      grade: function (el) {
+        var wrong = [], score = 0;
+        items.forEach(function (it, i) {
+          if (it.kind === 'cz') {
+            var v = el.querySelector('.sn-cz[data-z="' + it.k + '"]').value;
+            if (v === it.answer) score++; else wrong.push({ q: '빈칸 (' + (it.k + 1) + ')', given: v, answer: it.answer, ev: it.ev });
+            return;
+          }
+          var sel = el.querySelector('.sn-ch.on[data-i="' + i + '"]'), j = sel ? +sel.dataset.j : -1;
+          if (j === it.answer) score++;
+          else wrong.push({ q: it.q.split('\n')[0], given: j >= 0 ? mark[j] + ' ' + it.opts[j] : '', answer: mark[it.answer] + ' ' + it.opts[it.answer], ev: it.ev, ex: it.ex });
+        });
+        return { score: score, total: items.length, wrong: wrong };
+      }
+    };
+  }
+
   function buildMap(u) {
     var g = content().grammar[u - 1], items = [];
     (g.map || []).forEach(function (m) { m[1].forEach(function (a, j) { items.push({ q: m[0], idx: j, answer: a, many: m[1].length }); }); });
@@ -578,6 +641,7 @@ var SN = (function () {
     if (step === 'spell') return buildSpell(u);
     if (step === 'trans') return buildTrans(u);
     if (step === 'comp') return buildComp(u);
+    if (step === 'book') return buildBook(u);
     if (step === 'svoc') return buildSvoc(u);
     if (step === 'gram') return buildGram(sentences(u).map(function (s) { return { s: s }; }));
     if (step === 'blank') return buildBlank(u);
@@ -623,13 +687,19 @@ var SN = (function () {
       (r.wrong.length ? '<h4 class="sn-h4">틀린 문제 다시 보기</h4>' + r.wrong.map(function (w) {
         return '<div class="sn-wrong">' + (w.q ? '<div>' + esc(w.q) + '</div>' : '') +
           '<div class="sn-mine">내 답: ' + esc(w.given || '(안 씀)') + '</div>' +
-          '<div class="sn-ans">정답: <span class="en">' + esc(w.answer) + '</span></div></div>';
-      }).join('') : '<p class="sn-hint">모두 맞았어요!</p>');
+          '<div class="sn-ans">정답: <span class="en">' + esc(w.answer) + '</span></div>' +
+          (w.ev && w.ev.length ? '<div class="sn-ev"><b>근거 문장</b>' + w.ev.map(function (x) { return '<span class="en">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+          (w.ex ? '<div class="sn-ex"><b>해설</b> ' + esc(w.ex) + '</div>' : '') + '</div>';
+      }).join('') : '<p class="sn-hint">모두 맞았어요!</p>') +
+      (r.evUnit && r.wrong.some(function (w) { return w.ev && w.ev.length; })
+        ? '<details class="sn-evpass"><summary>지문에서 근거 문장 찾아보기</summary>' +
+          passageHtml(r.evUnit, { marks: [].concat.apply([], r.wrong.map(function (w) { return w.ev || []; })) }) + '</details>' : '');
   }
 
   function grade(act, el) {
     var r = act.grade(el);
     r.pct = r.total ? Math.round(r.score / r.total * 100) : 100;
+    if (act.evUnit) r.evUnit = act.evUnit;
     return r;
   }
 
@@ -651,6 +721,6 @@ var SN = (function () {
     latest: latest, unitState: unitState, current: current,
     build: build, bindActivity: bindActivity, grade: grade, resultHtml: resultHtml, saveResult: saveResult,
     shuffle: shuffle, gparts: gparts, chunksOf: chunksOf, norm: norm,
-    compOf: compOf, svHtml: svHtml, passageHtml: passageHtml, ROLES: ROLES, ROLE_KO: ROLE_KO
+    compOf: compOf, bookQOf: bookQOf, svHtml: svHtml, passageHtml: passageHtml, ROLES: ROLES, ROLE_KO: ROLE_KO
   };
 })();

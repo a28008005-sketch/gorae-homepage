@@ -105,7 +105,7 @@ var SNStudent = (function () {
     if (act.passage) {
       // 리딩: 교재처럼 본문을 왼쪽(휴대폰은 위)에 두고 문제를 풉니다
       $('#sn-body').innerHTML = '<div class="snk-act snk-split">' + head +
-        '<div class="snk-cols"><aside class="snk-passage" id="sn-pass"><button type="button" class="snk-pass-tg" data-act="pass">본문 접기 ▲</button>' + SN.passageHtml(+u) + '</aside>' +
+        '<div class="snk-cols"><aside class="snk-passage" id="sn-pass"><button type="button" class="snk-pass-tg" data-act="pass">본문 접기 ▲</button>' + SN.passageHtml(+u, { mask: act.mask }) + '</aside>' +
         '<div class="snk-qs"><div class="sn-act" id="sn-act">' + act.html() + '</div>' + submit + '</div></div></div>';
     } else if (act.paged) {
       // 신택스: 한 문장씩 크게
