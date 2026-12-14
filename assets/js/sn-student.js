@@ -62,10 +62,11 @@ var SNStudent = (function () {
     var B = SN.BOOKS[book], cur = SN.current(me, book);
     var head = '<div class="snk-book-h" style="--c:' + B.color + '"><b>' + B.name + '</b><span>' + (SN.whoOf(me, book) === 'class' ? '반 단체 진도' : '내 진도') + '</span></div>';
     if (!cur) return '<div class="snk-book">' + head + '<p class="sn-hint">자료가 아직 없어요.</p></div>';
-    if (!cur.unit) return '<div class="snk-book">' + head + '<p class="sn-hint">선생님이 아직 이번 유닛을 정하지 않았어요.</p></div>';
+    if (!cur.unit) return '<div class="snk-book">' + head + '<p class="sn-hint">선생님이 아직 이번 범위를 정하지 않았어요.</p></div>';
     var st = SN.unitState(me.id, book, cur.unit);
     return '<div class="snk-book">' + head +
       '<div class="snk-unit">' + esc(SN.unitLabel(book, cur.unit)) + '</div>' +
+      (cur.from && cur.to > cur.from ? '<div class="sn-hint">이번 범위 ' + cur.from + '~' + cur.to + '번 · ' + cur.done + '/' + (cur.to - cur.from + 1) + ' 끝냄</div>' : '') +
       (cur.due ? '<div class="sn-hint">마감 ' + esc(cur.due) + '</div>' : '') +
       '<div class="snk-steps">' + st.steps.map(function (x) { return stepChip(book, cur.unit, x); }).join('') + '</div>' +
       (st.complete ? '<div class="snk-done">이 유닛을 다 했어요' + (cur.by === 'student' ? ' · 다음 유닛이 열렸어요' : '') + '</div>' : '') +

@@ -48,7 +48,7 @@
 .snk-names{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
 .snk-name{font-size:20px;padding:14px 22px}
 .snk-home h2{margin:4px 0 16px}
-.snk-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.snk-books{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .snk-book{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px #0001}
 .snk-book-h{display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid var(--c);padding-bottom:6px;margin-bottom:10px}
 .snk-book-h b{font-size:20px;color:var(--c)}.snk-book-h span{font-size:13px;color:#6b7a89}
@@ -86,3 +86,31 @@
 .sn-pres .ctl button{background:#ffffff22;border:1px solid #ffffff66;color:#fff;border-radius:12px;padding:10px 18px;font-size:17px;min-height:50px;cursor:pointer}
 .sn-pres .ctl button.g{background:#F5B700;color:#003C70;font-weight:800}
 @media print{.sn-noprint{display:none!important}}
+.sn-col{flex-direction:column;align-items:stretch}.sn-col .sn-ch{text-align:left}
+/* 선생님: 수업 화면 */
+.sn-vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.sn-vc{position:relative;background:#fff;border:1px solid #dbe2ea;border-radius:14px;padding:16px 14px;cursor:pointer;min-height:90px}
+.sn-vc b{display:block}.sn-vc span{color:#5b6b7b;visibility:hidden}.sn-vc.mark{border-color:#d29b00;background:#fff8e1}.sn-vc.mark span{visibility:visible}
+.sn-say{border:0;background:#eef4fa;border-radius:50%;width:36px;height:36px;cursor:pointer;flex:none}
+.sn-vc .sn-say{position:absolute;right:8px;top:8px}
+.sn-tgl{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+.sn-text{background:#fff;border:1px solid #dbe2ea;border-radius:14px;padding:10px 16px}
+.sn-ts{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:8px;padding:10px 0;border-bottom:1px solid #eef1f5;align-items:start}
+.sn-tn{color:#8a97a5;font-size:13px;padding-top:6px}
+.sn-te i{font-style:normal;color:#d29b00;font-weight:800;padding:0 5px}
+.sn-te .pl{display:none}.no-slash .sn-te .sl{display:none}.no-slash .sn-te .pl{display:inline}
+.sn-tk{color:#5b6b7b;font-size:.8em}.sn-tc{color:#357f73;font-size:.75em}.sn-tnote{display:inline-block;margin-top:4px;background:#f1ebfa;color:#5b3d8a;border-radius:8px;padding:2px 8px;font-size:13px}
+.no-ko .sn-tk,.no-ck .sn-tc,.no-note .sn-tnote{display:none}
+.sn-opt button[data-ans].on{background:#e1f3e9;border-color:#0f8a4b;color:#0f8a4b}
+.sn-pres .sn-pen{position:absolute;inset:0;z-index:1;pointer-events:none}
+.sn-pres .ctl{position:relative;z-index:2}.sn-pres .ctl button.on{background:#F5B700;color:#003C70}
+.sn-pres-note{color:#d9c8f5;font-size:15px;flex:1;text-align:center}
+/* 선생님: 리포트 */
+.sn-rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px;align-items:start}
+@media(max-width:900px){.sn-rep{grid-template-columns:minmax(0,1fr)}}
+.sn-pick{cursor:pointer}.sn-pick:hover td{background:#f6f8fb}.sn-pick.on td{background:#eef4fa}
+.sn-best{background:#fff3c4;color:#7a5a00;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:700}
+.sn-prof{display:grid;grid-template-columns:96px minmax(0,1fr) 56px 104px;gap:10px;align-items:center;margin:6px 0;font-size:13px}
+.sn-bar{height:10px;background:#eef1f5;border-radius:6px;overflow:hidden}.sn-bar span{display:block;height:100%}
+.sn-lv{border-radius:6px;padding:1px 6px;font-size:12px;background:#eef1f5;color:#6b7a89}
+.sn-lv.ok{background:#e1f3e9;color:#0f8a4b}.sn-lv.mid{background:#fff2cc;color:#8a6a00}.sn-lv.low{background:#fbe3e3;color:#c23b3b}

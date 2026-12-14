@@ -69,7 +69,7 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
   await A.goto(ROOT + 'index.html#/supernova', { waitUntil: 'networkidle' }); await A.waitForTimeout(500);
   await A.click('.sn-tabs [data-tab=data]');
   await A.setInputFiles('#sn-file', DATA); await A.waitForTimeout(600);
-  ok('자료 파일 불러오기', await A.evaluate(() => SN.hasContent() && SN.unitCount('R') === 69 && SN.unitCount('G') === 22));
+  ok('자료 파일 불러오기', await A.evaluate(() => SN.hasContent() && SN.unitCount('R') === 69 && SN.unitCount('G') === 69 && SN.unitCount('N') === 22));
   await A.evaluate(() => {
     Store.saveClass({ name: '중1 슈퍼노바반', time: '4시', days: ['월', '수'] });
     var cid = Store.classes()[0].id;
@@ -87,8 +87,8 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
   ok('태블릿이 교재 자료를 클라우드로 받음', await T.evaluate(() => SN.hasContent()));
   for (const k of '5678') await T.click(`[data-k="${k}"]`);
   await T.waitForTimeout(300);
-  ok('번호로 들어가면 세 교재 카드가 보임', (await T.$$('.snk-book')).length === 3);
-  ok('A방식: 리딩은 반이 정한 1번 지문', (await T.textContent('.snk-book')).includes('1번'));
+  ok('번호로 들어가면 네 교재 카드가 보임', (await T.$$('.snk-book')).length === 4);
+  ok('A방식: 리딩은 반이 정한 범위 1~6번', (await T.textContent('.snk-book')).includes('1~6번'));
   if (SHOT) await T.screenshot({ path: SHOT + '/sn-2-home.png', fullPage: true });
 
   // 모든 유닛·활동을 정답대로 풀면 100점, 빈 답은 0점
@@ -97,7 +97,8 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
     const solve = (book, u, st) => {
       const act = SN.build(book, u, st), el = document.createElement('div');
       el.innerHTML = act.html(); document.body.appendChild(el); SN.bindActivity(el);
-      if (st === 'voca') act.items.forEach((it, i) => [...el.querySelectorAll('.sn-ch[data-i="' + i + '"]')].find(b => b.textContent === it.answer).click());
+      if (st === 'voca' || st === 'trans') act.items.forEach((it, i) => [...el.querySelectorAll('.sn-ch[data-i="' + i + '"]')].find(b => b.textContent === it.answer).click());
+      if (st === 'spell') act.items.forEach((x, i) => { el.querySelector('[data-sp="' + i + '"]').value = x.answer; });
       if (st === 'gram' || st === 'gpoint') act.items.forEach((q, i) => el.querySelector('.sn-opt[data-g="' + i + '"]').children[q.ans].click());
       if (st === 'blank') act.items.forEach((x, i) => { el.querySelector('.sn-bl[data-b="' + i + '"]').value = x.a; });
       if (st === 'order' || st === 'gorder') el.querySelectorAll('.sn-q').forEach(q => [...q.querySelectorAll('.sn-tiles .sn-tile')].sort((a, b) => a.dataset.ix - b.dataset.ix).forEach(t => t.click()));
@@ -106,7 +107,7 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
       if (st === 'gmap') act.items.forEach((x, i) => { el.querySelector('.sn-map[data-m="' + i + '"]').value = x.answer; });
       const r = SN.grade(act, el); el.remove(); return r;
     };
-    ['R', 'S', 'G'].forEach(book => { for (let u = 1; u <= SN.unitCount(book); u++) SN.stepsOf(book, u).forEach(st => { out.n++; const r = solve(book, u, st); if (r.pct !== 100 || !r.total) out.bad.push(book + u + st + ':' + r.pct + '/' + r.total); }); });
+    ['R', 'S', 'G', 'N'].forEach(book => { for (let u = 1; u <= SN.unitCount(book); u++) SN.stepsOf(book, u).forEach(st => { out.n++; const r = solve(book, u, st); if (r.pct !== 100 || !r.total) out.bad.push(book + u + st + ':' + r.pct + '/' + r.total); }); });
     const a = SN.build('R', 1, 'gram'), el = document.createElement('div'); el.innerHTML = a.html(); out.empty = SN.grade(a, el).pct;
     // 문법 예문 어법 문항의 정답을 넣으면 원문 문장이 되는지
     out.gramText = 0;
@@ -122,7 +123,7 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
   ok('리딩 어법 문항 정답 = 교재 원문', res.gramText <= 3, '원문과 다른 문항 ' + res.gramText + '개 (본사 문항이 원문을 바꿔 낸 경우)');
 
   // 실제로 눌러서 풀기 (일부러 첫 보기만 골라 틀리게)
-  await T.click('.snk-step[data-book=R][data-step=gram]'); await T.waitForTimeout(200);
+  await T.click('.snk-step[data-book=G][data-step=gram]'); await T.waitForTimeout(200);
   for (const o of await T.$$('.sn-opt')) await (await o.$$('button'))[0].click();
   if (SHOT) await T.screenshot({ path: SHOT + '/sn-3-activity.png' });
   await T.click('[data-act=grade]'); await T.waitForTimeout(200);
@@ -144,8 +145,19 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
   ok('"다시 풀기"를 보내면 학생 화면에 표시됨', await T.evaluate(() => !!document.querySelector('.snk-step.retry')));
   await A.click('.sn-tabs [data-tab=progress]'); await A.waitForTimeout(200);
   if (SHOT) await A.screenshot({ path: SHOT + '/sn-6-progress.png', fullPage: true });
-  await A.click('.sn-tabs [data-tab=teach]'); await A.waitForTimeout(200); await A.click('#sn-present'); await A.waitForTimeout(200);
-  if (SHOT) await A.screenshot({ path: SHOT + '/sn-7-present.png' });
+  await A.click('.sn-tabs [data-tab=report]'); await A.waitForTimeout(200);
+  ok('리포트: 학습 1명 / 2명, 미학습 표시', (await A.textContent('.sn-root')).includes('학습 1명 / 2명') && (await A.$$('.tag.bad')).length >= 1);
+  ok('리포트: 학부모 안내 문장이 만들어짐', (await A.inputValue('#sn-msg')).includes('김하늘 학생의 슈퍼노바 학습 소식'));
+  if (SHOT) await A.screenshot({ path: SHOT + '/sn-7-report.png', fullPage: true });
+  await A.click('.sn-tabs [data-tab=teach]'); await A.waitForTimeout(200);
+  await A.click('[data-part=text]'); await A.waitForTimeout(150);
+  if (SHOT) await A.screenshot({ path: SHOT + '/sn-8-teach.png', fullPage: true });
+  const wb = await A.evaluate(() => { const h = Views.supernova._workbookHtml(1, 6, ['chunk', 'gram', 'order', 'blank', 'voca'], true, '고래영어 초전동캠퍼스');
+    return { sections: (h.match(/<section>/g) || []).length, camp: h.includes('고래영어 초전동캠퍼스'), noDate: !/2026-|2026\./.test(h) }; });
+  ok('워크북: 6지문 + 정답지 6장, 캠퍼스명 있음, 날짜 없음', wb.sections === 12 && wb.camp && wb.noDate, JSON.stringify(wb));
+  await A.click('#sn-present'); await A.waitForTimeout(200);
+  await A.click('.sn-pres [data-pen]'); await A.mouse.move(400, 400); await A.mouse.down(); await A.mouse.move(600, 450); await A.mouse.up();
+  if (SHOT) await A.screenshot({ path: SHOT + '/sn-9-present.png' });
   ok('화면 오류 없음', errs.length === 0, errs.join(' | '));
   await browser.close();
 })();

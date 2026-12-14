@@ -1,15 +1,16 @@
 /* ===== 슈퍼노바 (중등 교재) — 공통 엔진 =====
  * 원생관리 [슈퍼노바] 화면과 학생용 태블릿 화면(supernova.html)이 함께 씁니다.
  *
- * 교재 3종을 같은 방식으로 다룹니다.
- *   R 리딩   : 지문 69개   → 단어 · 어법 선택 · 빈칸 · 문장 배열
- *   S 신택스 : 지문 69개   → 끊어읽기 · 직독직해
- *   G 그래머 : 문법 22단원 → 예문 어법 · 예문 배열 · 개념 확인
+ * 세 교재는 같은 69개 지문 · 459문장(번호 001~459, 지문 _01~_69)을 함께 씁니다.
+ *   R 리딩       : 지문 1~69  → 단어 뜻 · 단어 스펠링 · 해석 고르기
+ *   S 신택스     : 지문 1~69  → 끊어읽기 · 직독직해          (SUPER SYNTAX 1)
+ *   G 노바 그래머 : 지문 1~69  → 어법 선택 · 문장 배열 · 빈칸   (NOVA GRAMMAR 1 Part 2~4)
+ *   N 문법노트   : 22개 파트   → 예문 어법 · 예문 배열 · 개념 확인 (NOVA GRAMMAR 1 Part 5, 정리용)
  *
  * 수업 방식 (반마다 하나를 고릅니다)
- *   A : 리딩은 반 단체, 신택스·그래머는 학생별 개별 진도
- *   B : 세 교재 모두 학생별 개별 진도
- *   C : 세 교재 모두 반 단체 진도
+ *   A : 리딩·문법노트는 반 단체, 신택스·그래머는 학생별 개별 진도
+ *   B : 모두 학생별 개별 진도
+ *   C : 모두 반 단체 진도
  *
  * 정답은 모두 본문 원문(교재 문장)에서 계산합니다. 사람이 따로 적은 정답 칸은 쓰지 않습니다.
  * 교재 문장은 저작권 자료라 저장소(공개)에 넣지 않고, 원장님이 자료 파일을 한 번 불러오면
@@ -21,27 +22,30 @@ var SN = (function () {
   var BOOKS = {
     R: { key: 'R', name: '리딩', color: '#215a86', unitWord: '지문' },
     S: { key: 'S', name: '신택스', color: '#357f73', unitWord: '지문' },
-    G: { key: 'G', name: '그래머', color: '#a8894f', unitWord: '단원' }
+    G: { key: 'G', name: '노바 그래머', color: '#a8894f', unitWord: '지문' },
+    N: { key: 'N', name: '문법노트', color: '#7a5aa6', unitWord: '파트' }
   };
-  var BOOK_ORDER = ['R', 'S', 'G'];
+  var BOOK_ORDER = ['R', 'S', 'G', 'N'];
   var STEPS = {
-    voca:   { short: '단어', name: '단어', book: 'R' },
-    gram:   { short: '어법', name: '어법 선택', book: 'R' },
-    blank:  { short: '빈칸', name: '빈칸 채우기', book: 'R' },
-    order:  { short: '배열', name: '문장 배열', book: 'R' },
+    voca:   { short: '뜻', name: '단어 뜻', book: 'R' },
+    spell:  { short: '철자', name: '단어 스펠링', book: 'R' },
+    trans:  { short: '해석', name: '해석 고르기', book: 'R' },
+    gram:   { short: '어법', name: '어법 선택', book: 'G' },
+    order:  { short: '배열', name: '문장 배열', book: 'G' },
+    blank:  { short: '빈칸', name: '빈칸 채우기', book: 'G' },
     slash:  { short: '끊기', name: '끊어읽기', book: 'S' },
     chunk:  { short: '직독', name: '직독직해', book: 'S' },
-    gpoint: { short: '어법', name: '예문 어법', book: 'G' },
-    gorder: { short: '배열', name: '예문 배열', book: 'G' },
-    gmap:   { short: '개념', name: '개념 확인', book: 'G' }
+    gpoint: { short: '어법', name: '예문 어법', book: 'N' },
+    gorder: { short: '배열', name: '예문 배열', book: 'N' },
+    gmap:   { short: '개념', name: '개념 확인', book: 'N' }
   };
   var MODES = {
-    A: { name: 'A · 리딩 단체 + 신택스·그래머 개별', who: { R: 'class', S: 'student', G: 'student' },
-         desc: '리딩은 반 전체가 같은 지문으로 함께 수업하고, 신택스·그래머는 학생마다 자기 속도로 나갑니다.' },
-    B: { name: 'B · 모두 개별 진도', who: { R: 'student', S: 'student', G: 'student' },
-         desc: '학생마다 세 교재를 자기 속도로 나갑니다. 한 유닛을 다 풀면 다음 유닛이 자동으로 열립니다.' },
-    C: { name: 'C · 모두 반 단체', who: { R: 'class', S: 'class', G: 'class' },
-         desc: '반 전체가 세 교재를 같은 진도로 나갑니다. 선생님이 이번 유닛과 마감일을 정해 줍니다.' }
+    A: { name: 'A · 리딩 단체 + 신택스·그래머 개별', who: { R: 'class', S: 'student', G: 'student', N: 'class' },
+         desc: '리딩은 반 전체가 같은 지문 범위로 함께 수업하고, 신택스·노바 그래머는 학생마다 자기 속도로 나갑니다. 문법노트는 정리할 때 반 전체에 내 줍니다.' },
+    B: { name: 'B · 모두 개별 진도', who: { R: 'student', S: 'student', G: 'student', N: 'student' },
+         desc: '학생마다 모든 교재를 자기 속도로 나갑니다. 한 지문을 다 풀면 다음 지문이 자동으로 열립니다.' },
+    C: { name: 'C · 모두 반 단체', who: { R: 'class', S: 'class', G: 'class', N: 'class' },
+         desc: '반 전체가 같은 지문 범위로 나갑니다. 선생님이 범위(예: 1~6번)와 마감일을 정해 줍니다.' }
   };
   var PASS = 80;   // 이 점수(%) 이상이면 통과로 봅니다
 
@@ -51,7 +55,7 @@ var SN = (function () {
     var rec = Store.snContent(CONTENT_ID);
     if (!rec || !rec.data) return null;
     if (cache && cacheAt === rec.updatedAt) return cache;
-    cache = rec.data; cacheAt = rec.updatedAt;
+    cache = rec.data; cacheAt = rec.updatedAt; noteMap = null;
     return cache;
   }
   function hasContent() { return !!content(); }
@@ -70,15 +74,15 @@ var SN = (function () {
 
   function unitCount(book) {
     var c = content(); if (!c) return 0;
-    return book === 'G' ? c.grammar.length : Object.keys(c.passages).length;
+    return book === 'N' ? c.grammar.length : Object.keys(c.passages).length;
   }
   function unitTitle(book, u) {
     var c = content(); if (!c) return '';
-    if (book === 'G') { var g = c.grammar[u - 1]; return g ? g.t : ''; }
+    if (book === 'N') { var g = c.grammar[u - 1]; return g ? g.t : ''; }
     var t = c.titles[u]; return t ? t.ko : '';
   }
   function unitLabel(book, u) {
-    return BOOKS[book].name + ' ' + u + (book === 'G' ? '단원' : '번') + ' · ' + unitTitle(book, u);
+    return BOOKS[book].name + ' ' + u + (book === 'N' ? '파트' : '번') + ' · ' + unitTitle(book, u);
   }
   function sentences(p) { var c = content(); return (c && c.passages[p]) || []; }
   function sentenceByK(k) {
@@ -115,16 +119,28 @@ var SN = (function () {
       var s = sentenceByK(x[0]); return s ? { s: s, label: x[1] } : null;
     }).filter(Boolean);
   }
+  var noteMap = null;
+  /** 문장 번호 → 문법노트 이름 (신택스 교재의 문법노트가 붙은 97문장) */
+  function noteOf(k) {
+    var c = content(); if (!c) return '';
+    if (!noteMap) { noteMap = {}; c.grammar.forEach(function (g) { g.pts.forEach(function (x) { if (x[0]) noteMap[x[0]] = (noteMap[x[0]] ? noteMap[x[0]] + ' · ' : '') + x[1]; }); }); }
+    return noteMap[k] || '';
+  }
   function chunkable(s) { return s.ck && s.ck.length === s.ch.length && s.ch.length >= 2; }
   function stepsOf(book, u) {
     var c = content(); if (!c) return [];
     if (book === 'R') {
-      var S = sentences(u), out = [];
-      if ((c.pv[u] || []).length >= 2) out.push('voca');
-      if (S.some(gparts)) out.push('gram');
-      if (S.some(function (s) { return s.bl; })) out.push('blank');
-      out.push('order');
+      var out = [];
+      if ((c.pv[u] || []).length >= 2) { out.push('voca'); out.push('spell'); }
+      out.push('trans');
       return out;
+    }
+    if (book === 'G') {
+      var S = sentences(u), og = [];
+      if (S.some(gparts)) og.push('gram');
+      og.push('order');
+      if (S.some(function (s) { return s.bl; })) og.push('blank');
+      return og;
     }
     if (book === 'S') {
       var o2 = ['slash'];
@@ -175,7 +191,10 @@ var SN = (function () {
     if (whoOf(student, book) === 'class') {
       var a = (classPlan(student.classId).assign || {})[book];
       if (!a || !a.unit) return { unit: null, by: 'class' };
-      return { unit: a.unit, by: 'class', due: a.due || '' };
+      var from = a.unit, to = Math.max(from, Math.min(max, a.to || from)), cu = from, done = 0;
+      for (var k = from; k <= to; k++) if (unitState(student.id, book, k).complete) done++;
+      while (cu < to && unitState(student.id, book, cu).complete) cu++;
+      return { unit: cu, from: from, to: to, done: done, by: 'class', due: a.due || '' };
     }
     var u = Math.max(1, Math.min(max, (studentPlan(student.id).start || {})[book] || 1));
     while (u < max && unitState(student.id, book, u).complete) u++;
@@ -217,6 +236,58 @@ var SN = (function () {
           var sel = el.querySelector('.sn-ch.on[data-i="' + i + '"]');
           var given = sel ? it.opts[+sel.dataset.j] : '';
           if (given === it.answer) score++; else wrong.push({ q: it.q, given: given, answer: it.answer });
+        });
+        return { score: score, total: items.length, wrong: wrong };
+      }
+    };
+  }
+
+  function buildSpell(u) {
+    var w = content().pv[u] || [];
+    var items = shuffle(w, u * 13 + 2).map(function (x) { return { q: x[0][1], answer: x[0][0] }; });
+    return {
+      items: items,
+      html: function () {
+        return items.map(function (it, i) {
+          return qWrap(i + 1, '<b>' + esc(it.q) + '</b> <span class="sn-hint">(' + esc(it.answer.charAt(0)) + '로 시작, ' + it.answer.replace(/[^a-zA-Z]/g, '').length + '글자)</span>' +
+            '<div><input class="sn-map en" data-sp="' + i + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 쓰세요" aria-label="영어 단어"></div>');
+        }).join('');
+      },
+      grade: function (el) {
+        var wrong = [], score = 0;
+        items.forEach(function (it, i) {
+          var v = el.querySelector('[data-sp="' + i + '"]').value;
+          if (norm(v) === norm(it.answer)) score++; else wrong.push({ q: it.q, given: v, answer: it.answer });
+        });
+        return { score: score, total: items.length, wrong: wrong };
+      }
+    };
+  }
+
+  function buildTrans(u) {
+    var c = content(), S = sentences(u), pool = [];
+    // 오답 보기: 같은 지문과 앞뒤 지문의 다른 문장 해석
+    [u - 1, u, u + 1].forEach(function (p) { (c.passages[p] || []).forEach(function (s) { pool.push(s.ko); }); });
+    var items = S.map(function (s, n) {
+      var r = rnd(s.k * 17 + 3), set = [s.ko], guard = 0;
+      while (set.length < Math.min(4, pool.length) && guard++ < 200) { var cand = pool[Math.floor(r() * pool.length)]; if (set.indexOf(cand) < 0) set.push(cand); }
+      return { s: s, answer: s.ko, opts: shuffle(set, s.k * 3 + 1).map(function (o) { return o[0]; }) };
+    });
+    return {
+      items: items,
+      html: function () {
+        return items.map(function (it, i) {
+          return qWrap(i + 1, esc(it.s.en) + '<div class="sn-choices sn-col">' + it.opts.map(function (o, j) {
+            return '<button type="button" class="sn-ch" data-i="' + i + '" data-j="' + j + '">' + esc(o) + '</button>';
+          }).join('') + '</div>');
+        }).join('');
+      },
+      grade: function (el) {
+        var wrong = [], score = 0;
+        items.forEach(function (it, i) {
+          var sel = el.querySelector('.sn-ch.on[data-i="' + i + '"]');
+          var given = sel ? it.opts[+sel.dataset.j] : '';
+          if (given === it.answer) score++; else wrong.push({ q: it.s.en, given: given, answer: it.answer, k: it.s.k });
         });
         return { score: score, total: items.length, wrong: wrong };
       }
@@ -397,6 +468,8 @@ var SN = (function () {
 
   function build(book, u, step) {
     if (step === 'voca') return buildVoca(u);
+    if (step === 'spell') return buildSpell(u);
+    if (step === 'trans') return buildTrans(u);
     if (step === 'gram') return buildGram(sentences(u).map(function (s) { return { s: s }; }));
     if (step === 'blank') return buildBlank(u);
     if (step === 'order') return buildOrder(sentences(u).map(function (s) { return { s: s }; }));
@@ -464,7 +537,7 @@ var SN = (function () {
     BOOKS: BOOKS, BOOK_ORDER: BOOK_ORDER, STEPS: STEPS, MODES: MODES, PASS: PASS,
     content: content, hasContent: hasContent, importContent: importContent,
     unitCount: unitCount, unitTitle: unitTitle, unitLabel: unitLabel, sentences: sentences,
-    grammarSentences: grammarSentences, stepsOf: stepsOf,
+    grammarSentences: grammarSentences, stepsOf: stepsOf, noteOf: noteOf, rnd: rnd, tokSplit: tokSplit,
     classPlan: classPlan, studentPlan: studentPlan, modeOf: modeOf, whoOf: whoOf,
     latest: latest, unitState: unitState, current: current,
     build: build, bindActivity: bindActivity, grade: grade, resultHtml: resultHtml, saveResult: saveResult,
