@@ -1242,6 +1242,7 @@ tr.s-warn .bd-name{border-left-color:var(--warn)} tr.s-urgent .bd-name{border-le
 .snk-paged .sn-q{padding:20px}
 .snk-paged .sn-qe{font-size:24px}
 .snk-paged .sn-svrow>.en{font-size:20px}
+.sn-bookwrap{margin:0 0 12px}.sn-bookwrap>summary{cursor:pointer;font-weight:700;color:#003C70;padding:6px 0}
 
 </style>
 </head>
@@ -6197,7 +6198,7 @@ var SN = (function () {
       items: items, passage: u,
       html: function () {
         return items.map(function (it, i) {
-          return qWrap(it.s.k, esc(it.s.en) + '<div class="sn-choices sn-col">' + it.opts.map(function (o, j) {
+          return qWrap(i + 1, esc(it.s.en) + '<div class="sn-choices sn-col">' + it.opts.map(function (o, j) {
             return '<button type="button" class="sn-ch" data-i="' + i + '" data-j="' + j + '">' + esc(o) + '</button>';
           }).join('') + '</div>');
         }).join('');
@@ -6305,11 +6306,12 @@ var SN = (function () {
 
   /** 교재처럼 보이는 본문 (제목 + 한 덩어리 문단). 문장 번호는 작게 붙입니다. */
   function passageHtml(u) {
-    var c = content(), t = (c && c.titles[u]) || {}, S = sentences(u);
-    return '<div class="sn-book"><div class="sn-book-h"><span class="sn-book-no">' + String(u).padStart(2, '0') + '</span><div><b class="en">' + esc(t.en || '') + '</b>' +
-      (t.ko ? '<small>' + esc(t.ko) + '</small>' : '') + '</div></div><p class="sn-book-p en">' + S.map(function (s) {
-        return '<span class="sn-bs" data-k="' + s.k + '"><sup>' + s.k + '</sup>' + esc(s.en) + '</span>';
-      }).join(' ') + '</p></div>';
+    var c = content(), t = (c && c.titles[u]) || {}, S = sentences(u), r = c && c.reading && c.reading[u];
+    var title = r && r.bt ? r.bt : (t.en || '');
+    var body = r && r.t ? esc(r.t)   // 리딩 교재 지문 그대로
+      : S.map(function (s) { return esc(s.en); }).join(' ');
+    return '<div class="sn-book"><div class="sn-book-h"><span class="sn-book-no">' + String(u).padStart(2, '0') + '</span><div><b class="en">' + esc(title) + '</b>' +
+      (t.ko ? '<small>' + esc(t.ko) + '</small>' : '') + '</div></div><p class="sn-book-p en">' + body + '</p></div>';
   }
 
   function buildSlash(u) {
@@ -6668,7 +6670,7 @@ Views.supernova = (function () {
       body = '<p class="hint">아는 단어를 손들게 하고, 모르는 단어는 카드를 눌러 표시하세요. 표시한 카드는 뜻이 보입니다. 🔊 를 누르면 읽어 줍니다.</p><div class="sn-vgrid">' +
         (w.length ? w.map(function (x) { return '<div class="sn-vc"><b class="en" style="font-size:' + (fs + 4) + 'px">' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span><button class="sn-say" data-say="' + esc(x[0]) + '" aria-label="듣기">🔊</button></div>'; }).join('') : '<p class="hint">이 지문과 연결된 단어장 단어가 없습니다.</p>') + '</div>';
     } else if (tPart === 'text') {
-      body = '<div class="sn-tgl"><label><input type="checkbox" data-tg="slash" checked> 끊어읽기</label><label><input type="checkbox" data-tg="ko"> 해석</label><label><input type="checkbox" data-tg="ck"> 직독직해</label><label><input type="checkbox" data-tg="sv"> 문장 성분 (S·V·O·C·M)</label><label><input type="checkbox" data-tg="note" checked> 문법노트 표시</label></div>' +
+      body = '<details class="sn-bookwrap"><summary>리딩 교재 지문 그대로 보기</summary>' + SN.passageHtml(tUnit) + '</details>' + '<div class="sn-tgl"><label><input type="checkbox" data-tg="slash" checked> 끊어읽기</label><label><input type="checkbox" data-tg="ko"> 해석</label><label><input type="checkbox" data-tg="ck"> 직독직해</label><label><input type="checkbox" data-tg="sv"> 문장 성분 (S·V·O·C·M)</label><label><input type="checkbox" data-tg="note" checked> 문법노트 표시</label></div>' +
         '<div id="sn-text" class="sn-text no-ko no-ck no-sv" style="font-size:' + fs + 'px">' + S.map(function (s) {
           var nt = SN.noteOf(s.k);
           return '<div class="sn-ts"><span class="sn-tn">' + String(s.k).padStart(3, '0') + '</span><div><div class="en sn-te"><span class="sl">' + s.ch.map(esc).join('<i>/</i>') + '</span><span class="pl">' + esc(s.en) + '</span></div>' +

@@ -291,7 +291,7 @@ var SN = (function () {
       items: items, passage: u,
       html: function () {
         return items.map(function (it, i) {
-          return qWrap(it.s.k, esc(it.s.en) + '<div class="sn-choices sn-col">' + it.opts.map(function (o, j) {
+          return qWrap(i + 1, esc(it.s.en) + '<div class="sn-choices sn-col">' + it.opts.map(function (o, j) {
             return '<button type="button" class="sn-ch" data-i="' + i + '" data-j="' + j + '">' + esc(o) + '</button>';
           }).join('') + '</div>');
         }).join('');
@@ -399,11 +399,12 @@ var SN = (function () {
 
   /** 교재처럼 보이는 본문 (제목 + 한 덩어리 문단). 문장 번호는 작게 붙입니다. */
   function passageHtml(u) {
-    var c = content(), t = (c && c.titles[u]) || {}, S = sentences(u);
-    return '<div class="sn-book"><div class="sn-book-h"><span class="sn-book-no">' + String(u).padStart(2, '0') + '</span><div><b class="en">' + esc(t.en || '') + '</b>' +
-      (t.ko ? '<small>' + esc(t.ko) + '</small>' : '') + '</div></div><p class="sn-book-p en">' + S.map(function (s) {
-        return '<span class="sn-bs" data-k="' + s.k + '"><sup>' + s.k + '</sup>' + esc(s.en) + '</span>';
-      }).join(' ') + '</p></div>';
+    var c = content(), t = (c && c.titles[u]) || {}, S = sentences(u), r = c && c.reading && c.reading[u];
+    var title = r && r.bt ? r.bt : (t.en || '');
+    var body = r && r.t ? esc(r.t)   // 리딩 교재 지문 그대로
+      : S.map(function (s) { return esc(s.en); }).join(' ');
+    return '<div class="sn-book"><div class="sn-book-h"><span class="sn-book-no">' + String(u).padStart(2, '0') + '</span><div><b class="en">' + esc(title) + '</b>' +
+      (t.ko ? '<small>' + esc(t.ko) + '</small>' : '') + '</div></div><p class="sn-book-p en">' + body + '</p></div>';
   }
 
   function buildSlash(u) {

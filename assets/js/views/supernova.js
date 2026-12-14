@@ -104,7 +104,7 @@ Views.supernova = (function () {
       body = '<p class="hint">아는 단어를 손들게 하고, 모르는 단어는 카드를 눌러 표시하세요. 표시한 카드는 뜻이 보입니다. 🔊 를 누르면 읽어 줍니다.</p><div class="sn-vgrid">' +
         (w.length ? w.map(function (x) { return '<div class="sn-vc"><b class="en" style="font-size:' + (fs + 4) + 'px">' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span><button class="sn-say" data-say="' + esc(x[0]) + '" aria-label="듣기">🔊</button></div>'; }).join('') : '<p class="hint">이 지문과 연결된 단어장 단어가 없습니다.</p>') + '</div>';
     } else if (tPart === 'text') {
-      body = '<div class="sn-tgl"><label><input type="checkbox" data-tg="slash" checked> 끊어읽기</label><label><input type="checkbox" data-tg="ko"> 해석</label><label><input type="checkbox" data-tg="ck"> 직독직해</label><label><input type="checkbox" data-tg="sv"> 문장 성분 (S·V·O·C·M)</label><label><input type="checkbox" data-tg="note" checked> 문법노트 표시</label></div>' +
+      body = '<details class="sn-bookwrap"><summary>리딩 교재 지문 그대로 보기</summary>' + SN.passageHtml(tUnit) + '</details>' + '<div class="sn-tgl"><label><input type="checkbox" data-tg="slash" checked> 끊어읽기</label><label><input type="checkbox" data-tg="ko"> 해석</label><label><input type="checkbox" data-tg="ck"> 직독직해</label><label><input type="checkbox" data-tg="sv"> 문장 성분 (S·V·O·C·M)</label><label><input type="checkbox" data-tg="note" checked> 문법노트 표시</label></div>' +
         '<div id="sn-text" class="sn-text no-ko no-ck no-sv" style="font-size:' + fs + 'px">' + S.map(function (s) {
           var nt = SN.noteOf(s.k);
           return '<div class="sn-ts"><span class="sn-tn">' + String(s.k).padStart(3, '0') + '</span><div><div class="en sn-te"><span class="sl">' + s.ch.map(esc).join('<i>/</i>') + '</span><span class="pl">' + esc(s.en) + '</span></div>' +
