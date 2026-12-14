@@ -29,6 +29,7 @@ var SN = (function () {
   };
   var BOOK_ORDER = ['R', 'S', 'G', 'N'];
   var STEPS = {
+    lec:    { short: '강의', name: '강의 보기', book: 'R' },
     voca:   { short: '뜻', name: '단어 뜻', book: 'R' },
     spell:  { short: '철자', name: '단어 스펠링', book: 'R' },
     trans:  { short: '해석', name: '해석 고르기', book: 'R' },
@@ -136,6 +137,49 @@ var SN = (function () {
     var c = content(), q = c && c.rq && c.rq[u];
     return q && ((q.tf && q.tf.length) || q.mc) ? q : null;
   }
+  /** 지문 강의 { yt: 유튜브 영상 ID, dur: 길이(초), ch: [[초, 이름, 문장번호, 종류]], sent: [문장별 시작 초] } — 영상이 연결되지 않았으면 null */
+  function lecOf(u) {
+    var c = content(), L = c && c.lec && c.lec[u];
+    return L && L.yt ? L : null;
+  }
+  function mmss(t) { t = Math.max(0, Math.floor(t)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); }
+  /** 강의 플레이어 + 구간 목차 HTML (start: 시작 초) */
+  function lecHtml(u, start) {
+    var L = lecOf(u); if (!L) return '';
+    var src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(L.yt) + '?enablejsapi=1&rel=0&playsinline=1&modestbranding=1' +
+      (start ? '&start=' + Math.floor(start) + '&autoplay=1' : '') + '&origin=' + encodeURIComponent(location.origin);
+    return '<div class="sn-lec"><div class="sn-lec-v"><iframe id="sn-yt" src="' + src + '" title="강의 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>' +
+      '<div class="sn-lec-ch"><b>구간 바로가기</b>' + L.ch.map(function (x) {
+        var cls = x[3] === 'exam' || x[1].indexOf('★') >= 0 ? ' ex' : (x[1].indexOf('[') >= 0 ? ' pt' : '');
+        return '<button type="button" class="sn-lch' + cls + '" data-t="' + x[0] + '"><span>' + mmss(x[0]) + '</span>' + esc(x[1]) + '</button>';
+      }).join('') + '</div></div>';
+  }
+  /** 플레이어 조작: 구간 이동, 시청 시간 재기. onTick(시청 초, 현재 초) */
+  function bindLecture(el, onTick) {
+    var fr = el.querySelector('#sn-yt'); if (!fr) return function () {};
+    var watched = 0, last = null, live = false;
+    function send(o) { try { fr.contentWindow.postMessage(JSON.stringify(o), '*'); } catch (e) {} }
+    fr.addEventListener('load', function () { send({ event: 'listening', id: 'sn' }); });
+    function onMsg(e) {
+      if (!/youtube/.test(e.origin || '')) return;
+      var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+      if (!d || !d.info || typeof d.info.currentTime !== 'number') return;
+      live = true;
+      var t = d.info.currentTime;
+      if (last != null && t > last && t - last < 3) watched += t - last;
+      last = t;
+      if (onTick) onTick(watched, t);
+    }
+    window.addEventListener('message', onMsg);
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('.sn-lch'); if (!b) return;
+      send({ event: 'command', func: 'seekTo', args: [+b.dataset.t, true] });
+      send({ event: 'command', func: 'playVideo', args: [] });
+      last = null;
+    });
+    return { stop: function () { window.removeEventListener('message', onMsg); }, live: function () { return live; }, watched: function () { return watched; } };
+  }
+
   /** 리딩 교재에 실린 문제 [[질문, [보기], 정답번호, [근거 문장], 해설]] — 없으면 null */
   function bookQOf(u) {
     var c = content(), q = c && c.bq && c.bq[u];
@@ -149,6 +193,7 @@ var SN = (function () {
     var c = content(); if (!c) return [];
     if (book === 'R') {
       var out = [];
+      if (lecOf(u)) out.push('lec');
       if ((c.pv[u] || []).length >= 2) { out.push('voca'); out.push('spell'); }
       out.push('trans');
       if (compOf(u)) out.push('comp');
@@ -586,7 +631,7 @@ var SN = (function () {
     }
     var n0 = items.length;
     Q.forEach(function (q, i) {
-      items.push({ kind: 'mc', q: q[0], opts: q[1], answer: q[2], ev: q[3], ex: q[4] });
+      items.push({ kind: 'mc', q: q[0], opts: q[1], answer: q[2], ev: q[3], ex: q[4], t: q[5] });
       var lines = q[0].split('\n');
       html += qWrap(i + 1, esc(lines[0]) + (lines.length > 1 ? '<div class="sn-qbox">' + lines.slice(1).map(esc).join('<br>') + '</div>' : '') +
         '<div class="sn-choices sn-col">' + q[1].map(function (o, j) {
@@ -606,7 +651,7 @@ var SN = (function () {
           }
           var sel = el.querySelector('.sn-ch.on[data-i="' + i + '"]'), j = sel ? +sel.dataset.j : -1;
           if (j === it.answer) score++;
-          else wrong.push({ q: it.q.split('\n')[0], given: j >= 0 ? mark[j] + ' ' + it.opts[j] : '', answer: mark[it.answer] + ' ' + it.opts[it.answer], ev: it.ev, ex: it.ex });
+          else wrong.push({ q: it.q.split('\n')[0], given: j >= 0 ? mark[j] + ' ' + it.opts[j] : '', answer: mark[it.answer] + ' ' + it.opts[it.answer], ev: it.ev, ex: it.ex, t: it.t });
         });
         return { score: score, total: items.length, wrong: wrong };
       }
@@ -642,6 +687,7 @@ var SN = (function () {
     if (step === 'trans') return buildTrans(u);
     if (step === 'comp') return buildComp(u);
     if (step === 'book') return buildBook(u);
+    if (step === 'lec') return lecOf(u) ? { items: [1], lecture: u, html: function () { return lecHtml(u); }, grade: function () { return { score: 1, total: 1, wrong: [] }; } } : null;
     if (step === 'svoc') return buildSvoc(u);
     if (step === 'gram') return buildGram(sentences(u).map(function (s) { return { s: s }; }));
     if (step === 'blank') return buildBlank(u);
@@ -689,7 +735,8 @@ var SN = (function () {
           '<div class="sn-mine">내 답: ' + esc(w.given || '(안 씀)') + '</div>' +
           '<div class="sn-ans">정답: <span class="en">' + esc(w.answer) + '</span></div>' +
           (w.ev && w.ev.length ? '<div class="sn-ev"><b>근거 문장</b>' + w.ev.map(function (x) { return '<span class="en">' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
-          (w.ex ? '<div class="sn-ex"><b>해설</b> ' + esc(w.ex) + '</div>' : '') + '</div>';
+          (w.ex ? '<div class="sn-ex"><b>해설</b> ' + esc(w.ex) + '</div>' : '') +
+          (r.evUnit && w.t != null && w.t >= 0 && lecOf(r.evUnit) ? '<button type="button" class="btn sm sn-lecgo" data-act="lecat" data-u="' + r.evUnit + '" data-t="' + w.t + '">▶ 강의에서 이 문장 다시 보기 (' + mmss(w.t) + ')</button>' : '') + '</div>';
       }).join('') : '<p class="sn-hint">모두 맞았어요!</p>') +
       (r.evUnit && r.wrong.some(function (w) { return w.ev && w.ev.length; })
         ? '<details class="sn-evpass"><summary>지문에서 근거 문장 찾아보기</summary>' +
@@ -721,6 +768,6 @@ var SN = (function () {
     latest: latest, unitState: unitState, current: current,
     build: build, bindActivity: bindActivity, grade: grade, resultHtml: resultHtml, saveResult: saveResult,
     shuffle: shuffle, gparts: gparts, chunksOf: chunksOf, norm: norm,
-    compOf: compOf, bookQOf: bookQOf, svHtml: svHtml, passageHtml: passageHtml, ROLES: ROLES, ROLE_KO: ROLE_KO
+    compOf: compOf, bookQOf: bookQOf, lecOf: lecOf, lecHtml: lecHtml, bindLecture: bindLecture, mmss: mmss, svHtml: svHtml, passageHtml: passageHtml, ROLES: ROLES, ROLE_KO: ROLE_KO
   };
 })();

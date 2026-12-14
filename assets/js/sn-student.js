@@ -63,7 +63,8 @@ var SNStudent = (function () {
     var w = SN.latest(me.id, book, u, st), name = SN.STEPS[st].name;
     var cls = 'todo', tail = '할 차례';
     if (w && w.retry) { cls = 'retry'; tail = '다시 풀기'; }
-    else if (w) { cls = w.pct >= SN.PASS ? 'done' : 'low'; tail = w.pct + '점'; }
+    else if (w) { cls = w.pct >= SN.PASS ? 'done' : 'low'; tail = st === 'lec' ? w.pct + '% 시청' : w.pct + '점'; }
+    else if (st === 'lec') tail = '먼저 보기';
     return '<button type="button" class="snk-step ' + cls + '" data-book="' + book + '" data-unit="' + u + '" data-step="' + st + '"><b>' + esc(name) + '</b><span>' + tail + '</span></button>';
   }
   function bookCard(book) {
@@ -93,7 +94,39 @@ var SNStudent = (function () {
   }
 
   /* ---------- 3. 풀기 ---------- */
+  /* ---------- 강의 보기 ---------- */
+  var lecCtl = null;
+  function openLecture(u, start) {
+    idle(); u = +u;
+    var L = SN.lecOf(u); if (!L) { UI.toast('이 지문에는 아직 강의가 없어요.'); return; }
+    ctx = { book: 'R', unit: u, step: 'lec' }; act = null;
+    window.scrollTo(0, 0);
+    $('#sn-body').innerHTML = '<div class="snk-act snk-lecpage"><div class="snk-act-h"><button type="button" class="btn ghost" data-act="lecout">← 목록</button>' +
+      '<div><b>강의 보기</b><span>' + esc(SN.unitLabel('R', u)) + ' · ' + SN.mmss(L.dur) + '</span></div></div>' +
+      '<p class="sn-hint">강의를 끝까지 보고 [다 봤어요]를 눌러 주세요. 구간 버튼을 누르면 그 부분으로 바로 가요. 유튜브 톱니바퀴에서 속도도 바꿀 수 있어요.</p>' +
+      SN.lecHtml(u, start) +
+      '<div class="snk-lecbar"><div class="snk-lecprog"><i id="sn-lecp" style="width:0"></i></div><span id="sn-lect">시청 0%</span></div>' +
+      '<div class="snk-submit"><button type="button" class="btn primary lg" data-act="lecdone">다 봤어요</button></div></div>';
+    if (lecCtl && lecCtl.stop) lecCtl.stop();
+    lecCtl = SN.bindLecture($('#sn-body'), function (wsec) {
+      idle();
+      var pct = Math.min(100, Math.round(wsec / L.dur * 100));
+      $('#sn-lecp').style.width = pct + '%'; $('#sn-lect').textContent = '시청 ' + pct + '%';
+    });
+  }
+  function lecDone() {
+    var L = SN.lecOf(ctx.unit); if (!L) return showHome();
+    var live = lecCtl && lecCtl.live(), pct = live ? Math.min(100, Math.round(lecCtl.watched() / L.dur * 100)) : 100;
+    if (live && pct < SN.PASS && !confirm('아직 ' + pct + '%만 봤어요. 그래도 끝낼까요? (80% 이상 봐야 완료로 표시돼요)')) return;
+    var w = SN.saveResult(me, 'R', ctx.unit, 'lec', { score: pct >= SN.PASS ? 1 : 0, total: 1, pct: pct, wrong: [] }, { watched: pct, tracked: !!live });
+    if (home) homeSend(w); else if (window.Sync) Sync.push();
+    if (lecCtl && lecCtl.stop) lecCtl.stop(); lecCtl = null;
+    UI.toast(pct >= SN.PASS ? '강의 시청 완료! 이제 문제를 풀어 봐요.' : '시청 기록을 남겼어요.');
+    showHome();
+  }
+
   function openStep(book, u, st) {
+    if (st === 'lec') { openLecture(u); return; }
     idle();
     ctx = { book: book, unit: +u, step: st };
     act = SN.build(book, +u, st);
@@ -214,6 +247,9 @@ var SNStudent = (function () {
       if (a === 'pad') { code = ''; showPad(); }
       if (a === 'out') logout();
       if (a === 'home') showHome();
+      if (a === 'lecout') { if (lecCtl && lecCtl.stop) lecCtl.stop(); lecCtl = null; showHome(); }
+      if (a === 'lecdone') lecDone();
+      if (a === 'lecat') { openLecture(b.dataset.u, +b.dataset.t); return; }
       if (a === 'grade') doGrade();
       if (a === 'prev') { page--; showPage(); window.scrollTo(0, 0); }
       if (a === 'next') { page++; showPage(); window.scrollTo(0, 0); }

@@ -89,7 +89,7 @@ Views.supernova = (function () {
   }
 
   /* ---------- 2. 수업 화면 (전자칠판) ---------- */
-  var PARTS = [['voca', '단어 체크'], ['text', '본문'], ['comp', '내용 확인'], ['quiz', '문제 풀이'], ['note', '문법노트']];
+  var PARTS = [['lec', '강의 영상'], ['voca', '단어 체크'], ['text', '본문'], ['comp', '내용 확인'], ['quiz', '문제 풀이'], ['note', '문법노트']];
   function teachView() {
     var S = SN.sentences(tUnit), c = SN.content(), fs = 18 + fontStep * 3;
     var head = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">' +
@@ -99,7 +99,10 @@ Views.supernova = (function () {
       '<button class="btn" id="sn-wb">워크북 인쇄</button></div>' +
       '<div class="sn-tabs">' + PARTS.map(function (x) { return '<button class="btn sm ' + (x[0] === tPart ? 'primary' : 'ghost') + '" data-part="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
     var body = '';
-    if (tPart === 'voca') {
+    if (tPart === 'lec') {
+      body = SN.lecOf(tUnit) ? '<p class="hint">교실 TV로 강의를 함께 보거나, 필요한 구간만 골라 틀어 주세요. 오른쪽 목록의 ★는 출제포인트, [ ]는 구문·오답포인트 문장입니다.</p>' + SN.lecHtml(tUnit)
+        : '<p class="hint">이 지문에는 아직 강의 영상이 연결되지 않았습니다. 자료 파일에 강의 링크를 넣으면 여기서 바로 틀 수 있습니다.</p>';
+    } else if (tPart === 'voca') {
       var w = c.pv[tUnit] || [];
       body = '<p class="hint">아는 단어를 손들게 하고, 모르는 단어는 카드를 눌러 표시하세요. 표시한 카드는 뜻이 보입니다. 🔊 를 누르면 읽어 줍니다.</p><div class="sn-vgrid">' +
         (w.length ? w.map(function (x) { return '<div class="sn-vc"><b class="en" style="font-size:' + (fs + 4) + 'px">' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span><button class="sn-say" data-say="' + esc(x[0]) + '" aria-label="듣기">🔊</button></div>'; }).join('') : '<p class="hint">이 지문과 연결된 단어장 단어가 없습니다.</p>') + '</div>';
@@ -507,7 +510,10 @@ Views.supernova = (function () {
       return '<button class="btn ' + (t[0] === tab ? 'primary' : 'ghost') + '" data-tab="' + t[0] + '">' + t[1] + '</button>';
     }).join('') + '<a class="btn ghost" href="supernova.html" target="_blank" rel="noopener" style="margin-left:auto">학생 화면 열기 ↗</a></div>' + body + '</div>';
     bind(el.firstChild, el);
+    if (lecCtl && lecCtl.stop) lecCtl.stop();
+    lecCtl = tab === 'teach' && tPart === 'lec' ? SN.bindLecture(el.firstChild) : null;
   }
+  var lecCtl = null;
 
   function bind(root, el) {
     root.addEventListener('click', function (e) {
