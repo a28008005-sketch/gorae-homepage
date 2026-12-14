@@ -288,10 +288,10 @@ var SN = (function () {
       return { s: s, answer: s.ko, opts: shuffle(set, s.k * 3 + 1).map(function (o) { return o[0]; }) };
     });
     return {
-      items: items,
+      items: items, passage: u,
       html: function () {
         return items.map(function (it, i) {
-          return qWrap(i + 1, esc(it.s.en) + '<div class="sn-choices sn-col">' + it.opts.map(function (o, j) {
+          return qWrap(it.s.k, esc(it.s.en) + '<div class="sn-choices sn-col">' + it.opts.map(function (o, j) {
             return '<button type="button" class="sn-ch" data-i="' + i + '" data-j="' + j + '">' + esc(o) + '</button>';
           }).join('') + '</div>');
         }).join('');
@@ -397,6 +397,15 @@ var SN = (function () {
     };
   }
 
+  /** 교재처럼 보이는 본문 (제목 + 한 덩어리 문단). 문장 번호는 작게 붙입니다. */
+  function passageHtml(u) {
+    var c = content(), t = (c && c.titles[u]) || {}, S = sentences(u);
+    return '<div class="sn-book"><div class="sn-book-h"><span class="sn-book-no">' + String(u).padStart(2, '0') + '</span><div><b class="en">' + esc(t.en || '') + '</b>' +
+      (t.ko ? '<small>' + esc(t.ko) + '</small>' : '') + '</div></div><p class="sn-book-p en">' + S.map(function (s) {
+        return '<span class="sn-bs" data-k="' + s.k + '"><sup>' + s.k + '</sup>' + esc(s.en) + '</span>';
+      }).join(' ') + '</p></div>';
+  }
+
   function buildSlash(u) {
     var S = sentences(u);
     // 모범 끊어읽기: 직독직해 조각이 끝나는 단어 위치
@@ -407,13 +416,16 @@ var SN = (function () {
     });
     var html = S.map(function (s, n) {
       var w = s.en.split(' ');
-      return '<div class="sn-q" data-sl="' + n + '"><div class="sn-qe en"><b class="sn-no">' + (n + 1) + '.</b> ' +
-        w.map(function (x, j) {
-          return '<span class="sn-w">' + esc(x) + '</span>' + (j < w.length - 1 ? '<button type="button" class="sn-gap" data-gap="' + j + '" aria-label="여기서 끊기"></button>' : '');
-        }).join('') + '</div><div class="sn-hint">단어 사이를 눌러 끊어 읽을 곳에 / 를 넣으세요.</div></div>';
+      return '<div class="sn-q sn-slq" data-sl="' + n + '"><div class="sn-qnum">' + String(s.k).padStart(3, '0') + '</div>' +
+        '<div class="sn-slline en">' + w.map(function (x, j) {
+          return j < w.length - 1
+            ? '<button type="button" class="sn-wd sn-gap" data-gap="' + j + '">' + esc(x) + '</button>'
+            : '<span class="sn-wd last">' + esc(x) + '</span>';
+        }).join('') + '</div>' +
+        '<div class="sn-hint">끊어 읽을 곳 <b>바로 앞 단어</b>를 누르면 그 뒤에 <b class="sn-slmark">/</b> 가 생겨요. 다시 누르면 지워져요.</div></div>';
     }).join('');
     return {
-      items: S,
+      items: S, paged: true,
       html: function () { return html; },
       grade: function (el) {
         var wrong = [], score = 0, total = 0;
@@ -444,7 +456,7 @@ var SN = (function () {
       }).join(''), '영어 조각마다 알맞은 우리말 조각을 고르세요.');
     }).join('');
     return {
-      items: qs,
+      items: qs, paged: true,
       html: function () { return html; },
       grade: function (el) {
         var wrong = [], score = 0;
@@ -471,7 +483,7 @@ var SN = (function () {
       }).join('') + '</div>');
     }).join('');
     return {
-      items: items,
+      items: items, passage: u,
       html: function () { return html; },
       grade: function (el) {
         var wrong = [], score = 0;
@@ -520,9 +532,9 @@ var SN = (function () {
       return '<div class="sn-q"><div class="sn-qe en"><b class="sn-no">' + (n + 1) + '.</b> ' + line + '</div>' + rows + '</div>';
     }).join('');
     return {
-      items: qs,
+      items: qs, paged: true,
       html: function () {
-        return '<p class="sn-hint">번호가 붙은 단어가 문장에서 어떤 성분(의 중심)인지 고르세요. ' +
+        return '<p class="sn-hint sn-pagehint">번호가 붙은 단어가 문장에서 어떤 성분(의 중심)인지 고르세요. ' +
           ROLES.map(function (r) { return r + ' ' + ROLE_KO[r]; }).join(' · ') + '</p>' + html;
       },
       grade: function (el) {
@@ -638,6 +650,6 @@ var SN = (function () {
     latest: latest, unitState: unitState, current: current,
     build: build, bindActivity: bindActivity, grade: grade, resultHtml: resultHtml, saveResult: saveResult,
     shuffle: shuffle, gparts: gparts, chunksOf: chunksOf, norm: norm,
-    compOf: compOf, svHtml: svHtml, ROLES: ROLES, ROLE_KO: ROLE_KO
+    compOf: compOf, svHtml: svHtml, passageHtml: passageHtml, ROLES: ROLES, ROLE_KO: ROLE_KO
   };
 })();
