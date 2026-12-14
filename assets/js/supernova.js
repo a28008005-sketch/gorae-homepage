@@ -2,8 +2,8 @@
  * 원생관리 [슈퍼노바] 화면과 학생용 태블릿 화면(supernova.html)이 함께 씁니다.
  *
  * 세 교재는 같은 69개 지문 · 459문장(번호 001~459, 지문 _01~_69)을 함께 씁니다.
- *   R 리딩       : 지문 1~69  → 단어 뜻 · 단어 스펠링 · 해석 고르기
- *   S 신택스     : 지문 1~69  → 끊어읽기 · 직독직해          (SUPER SYNTAX 1)
+ *   R 리딩       : 지문 1~69  → 단어 뜻 · 단어 스펠링 · 해석 고르기 · 내용 확인(T/F·객관식)
+ *   S 신택스     : 지문 1~69  → 끊어읽기 · 문장 성분(S·V·O·C·M) · 직독직해   (SUPER SYNTAX 1)
  *   G 노바 그래머 : 지문 1~69  → 어법 선택 · 문장 배열 · 빈칸   (NOVA GRAMMAR 1 Part 2~4)
  *   N 문법노트   : 22개 파트   → 예문 어법 · 예문 배열 · 개념 확인 (NOVA GRAMMAR 1 Part 5, 정리용)
  *
@@ -13,6 +13,8 @@
  *   C : 모두 반 단체 진도
  *
  * 정답은 모두 본문 원문(교재 문장)에서 계산합니다. 사람이 따로 적은 정답 칸은 쓰지 않습니다.
+ * 예외 두 가지: 문장 성분(sv)은 본사 Syntax PPT 의 성분 표시를, 내용 확인(rq)은 본사 강의노트
+ * 문항을 본문 근거로 정답 확인한 것을 씁니다 (자료 파일에 들어 있습니다).
  * 교재 문장은 저작권 자료라 저장소(공개)에 넣지 않고, 원장님이 자료 파일을 한 번 불러오면
  * 로그인한 기기끼리만 클라우드로 공유됩니다.
  */
@@ -30,10 +32,12 @@ var SN = (function () {
     voca:   { short: '뜻', name: '단어 뜻', book: 'R' },
     spell:  { short: '철자', name: '단어 스펠링', book: 'R' },
     trans:  { short: '해석', name: '해석 고르기', book: 'R' },
+    comp:   { short: '내용', name: '내용 확인', book: 'R' },
     gram:   { short: '어법', name: '어법 선택', book: 'G' },
     order:  { short: '배열', name: '문장 배열', book: 'G' },
     blank:  { short: '빈칸', name: '빈칸 채우기', book: 'G' },
     slash:  { short: '끊기', name: '끊어읽기', book: 'S' },
+    svoc:   { short: '성분', name: '문장 성분', book: 'S' },
     chunk:  { short: '직독', name: '직독직해', book: 'S' },
     gpoint: { short: '어법', name: '예문 어법', book: 'N' },
     gorder: { short: '배열', name: '예문 배열', book: 'N' },
@@ -126,6 +130,14 @@ var SN = (function () {
     if (!noteMap) { noteMap = {}; c.grammar.forEach(function (g) { g.pts.forEach(function (x) { if (x[0]) noteMap[x[0]] = (noteMap[x[0]] ? noteMap[x[0]] + ' · ' : '') + x[1]; }); }); }
     return noteMap[k] || '';
   }
+  /** 지문의 내용 확인 문항 { tf:[[문장, 참거짓]], mc:{q, o:[보기], a} } — 없으면 null */
+  function compOf(u) {
+    var c = content(), q = c && c.rq && c.rq[u];
+    return q && ((q.tf && q.tf.length) || q.mc) ? q : null;
+  }
+  /* 문장 성분 이름 (본사 Syntax 교재 표기) */
+  var ROLES = ['S', 'V', 'O', 'C', 'OC', 'M'];
+  var ROLE_KO = { S: '주어', V: '동사', O: '목적어', C: '보어', OC: '목적격보어', M: '수식어' };
   function chunkable(s) { return s.ck && s.ck.length === s.ch.length && s.ch.length >= 2; }
   function stepsOf(book, u) {
     var c = content(); if (!c) return [];
@@ -133,6 +145,7 @@ var SN = (function () {
       var out = [];
       if ((c.pv[u] || []).length >= 2) { out.push('voca'); out.push('spell'); }
       out.push('trans');
+      if (compOf(u)) out.push('comp');
       return out;
     }
     if (book === 'G') {
@@ -144,6 +157,7 @@ var SN = (function () {
     }
     if (book === 'S') {
       var o2 = ['slash'];
+      if (sentences(u).some(function (s) { return s.sv && s.sv.length; })) o2.push('svoc');
       if (sentences(u).some(chunkable)) o2.push('chunk');
       return o2;
     }
@@ -443,6 +457,86 @@ var SN = (function () {
     };
   }
 
+  function buildComp(u) {
+    var q = compOf(u) || { tf: [] }, items = [];
+    (q.tf || []).forEach(function (t) { items.push({ kind: 'tf', q: t[0], answer: t[1] }); });
+    if (q.mc) items.push({ kind: 'mc', q: q.mc.q, opts: q.mc.o, answer: q.mc.a });
+    var circled = ['①', '②', '③', '④', '⑤', '⑥'];
+    var html = items.map(function (it, i) {
+      if (it.kind === 'tf') {
+        return qWrap(i + 1, esc(it.q) + ' <span class="sn-opt sn-tf" data-g="' + i + '"><button type="button" data-j="1">T</button><button type="button" data-j="0">F</button></span>', '본문 내용과 맞으면 T, 틀리면 F');
+      }
+      return qWrap(i + 1, esc(it.q) + '<div class="sn-choices sn-col">' + it.opts.map(function (o, j) {
+        return '<button type="button" class="sn-ch" data-i="' + i + '" data-j="' + j + '"><span class="sn-cn">' + circled[j] + '</span> ' + esc(o) + '</button>';
+      }).join('') + '</div>');
+    }).join('');
+    return {
+      items: items,
+      html: function () { return html; },
+      grade: function (el) {
+        var wrong = [], score = 0;
+        items.forEach(function (it, i) {
+          if (it.kind === 'tf') {
+            var b = el.querySelector('.sn-opt[data-g="' + i + '"] button.on'), gv = b ? b.dataset.j === '1' : null;
+            if (gv === it.answer) score++; else wrong.push({ q: it.q, given: gv == null ? '' : (gv ? 'T' : 'F'), answer: it.answer ? 'T (맞다)' : 'F (틀리다)' });
+          } else {
+            var sel = el.querySelector('.sn-ch.on[data-i="' + i + '"]'), j = sel ? +sel.dataset.j : -1;
+            if (j === it.answer) score++; else wrong.push({ q: it.q, given: j >= 0 ? circled[j] + ' ' + it.opts[j] : '', answer: circled[it.answer] + ' ' + it.opts[it.answer] });
+          }
+        });
+        return { score: score, total: items.length, wrong: wrong };
+      }
+    };
+  }
+
+  /** 문장을 단어로 나누고, 성분 표시가 붙은 단어에 번호를 매깁니다. */
+  function svWords(s) {
+    var w = s.en.split(' '), mark = {};
+    (s.sv || []).forEach(function (x, n) { mark[x[0]] = { role: x[1], n: n }; });
+    return { w: w, mark: mark };
+  }
+  /** 성분 표시를 단어 위에 얹은 HTML (선생님 화면·정답용) */
+  function svHtml(s) {
+    var d = svWords(s);
+    return d.w.map(function (x, j) {
+      var m = d.mark[j];
+      return m ? '<span class="sn-svw"><em class="r-' + m.role + '">' + m.role + '</em>' + esc(x) + '</span>' : esc(x);
+    }).join(' ');
+  }
+  function buildSvoc(u) {
+    var S = sentences(u).filter(function (s) { return s.sv && s.sv.length; }), qs = [];
+    var circled = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫'.split('');
+    var html = S.map(function (s, n) {
+      var d = svWords(s), first = qs.length;
+      var line = d.w.map(function (x, j) {
+        var m = d.mark[j];
+        return m ? '<span class="sn-svt"><sup>' + circled[m.n] + '</sup>' + esc(x) + '</span>' : esc(x);
+      }).join(' ');
+      var rows = s.sv.map(function (x, m) {
+        var id = qs.length; qs.push({ s: s, word: tokSplit(d.w[x[0]])[1], answer: x[1] });
+        return '<div class="sn-svrow"><span class="en"><b>' + circled[m] + '</b> ' + esc(tokSplit(d.w[x[0]])[1]) + '</span><span class="sn-opt" data-g="' + id + '">' +
+          ROLES.map(function (r) { return '<button type="button" data-r="' + r + '">' + r + '</button>'; }).join('') + '</span></div>';
+      }).join('');
+      return '<div class="sn-q"><div class="sn-qe en"><b class="sn-no">' + (n + 1) + '.</b> ' + line + '</div>' + rows + '</div>';
+    }).join('');
+    return {
+      items: qs,
+      html: function () {
+        return '<p class="sn-hint">번호가 붙은 단어가 문장에서 어떤 성분(의 중심)인지 고르세요. ' +
+          ROLES.map(function (r) { return r + ' ' + ROLE_KO[r]; }).join(' · ') + '</p>' + html;
+      },
+      grade: function (el) {
+        var wrong = [], score = 0;
+        qs.forEach(function (q, i) {
+          var b = el.querySelector('.sn-opt[data-g="' + i + '"] button.on'), v = b ? b.dataset.r : '';
+          if (v === q.answer) score++;
+          else wrong.push({ q: q.s.en + '  →  ' + q.word, given: v ? v + ' ' + ROLE_KO[v] : '', answer: q.answer + ' ' + ROLE_KO[q.answer], k: q.s.k });
+        });
+        return { score: score, total: qs.length, wrong: wrong };
+      }
+    };
+  }
+
   function buildMap(u) {
     var g = content().grammar[u - 1], items = [];
     (g.map || []).forEach(function (m) { m[1].forEach(function (a, j) { items.push({ q: m[0], idx: j, answer: a, many: m[1].length }); }); });
@@ -470,6 +564,8 @@ var SN = (function () {
     if (step === 'voca') return buildVoca(u);
     if (step === 'spell') return buildSpell(u);
     if (step === 'trans') return buildTrans(u);
+    if (step === 'comp') return buildComp(u);
+    if (step === 'svoc') return buildSvoc(u);
     if (step === 'gram') return buildGram(sentences(u).map(function (s) { return { s: s }; }));
     if (step === 'blank') return buildBlank(u);
     if (step === 'order') return buildOrder(sentences(u).map(function (s) { return { s: s }; }));
@@ -541,6 +637,7 @@ var SN = (function () {
     classPlan: classPlan, studentPlan: studentPlan, modeOf: modeOf, whoOf: whoOf,
     latest: latest, unitState: unitState, current: current,
     build: build, bindActivity: bindActivity, grade: grade, resultHtml: resultHtml, saveResult: saveResult,
-    shuffle: shuffle, gparts: gparts, chunksOf: chunksOf, norm: norm
+    shuffle: shuffle, gparts: gparts, chunksOf: chunksOf, norm: norm,
+    compOf: compOf, svHtml: svHtml, ROLES: ROLES, ROLE_KO: ROLE_KO
   };
 })();

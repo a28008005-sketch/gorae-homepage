@@ -1,19 +1,27 @@
-/* ===== 슈퍼노바 학생 화면 (학원 태블릿·PC 전용) =====
- * 학생이 학부모 휴대폰 뒤 4자리를 누르고, 자기 이름을 고른 뒤
- * 오늘 할 리딩·신택스·그래머 활동을 풀면 결과가 원생관리로 바로 올라갑니다.
- * 기기는 출결 태블릿처럼 학원 계정으로 한 번 로그인해 둡니다.
+/* ===== 슈퍼노바 학생 화면 =====
+ * ① 학원 태블릿·PC: 학생이 학부모 휴대폰 뒤 4자리를 누르고, 자기 이름을 고른 뒤
+ *    오늘 할 리딩·신택스·그래머 활동을 풀면 결과가 원생관리로 바로 올라갑니다.
+ *    기기는 출결 태블릿처럼 학원 계정으로 한 번 로그인해 둡니다.
+ * ② 집 (QR): supernova.html#h=학생코드 로 열면 학원 계정 없이 그 학생 것만 받습니다.
+ *    서버 함수(supabase/supernova-home.sql)가 코드를 확인해 주고, 결과도 그 학생 이름으로만 올립니다.
  */
 var SNStudent = (function () {
 
   var DIGITS = 4, IDLE_MS = 5 * 60 * 1000;
   var root = null, code = '', me = null, act = null, ctx = null, idleTimer = null;
+  var home = null;   // 집 접속일 때 { code } — 학원 계정 없이 서버 함수로만 주고받습니다
+  var PENDING_KEY = 'sn_home_pending';
 
   function $(s) { return root.querySelector(s); }
   function digits(v) { return String(v || '').replace(/[^0-9]/g, ''); }
   function esc(s) { return U.esc(s); }
 
-  function idle() { clearTimeout(idleTimer); idleTimer = setTimeout(logout, IDLE_MS); }
-  function logout() { clearTimeout(idleTimer); me = null; act = null; code = ''; showPad(); }
+  function idle() { if (home) return; clearTimeout(idleTimer); idleTimer = setTimeout(logout, IDLE_MS); }
+  function logout() {
+    clearTimeout(idleTimer); act = null; code = '';
+    if (home) { $('#sn-body').innerHTML = '<div class="snk-pad-wrap"><h2>오늘 공부 끝!</h2><p>' + esc(me ? me.name : '') + ', 수고했어요. 결과는 선생님께 전달됐어요.</p><button class="btn primary" data-act="home">다시 보기</button></div>'; return; }
+    me = null; showPad();
+  }
 
   function matches(last4) {
     return Store.students({ active: true }).filter(function (s) {
@@ -100,7 +108,7 @@ var SNStudent = (function () {
   function doGrade() {
     var r = SN.grade(act, $('#sn-act'));
     var w = SN.saveResult(me, ctx.book, ctx.unit, ctx.step, r);
-    if (window.Sync) Sync.push();
+    if (home) homeSend(w); else if (window.Sync) Sync.push();
     var selfable = r.wrong.some(function (x) { return x.self; });
     $('#sn-body').innerHTML = '<div class="snk-act"><div class="snk-act-h"><div><b>' + esc(SN.STEPS[ctx.step].name) + ' 결과</b><span>' + esc(SN.unitLabel(ctx.book, ctx.unit)) + '</span></div></div>' +
       SN.resultHtml(r) +
@@ -118,9 +126,55 @@ var SNStudent = (function () {
       w.score = Math.min(w.total, w.score + boxes.length);
       w.pct = Math.round(w.score / w.total * 100);
       Store.saveSnWork(w);
-      if (window.Sync) Sync.push();
+      if (home) homeSend(w); else if (window.Sync) Sync.push();
     }
     showHome();
+  }
+
+  /* ---------- 집 접속 (QR) ---------- */
+  function cloudCfg() { return (window.Sync && Sync.defaults) ? Sync.defaults() : { url: '', anonKey: '' }; }
+  function homeCall(name, args) { var c = cloudCfg(); return Cloud.rpc(c.url, c.anonKey, name, args); }
+  function pending() { try { return JSON.parse(localStorage.getItem(PENDING_KEY) || '[]'); } catch (e) { return []; } }
+  function setPending(list) { try { localStorage.setItem(PENDING_KEY, JSON.stringify(list)); } catch (e) {} }
+  function homeStatus(msg, bad) { var el = document.getElementById('sn-status'); if (el) { el.textContent = msg || ''; el.className = 'snk-status' + (bad ? ' bad' : ''); } }
+  /** 결과 한 건을 서버로 보냅니다. 못 보내면 기기에 두었다가 다음에 다시 보냅니다. */
+  function homeSend(w) {
+    var list = pending().filter(function (x) { return x.id !== w.id; });
+    list.push({ id: w.id, data: w }); setPending(list);
+    return homeFlush();
+  }
+  function homeFlush() {
+    var list = pending(); if (!list.length || !home) return Promise.resolve();
+    var one = list[0];
+    return homeCall('sn_home_save', { p_code: home.code, p_id: one.id, p_data: one.data }).then(function (ok) {
+      if (!ok) throw new Error('저장을 받아 주지 않았어요');
+      setPending(pending().filter(function (x) { return x.id !== one.id; }));
+      homeStatus('결과를 선생님께 보냈어요');
+      return homeFlush();
+    }).catch(function (e) { homeStatus('결과를 아직 못 보냈어요 (' + (e.message || '연결 오류') + ') — 인터넷이 되면 다시 보냅니다', true); });
+  }
+  function homeAsk(msg) {
+    $('#sn-body').innerHTML = '<div class="snk-pad-wrap"><h2>집에서 슈퍼노바</h2><p class="snk-msg">' + esc(msg || '선생님께 받은 학생 코드를 넣어 주세요.') + '</p>' +
+      '<input id="sn-hcode" class="sn-map en" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="학생 코드 8자리" style="max-width:260px;text-align:center;font-size:22px;letter-spacing:3px">' +
+      '<p><button class="btn primary lg" data-act="hgo">들어가기</button></p></div>';
+  }
+  function homeBoot(c) {
+    home = { code: String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '') };
+    $('#sn-gear') && ($('#sn-gear').style.display = 'none');
+    if (home.code.length < 8) { homeAsk(); return; }
+    $('#sn-body').innerHTML = '<div class="snk-pad-wrap"><h2>불러오는 중…</h2></div>';
+    homeCall('sn_home_get', { p_code: home.code }).then(function (res) {
+      if (!res || !res.rows || !res.student) { homeAsk('코드가 맞지 않아요. 선생님께 받은 코드를 다시 확인해 주세요.'); return; }
+      Store.applyRemote(res.rows);
+      var s = Store.student(res.student);
+      if (!s) { homeAsk('학생 정보를 찾지 못했어요. 선생님께 말씀드려 주세요.'); return; }
+      try { history.replaceState(null, '', location.pathname + '#h=' + home.code); } catch (e) {}
+      me = s; showHome(); homeFlush();
+    }).catch(function (e) { homeAsk(e.message || '연결하지 못했어요. 인터넷을 확인해 주세요.'); });
+  }
+  function homeCodeFromUrl() {
+    var m = (location.hash || '').match(/[#&]h=([A-Za-z0-9]+)/) || (location.search || '').match(/[?&]h=([A-Za-z0-9]+)/);
+    return m ? m[1] : (/[#&?]home\b/.test(location.hash + location.search) ? '' : null);
   }
 
   function bind() {
@@ -137,10 +191,12 @@ var SNStudent = (function () {
       if (a === 'home') showHome();
       if (a === 'grade') doGrade();
       if (a === 'after') after(b.dataset.id);
+      if (a === 'hgo') { var v = root.querySelector('#sn-hcode'); homeBoot(v ? v.value : ''); }
     });
     root.addEventListener('input', idle);
     document.addEventListener('keydown', function (e) {
-      if (me) return;
+      if (home && e.key === 'Enter' && e.target && e.target.id === 'sn-hcode') { homeBoot(e.target.value); return; }
+      if (me || home) return;
       if (/^[0-9]$/.test(e.key)) press(e.key);
       if (e.key === 'Backspace') press('←');
     });
@@ -154,6 +210,8 @@ var SNStudent = (function () {
   function boot() {
     root = document.getElementById('sn-app');
     bind();
+    var hc = homeCodeFromUrl();
+    if (hc !== null) { homeBoot(hc); Store.onChange(function () { if (me && !act) showHome(); }); return; }
     showPad();
     Sync.onStatus(function (s) {
       var el = document.getElementById('sn-status');
@@ -165,5 +223,5 @@ var SNStudent = (function () {
   }
   document.addEventListener('DOMContentLoaded', boot);
 
-  return { press: press, login: login, openStep: openStep, logout: logout };
+  return { press: press, login: login, openStep: openStep, logout: logout, homeBoot: homeBoot, homeFlush: homeFlush };
 })();

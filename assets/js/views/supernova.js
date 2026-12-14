@@ -89,7 +89,7 @@ Views.supernova = (function () {
   }
 
   /* ---------- 2. 수업 화면 (전자칠판) ---------- */
-  var PARTS = [['voca', '단어 체크'], ['text', '본문'], ['quiz', '문제 풀이'], ['note', '문법노트']];
+  var PARTS = [['voca', '단어 체크'], ['text', '본문'], ['comp', '내용 확인'], ['quiz', '문제 풀이'], ['note', '문법노트']];
   function teachView() {
     var S = SN.sentences(tUnit), c = SN.content(), fs = 18 + fontStep * 3;
     var head = '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px">' +
@@ -104,13 +104,23 @@ Views.supernova = (function () {
       body = '<p class="hint">아는 단어를 손들게 하고, 모르는 단어는 카드를 눌러 표시하세요. 표시한 카드는 뜻이 보입니다. 🔊 를 누르면 읽어 줍니다.</p><div class="sn-vgrid">' +
         (w.length ? w.map(function (x) { return '<div class="sn-vc"><b class="en" style="font-size:' + (fs + 4) + 'px">' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span><button class="sn-say" data-say="' + esc(x[0]) + '" aria-label="듣기">🔊</button></div>'; }).join('') : '<p class="hint">이 지문과 연결된 단어장 단어가 없습니다.</p>') + '</div>';
     } else if (tPart === 'text') {
-      body = '<div class="sn-tgl"><label><input type="checkbox" data-tg="slash" checked> 끊어읽기</label><label><input type="checkbox" data-tg="ko"> 해석</label><label><input type="checkbox" data-tg="ck"> 직독직해</label><label><input type="checkbox" data-tg="note" checked> 문법노트 표시</label></div>' +
-        '<div id="sn-text" class="sn-text no-ko no-ck" style="font-size:' + fs + 'px">' + S.map(function (s) {
+      body = '<div class="sn-tgl"><label><input type="checkbox" data-tg="slash" checked> 끊어읽기</label><label><input type="checkbox" data-tg="ko"> 해석</label><label><input type="checkbox" data-tg="ck"> 직독직해</label><label><input type="checkbox" data-tg="sv"> 문장 성분 (S·V·O·C·M)</label><label><input type="checkbox" data-tg="note" checked> 문법노트 표시</label></div>' +
+        '<div id="sn-text" class="sn-text no-ko no-ck no-sv" style="font-size:' + fs + 'px">' + S.map(function (s) {
           var nt = SN.noteOf(s.k);
           return '<div class="sn-ts"><span class="sn-tn">' + String(s.k).padStart(3, '0') + '</span><div><div class="en sn-te"><span class="sl">' + s.ch.map(esc).join('<i>/</i>') + '</span><span class="pl">' + esc(s.en) + '</span></div>' +
+            (s.sv && s.sv.length ? '<div class="en sn-tsv">' + SN.svHtml(s) + '</div>' : '') +
             '<div class="sn-tk">' + esc(s.ko) + '</div>' + (s.ck ? '<div class="sn-tc">' + s.ck.map(esc).join(' / ') + '</div>' : '') +
             (nt ? '<div class="sn-tnote">문법노트 · ' + esc(nt) + '</div>' : '') + '</div><button class="sn-say" data-say="' + esc(s.en) + '" aria-label="듣기">🔊</button></div>';
         }).join('') + '</div>';
+    } else if (tPart === 'comp') {
+      var cq = SN.compOf(tUnit), cn = ['①', '②', '③', '④', '⑤'];
+      body = !cq ? '<p class="hint">이 지문에는 내용 확인 문항이 없습니다.</p>' :
+        '<p class="hint">본사 강의노트 문항입니다. 본문에 근거가 있는 문항만 남겼고, 정답은 본문으로 확인했습니다. 학생 답을 들은 뒤 [정답]을 누르세요.</p><div style="font-size:' + fs + 'px">' +
+        (cq.tf || []).map(function (t, i) {
+          return '<div class="sn-q"><div class="sn-qe en"><b class="sn-no">' + (i + 1) + '.</b> ' + esc(t[0]) + ' <span class="sn-opt"><button type="button" data-ans="' + (t[1] ? 1 : 0) + '">T</button><button type="button" data-ans="' + (t[1] ? 0 : 1) + '">F</button></span> <button class="btn sm ghost" data-reveal>정답</button></div></div>';
+        }).join('') +
+        (cq.mc ? '<div class="sn-q"><div class="sn-qe en"><b class="sn-no">' + ((cq.tf || []).length + 1) + '.</b> ' + esc(cq.mc.q) + ' <button class="btn sm ghost" data-reveal>정답</button><div class="sn-choices sn-col">' +
+          cq.mc.o.map(function (o, j) { return '<span class="sn-opt"><button type="button" data-ans="' + (j === cq.mc.a ? 1 : 0) + '">' + cn[j] + ' ' + esc(o) + '</button></span>'; }).join('') + '</div></div></div>' : '') + '</div>';
     } else if (tPart === 'quiz') {
       body = '<p class="hint">노바 그래머 Part 2 어법 선택을 함께 풀어 봅니다. 학생 답을 들은 뒤 [정답]을 누르세요.</p><div style="font-size:' + fs + 'px">' +
         S.map(function (s) {
@@ -172,12 +182,12 @@ Views.supernova = (function () {
   }
 
   /* 워크북 인쇄 — 본사 CS 과제 유형(직독직해·어법·빈칸·배열) + 단어 시험. 정답지는 골라서. 날짜는 찍지 않습니다. */
-  var WB_TYPES = [['read', '본문 + 해석'], ['kor', '해석 쓰기'], ['chunk', '직독직해 쓰기'], ['gram', '어법 선택'], ['order', '문장 배열 영작'], ['blank', '빈칸 채우기'], ['voca', '단어 시험']];
+  var WB_TYPES = [['read', '본문 + 해석'], ['kor', '해석 쓰기'], ['comp', '내용 확인 (T/F·객관식)'], ['svoc', '문장 성분 표시'], ['chunk', '직독직해 쓰기'], ['gram', '어법 선택'], ['order', '문장 배열 영작'], ['blank', '빈칸 채우기'], ['voca', '단어 시험']];
   function workbookDialog() {
     var ac = Store.get().academy || {}, camp = [ac.name, ac.campus].filter(Boolean).join(' ');
     UI.modal({ title: '워크북 인쇄', wide: true,
       body: '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px">지문 <select id="wb-from">' + passageOptions(tUnit) + '</select> 부터 <select id="wb-to">' + numOptions('R', tUnit, Math.min(SN.unitCount('R'), tUnit + 5)) + '</select></div>' +
-        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px">' + WB_TYPES.map(function (t, i) { return '<label><input type="checkbox" data-wb="' + t[0] + '"' + (i >= 2 && i <= 5 ? ' checked' : '') + '> ' + t[1] + '</label>'; }).join('') + '</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px">' + WB_TYPES.map(function (t, i) { return '<label><input type="checkbox" data-wb="' + t[0] + '"' + (i >= 4 && i <= 7 ? ' checked' : '') + '> ' + t[1] + '</label>'; }).join('') + '</div>' +
         '<p><label><input type="checkbox" id="wb-ak" checked> 정답지 함께 인쇄 (맨 뒤에 따로 모음)</label></p><p>인쇄물 아래 캠퍼스명 <input id="wb-camp" value="' + esc(camp) + '" style="width:260px"></p><p class="hint">인쇄일(날짜)은 찍지 않습니다.</p>',
       footer: '<button class="btn" data-close>닫기</button><button class="btn primary" id="wb-go">인쇄하기</button>',
       onMount: function (w) {
@@ -198,6 +208,17 @@ Views.supernova = (function () {
       var hd = function (what) { return '<div class="head"><b>SUPERNOVA 1 · ' + pn + '. ' + esc(SN.unitTitle('R', pn)) + '</b><span>' + what + ' · 이름 __________</span></div>'; };
       if (has('read')) h += '<h2>본문 + 해석</h2><ol>' + S.map(function (s) { return '<li><span class="en">' + esc(s.ch.join(' / ')) + '</span><br><span class="ko">' + esc(s.ko) + '</span></li>'; }).join('') + '</ol>';
       if (has('kor')) { h += '<h2>해석 쓰기</h2><ol>' + S.map(function (s) { return '<li class="en">' + esc(s.en) + '<div class="wl"></div></li>'; }).join('') + '</ol>'; k += '<h2>해석</h2><ol>' + S.map(function (s) { return '<li>' + esc(s.ko) + '</li>'; }).join('') + '</ol>'; }
+      if (has('comp') && SN.compOf(p)) {
+        var cq = SN.compOf(p), cn = ['①', '②', '③', '④', '⑤'];
+        h += '<h2>내용 확인 — 맞으면 T, 틀리면 F / 알맞은 답 고르기</h2><ol>' + (cq.tf || []).map(function (t) { return '<li class="en">' + esc(t[0]) + ' &nbsp;( T / F )</li>'; }).join('') +
+          (cq.mc ? '<li class="en">' + esc(cq.mc.q) + '<br>' + cq.mc.o.map(function (o, j) { return cn[j] + ' ' + esc(o); }).join('<br>') + '</li>' : '') + '</ol>';
+        k += '<h2>내용 확인</h2><ol>' + (cq.tf || []).map(function (t) { return '<li class="ak">' + (t[1] ? 'T' : 'F') + '</li>'; }).join('') + (cq.mc ? '<li class="ak">' + cn[cq.mc.a] + '</li>' : '') + '</ol>';
+      }
+      if (has('svoc')) {
+        var sq = S.filter(function (s) { return s.sv && s.sv.length; });
+        h += '<h2>문장 성분 — 주어 S · 동사 V · 목적어 O · 보어 C · 목적격보어 OC · 수식어 M 을 단어 위에 쓰세요</h2><ol>' + sq.map(function (s) { return '<li class="en sv-blank">' + esc(s.en) + '</li>'; }).join('') + '</ol>';
+        k += '<h2>문장 성분</h2><ol>' + sq.map(function (s) { return '<li class="en">' + SN.svHtml(s) + '</li>'; }).join('') + '</ol>';
+      }
       if (has('chunk')) { h += '<h2>직독직해 — 끊어 읽은 덩어리마다 뜻을 쓰세요</h2><ol>' + S.map(function (s) { return '<li class="en">' + esc(s.ch.join(' / ')) + '<div class="wl"></div></li>'; }).join('') + '</ol>'; k += '<h2>직독직해</h2><ol>' + S.map(function (s) { return '<li>' + esc((s.ck || []).join(' / ')) + '</li>'; }).join('') + '</ol>'; }
       if (has('gram')) {
         var gq = S.filter(SN.gparts);
@@ -221,7 +242,7 @@ Views.supernova = (function () {
       page += '<section>' + hd('워크북') + h + foot + '</section>';
       if (withAk && k) ak += '<section>' + hd('정답') + k + foot + '</section>';
     }
-    var css = 'body{font-family:"Noto Sans KR",sans-serif;color:#111;margin:0}section{padding:14mm 14mm 10mm;break-after:page}.head{display:flex;justify-content:space-between;border-bottom:2.5px solid #003C70;padding-bottom:5px;font-size:14px}h2{font-size:14px;color:#003C70;margin:14px 0 6px;border-left:4px solid #F5B700;padding-left:6px}ol{margin:0;padding-left:24px;font-size:13px;line-height:1.75}li{margin:4px 0;break-inside:avoid}.ko{color:#555}.wl{border-bottom:1px solid #999;height:1.9em}.ak{color:#0a6b3a;font-weight:700}.two{columns:2}.foot{text-align:right;color:#999;font-size:10px;margin-top:10px}';
+    var css = 'body{font-family:"Noto Sans KR",sans-serif;color:#111;margin:0}section{padding:14mm 14mm 10mm;break-after:page}.head{display:flex;justify-content:space-between;border-bottom:2.5px solid #003C70;padding-bottom:5px;font-size:14px}h2{font-size:14px;color:#003C70;margin:14px 0 6px;border-left:4px solid #F5B700;padding-left:6px}ol{margin:0;padding-left:24px;font-size:13px;line-height:1.75}li{margin:4px 0;break-inside:avoid}.ko{color:#555}.wl{border-bottom:1px solid #999;height:1.9em}.ak{color:#0a6b3a;font-weight:700}.two{columns:2}.foot{text-align:right;color:#999;font-size:10px;margin-top:10px}.sv-blank{line-height:2.9;padding-top:6px}.sn-svw{display:inline-block;text-align:center;line-height:1.1;vertical-align:bottom}.sn-svw em{display:block;font-style:normal;font-size:10px;font-weight:800;color:#c0392b}';
     return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>슈퍼노바 워크북</title><style>' + css + '</style></head><body>' + page + ak + '</body></html>';
   }
   function printWorkbook(from, to, sel, withAk, camp) {
@@ -247,7 +268,7 @@ Views.supernova = (function () {
       var B = SN.BOOKS[w.book] || {}, St = SN.STEPS[w.step] || {};
       return '<div class="card" style="margin-bottom:8px"><div class="card-b" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">' +
         '<div style="min-width:220px;flex:1"><b>' + esc(w.studentName || (Store.student(w.studentId) || {}).name || '') + '</b> · ' +
-          '<span style="color:' + (B.color || '#555') + '">' + esc(B.name ? SN.unitLabel(w.book, w.unit) : w.book + ' ' + w.unit) + '</span> · ' + esc(St.name || w.step) +
+          '<span style="color:' + (B.color || '#555') + '">' + esc(B.name ? SN.unitLabel(w.book, w.unit) : w.book + ' ' + w.unit) + '</span> · ' + esc(St.name || w.step) + (w.from === 'home' ? ' <span class="tag">집</span>' : '') +
           '<div class="hint">' + esc(String(w.at).slice(5, 10).replace('-', '/')) + ' ' + esc(U.hhmm(w.at)) +
           (w.selfOk ? '<span class="sn-flag gray">학생이 ' + w.selfOk + '개를 "같은 뜻"으로 표시</span>' : '') +
           (w.retry ? '<span class="sn-flag">다시 풀기 보냄</span>' : '') + '</div></div>' +
@@ -343,7 +364,8 @@ Views.supernova = (function () {
   /* ---------- 5. 학생 진도 ---------- */
   function progressView() {
     var list = classFilter ? Store.studentsInClass(classFilter) : Store.students({ active: true });
-    var head = '<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px"><select id="sn-cls">' + classOptions(classFilter, true) + '</select>' +
+    var head = '<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><select id="sn-cls">' + classOptions(classFilter, true) + '</select>' +
+      '<button class="btn" id="sn-qr">집에서 공부 · QR 카드</button>' +
       '<span class="hint">칸의 숫자는 활동별 최근 점수입니다. 초록 = ' + SN.PASS + '점 이상, 빨강 = 미만, 노랑 = 다시 풀기 보냄, 회색 = 아직 안 함</span></div>';
     if (!list.length) return head + UI.emptyBox('학생이 없습니다.');
     return head + '<div class="card"><div class="card-b" style="overflow-x:auto"><table class="sn-grid"><thead><tr><th>학생</th>' +
@@ -383,6 +405,86 @@ Views.supernova = (function () {
     });
   }
 
+  /* ---------- 집 접속 QR ----------
+   * 학생마다 8자리 코드를 만들어 진도 기록(snplan stu_<id>)에 homeCode 로 둡니다.
+   * 학생은 QR(supernova.html#h=코드)로 들어와 학원 계정 없이 자기 것만 풉니다.
+   * 서버 쪽은 supabase/supernova-home.sql 을 한 번 실행해 두어야 합니다.
+   */
+  var CODE_CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  function newCode() {
+    var a = new Uint8Array(8), out = '';
+    (window.crypto || window.msCrypto).getRandomValues(a);
+    for (var i = 0; i < 8; i++) out += CODE_CHARS.charAt(a[i] % CODE_CHARS.length);
+    return out;
+  }
+  function homeUrl(code) {
+    var base = location.href.split('#')[0].split('?')[0].replace(/[^\/]*$/, '');
+    return base + 'supernova.html#h=' + code;
+  }
+  function codeOf(sid) { return SN.studentPlan(sid).homeCode || ''; }
+  function makeCode(sid) { var p = SN.studentPlan(sid); p.homeCode = newCode(); Store.saveSnPlan(p); return p.homeCode; }
+  var QR_CDN = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+  function loadQr() {
+    if (window.qrcode) return Promise.resolve(window.qrcode);
+    return new Promise(function (ok, no) {
+      var el = document.createElement('script'); el.src = QR_CDN;
+      el.onload = function () { window.qrcode ? ok(window.qrcode) : no(new Error('QR')); };
+      el.onerror = function () { no(new Error('QR 그리는 파일을 받지 못했습니다. 인터넷 연결을 확인해 주세요.')); };
+      document.head.appendChild(el);
+    });
+  }
+  function qrSvg(q, text) { var g = q(0, 'M'); g.addData(text); g.make(); return g.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); }
+  function qrDialog(el) {
+    var list = classFilter ? Store.studentsInClass(classFilter) : Store.students({ active: true });
+    function rows() {
+      return list.map(function (s) {
+        var c = codeOf(s.id);
+        return '<tr><td><b>' + esc(s.name) + '</b></td><td class="en" style="letter-spacing:2px">' + (c ? esc(c) : '<span class="hint">없음</span>') + '</td>' +
+          '<td><button class="btn sm ' + (c ? 'ghost' : 'primary') + '" data-mk="' + s.id + '">' + (c ? '새로 만들기' : '만들기') + '</button></td></tr>';
+      }).join('');
+    }
+    UI.modal({
+      title: '집에서 공부 · 학생 QR 카드', wide: true,
+      body: '<p class="hint">학생이 휴대폰 카메라로 QR을 찍으면 학원 계정 없이 <b>자기 슈퍼노바 숙제만</b> 열립니다. 푼 결과는 [결과 확인]에 "집"으로 올라옵니다.<br>' +
+        '코드를 잃어버렸거나 다른 사람이 알게 되면 [새로 만들기]를 누르세요. 이전 코드는 바로 못 쓰게 됩니다.</p>' +
+        '<p class="hint">처음 한 번은 서버 설정이 필요합니다 (supabase/supernova-home.sql 을 Supabase SQL Editor 에서 실행). 설정 전에는 QR을 찍어도 "아직 켜져 있지 않다"는 안내가 나옵니다.</p>' +
+        '<div style="max-height:46vh;overflow:auto"><table class="sn-grid"><thead><tr><th>학생</th><th>코드</th><th></th></tr></thead><tbody id="sn-qr-rows">' + rows() + '</tbody></table></div>',
+      footer: '<button class="btn" data-close>닫기</button><button class="btn" id="sn-qr-all">코드 없는 학생 모두 만들기</button><button class="btn primary" id="sn-qr-print">QR 카드 인쇄</button>',
+      onMount: function (w) {
+        var tb = w.querySelector('#sn-qr-rows');
+        w.addEventListener('click', function (e) {
+          var b = e.target.closest('button'); if (!b) return;
+          if (b.dataset.mk) {
+            var go = function () { makeCode(b.dataset.mk); tb.innerHTML = rows(); };
+            if (codeOf(b.dataset.mk)) UI.confirm('새 코드를 만들면 지금 코드는 더 이상 못 씁니다. 새로 만들까요?', go); else go();
+          }
+          if (b.id === 'sn-qr-all') { list.forEach(function (s) { if (!codeOf(s.id)) makeCode(s.id); }); tb.innerHTML = rows(); UI.toast('코드를 만들었습니다'); }
+          if (b.id === 'sn-qr-print') {
+            var withCode = list.filter(function (s) { return codeOf(s.id); });
+            if (!withCode.length) { UI.toast('먼저 코드를 만들어 주세요', true); return; }
+            loadQr().then(function (q) { printQr(q, withCode); }, function (err) { UI.toast(err.message, true); });
+          }
+        });
+      }
+    });
+  }
+  function qrCardsHtml(q, list) {
+    var css = 'body{font-family:"Noto Sans KR",sans-serif;margin:0;color:#111}.g{display:grid;grid-template-columns:1fr 1fr;gap:6mm;padding:10mm}.c{border:1.5px dashed #9aa;border-radius:4mm;padding:5mm;display:flex;gap:5mm;align-items:center;break-inside:avoid}.c svg{width:34mm;height:34mm;flex:none}.n{font-size:17px;font-weight:800}.t{font-size:12px;color:#003C70;font-weight:700;margin-bottom:2mm}.k{font-family:monospace;font-size:16px;letter-spacing:2px;margin-top:2mm}.h{font-size:10.5px;color:#555;line-height:1.5;margin-top:2mm}';
+    return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>슈퍼노바 QR 카드</title><style>' + css + '</style></head><body><div class="g">' +
+      list.map(function (s) {
+        var c = codeOf(s.id);
+        return '<div class="c">' + qrSvg(q, homeUrl(c)) + '<div><div class="t">고래영어 슈퍼노바 · 집에서 공부</div><div class="n">' + esc(s.name) + '</div>' +
+          '<div class="k">' + esc(c) + '</div><div class="h">휴대폰 카메라로 QR을 찍으세요.<br>QR이 안 되면 주소창에 아래 주소 + 코드를 넣으세요.<br>' + esc(homeUrl('').replace(/#h=$/, '')) + '</div></div></div>';
+      }).join('') + '</div></body></html>';
+  }
+  function printQr(q, list) {
+    var fr = document.createElement('iframe');
+    fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    document.body.appendChild(fr);
+    fr.onload = function () { try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { UI.toast('인쇄 창을 열지 못했습니다', true); } setTimeout(function () { fr.remove(); }, 60000); };
+    fr.srcdoc = qrCardsHtml(q, list);
+  }
+
   /* ---------- 6. 자료 ---------- */
   function dataView() {
     var rec = Store.snContent('sn1'), c = SN.content();
@@ -393,6 +495,7 @@ Views.supernova = (function () {
       '<p><label class="btn primary">자료 파일 불러오기<input type="file" id="sn-file" accept=".json,application/json" hidden></label></p>' +
       (c && c.notes ? '<h4>자료 출처</h4><ul>' + c.notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('') + '</ul>' : '') +
       '<h4>학생용 화면</h4><p>학원 태블릿·PC에서 <a href="supernova.html" target="_blank" rel="noopener">supernova.html (학생 슈퍼노바 학습) ↗</a> 을 열고, 출결 태블릿처럼 학원 계정으로 한 번 로그인해 두세요. 학생은 출결번호 4자리로 들어갑니다.</p>' +
+      '<p>집에서는 [학생 진도 → 집에서 공부 · QR 카드]에서 학생별 QR 카드를 인쇄해 나눠 주세요. 학원 계정 없이 자기 숙제만 열립니다.</p>' +
     '</div></div>';
   }
 
@@ -434,6 +537,7 @@ Views.supernova = (function () {
       }
       if (b.id === 'sn-present') { present(SN.sentences(tUnit)); return; }
       if (b.id === 'sn-wb') { workbookDialog(); return; }
+      if (b.id === 'sn-qr') { qrDialog(el); return; }
       if (b.id === 'sn-fp') { fontStep = Math.min(6, fontStep + 1); render(el); return; }
       if (b.id === 'sn-fm') { fontStep = Math.max(-2, fontStep - 1); render(el); return; }
       if (b.id === 'sn-remake') { var me = Store.student(pickSid); if (me) root.querySelector('#sn-msg').value = parentMessage(me); return; }
@@ -469,5 +573,5 @@ Views.supernova = (function () {
     });
   }
 
-  return { title: title, sub: sub, render: render, _workbookHtml: workbookHtml, _parentMessage: parentMessage };
+  return { title: title, sub: sub, render: render, _workbookHtml: workbookHtml, _parentMessage: parentMessage, _qrCardsHtml: qrCardsHtml, _homeUrl: homeUrl };
 })();

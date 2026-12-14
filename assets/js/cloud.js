@@ -105,6 +105,31 @@ var Cloud = (function () {
     };
   }
 
+  /**
+   * 로그인 없이 부르는 서버 함수(RPC). 학생이 집에서 '학생 코드'로 들어올 때만 씁니다.
+   * 서버 쪽 함수(supabase/supernova-home.sql)가 코드를 확인하고, 그 학생 것만 돌려줍니다.
+   */
+  var rpcImpl = null;
+  function setRpc(fn) { rpcImpl = fn; }
+  function rpc(url, anonKey, name, args) {
+    if (rpcImpl) return Promise.resolve(rpcImpl(name, args));
+    return fetch(String(url).replace(/\/+$/, '') + '/rest/v1/rpc/' + name, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: anonKey, Authorization: 'Bearer ' + anonKey },
+      body: JSON.stringify(args || {})
+    }).then(function (res) {
+      return res.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!res.ok) {
+          var m = (j && (j.message || j.hint)) || ('서버 오류 ' + res.status);
+          if (res.status === 404 || /function .* does not exist|Could not find the function/i.test(m)) m = '집 접속 기능이 아직 서버에 켜져 있지 않습니다. 선생님께 말씀드려 주세요.';
+          throw new Error(m);
+        }
+        return j;
+      });
+    });
+  }
+
   /** Supabase 인증 오류를 학원에서 알아볼 수 있는 말로 바꿉니다. */
   function translateAuthError(msg) {
     var m = String(msg || '');
@@ -118,6 +143,8 @@ var Cloud = (function () {
     setTransport: setTransport,
     getTransport: getTransport,
     supabaseTransport: supabaseTransport,
-    translateAuthError: translateAuthError
+    translateAuthError: translateAuthError,
+    rpc: rpc,
+    setRpc: setRpc
   };
 })();

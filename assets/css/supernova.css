@@ -114,3 +114,16 @@
 .sn-bar{height:10px;background:#eef1f5;border-radius:6px;overflow:hidden}.sn-bar span{display:block;height:100%}
 .sn-lv{border-radius:6px;padding:1px 6px;font-size:12px;background:#eef1f5;color:#6b7a89}
 .sn-lv.ok{background:#e1f3e9;color:#0f8a4b}.sn-lv.mid{background:#fff2cc;color:#8a6a00}.sn-lv.low{background:#fbe3e3;color:#c23b3b}
+
+/* 문장 성분 (S·V·O·C·M) */
+.sn-svw{display:inline-block;text-align:center;line-height:1.15;vertical-align:bottom;margin:0 1px}
+.sn-svw em{display:block;font-style:normal;font-size:.62em;font-weight:800;letter-spacing:.02em}
+.sn-svw em.r-S{color:#c0392b}.sn-svw em.r-V{color:#1f6fb2}.sn-svw em.r-O,.sn-svw em.r-OC{color:#0f8a4b}.sn-svw em.r-C{color:#8e44ad}.sn-svw em.r-M{color:#a8894f}
+.sn-tsv{margin:4px 0 2px;line-height:2.1}.no-sv .sn-tsv{display:none}
+.sn-svt{border-bottom:3px solid #F5B700;padding:0 1px}
+.sn-svt sup{color:#d29b00;font-weight:800;font-size:.7em;margin-right:1px}
+.sn-svrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 0 26px}
+.sn-svrow>.en{min-width:130px;font-size:17px}
+.sn-svrow .sn-opt button{min-width:46px;font-weight:700}
+.sn-tf button{min-width:48px;font-weight:800}
+.sn-cn{color:#d29b00;font-weight:800}

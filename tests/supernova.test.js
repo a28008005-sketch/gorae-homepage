@@ -105,6 +105,8 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
       if (st === 'slash') act.items.forEach((s, n) => { let pos = 0; s.ch.forEach((c, i) => { pos += c.split(' ').length; if (i < s.ch.length - 1) el.querySelector('[data-sl="' + n + '"] .sn-gap[data-gap="' + (pos - 1) + '"]').click(); }); });
       if (st === 'chunk') act.items.forEach((q, i) => { el.querySelector('.sn-sel[data-c="' + i + '"]').value = q.ans; });
       if (st === 'gmap') act.items.forEach((x, i) => { el.querySelector('.sn-map[data-m="' + i + '"]').value = x.answer; });
+      if (st === 'comp') act.items.forEach((x, i) => { if (x.kind === 'tf') el.querySelector('.sn-opt[data-g="' + i + '"] button[data-j="' + (x.answer ? 1 : 0) + '"]').click(); else el.querySelector('.sn-ch[data-i="' + i + '"][data-j="' + x.answer + '"]').click(); });
+      if (st === 'svoc') act.items.forEach((x, i) => el.querySelector('.sn-opt[data-g="' + i + '"] button[data-r="' + x.answer + '"]').click());
       const r = SN.grade(act, el); el.remove(); return r;
     };
     ['R', 'S', 'G', 'N'].forEach(book => { for (let u = 1; u <= SN.unitCount(book); u++) SN.stepsOf(book, u).forEach(st => { out.n++; const r = solve(book, u, st); if (r.pct !== 100 || !r.total) out.bad.push(book + u + st + ':' + r.pct + '/' + r.total); }); });
@@ -116,8 +118,21 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
       const txt = ps.map(x => typeof x === 'string' ? x : x.opts[x.ans]).join('').replace(/\s+([,.!?])/g, '$1').replace(/\s+/g, ' ').trim();
       if (txt !== s.en.replace(/\s+/g, ' ').trim()) out.gramText++;
     }));
+    // 새 활동: 리딩 내용 확인 · 신택스 문장 성분
+    const c = SN.content();
+    out.compUnits = Object.keys(c.rq || {}).filter(p => SN.compOf(+p)).length;
+    out.compR1 = SN.stepsOf('R', 1).indexOf('comp') >= 0; out.svS1 = SN.stepsOf('S', 1).indexOf('svoc') >= 0;
+    out.svSent = 0; out.svBad = 0;
+    Object.keys(c.passages).forEach(p => c.passages[p].forEach(s => { if (s.sv && s.sv.length) out.svSent++; (s.sv || []).forEach(x => { if (x[0] < 0 || x[0] >= s.en.split(' ').length || SN.ROLES.indexOf(x[1]) < 0) out.svBad++; }); }));
+    const sv = SN.build('S', 1, 'svoc'), e2 = document.createElement('div'); e2.innerHTML = sv.html(); out.svEmpty = SN.grade(sv, e2).pct;
+    // 문장 성분 예: 011 It looks rather frightening, but it is actually quite harmless.
+    const s11 = SN.sentences(+c.kToP[11]).filter(s => s.k === 11)[0]; out.s11 = s11 ? s11.sv.map(x => s11.en.split(' ')[x[0]] + ':' + x[1]).join(' ') : '';
     return out;
   });
+  ok('리딩 내용 확인 문항이 있는 지문 69개, 1번 지문에 활동이 붙음', res.compUnits === 69 && res.compR1, res.compUnits);
+  ok('신택스 문장 성분: 459문장 모두 표시, 범위·성분 이름 이상 없음, 1번 지문에 활동이 붙음', res.svSent === 459 && res.svBad === 0 && res.svS1, res.svSent + '/' + res.svBad);
+  ok('문장 성분 011 = 본사 표시 (It S · looks V · frightening C · it S · is V · harmless C)', res.s11 === 'It:S looks:V frightening,:C it:S is:V harmless.:C', res.s11);
+  ok('문장 성분 빈 답은 0점', res.svEmpty === 0);
   ok('모든 활동을 정답대로 풀면 100점 (' + res.n + '개 활동)', res.bad.length === 0, res.bad.slice(0, 5).join(', '));
   ok('아무것도 안 고르면 0점', res.empty === 0);
   ok('리딩 어법 문항 정답 = 교재 원문', res.gramText <= 3, '원문과 다른 문항 ' + res.gramText + '개 (본사 문항이 원문을 바꿔 낸 경우)');
@@ -151,10 +166,68 @@ const DATA = process.env.SN_DATA || '/tmp/supernova1-data.json';
   if (SHOT) await A.screenshot({ path: SHOT + '/sn-7-report.png', fullPage: true });
   await A.click('.sn-tabs [data-tab=teach]'); await A.waitForTimeout(200);
   await A.click('[data-part=text]'); await A.waitForTimeout(150);
+  await A.click('[data-tg=sv]'); await A.waitForTimeout(100);
+  ok('수업 화면: 문장 성분 켜면 S·V 표시가 보임', await A.evaluate(() => { const b = document.querySelector('#sn-text'); return !b.classList.contains('no-sv') && b.querySelectorAll('.sn-svw em').length > 5; }));
   if (SHOT) await A.screenshot({ path: SHOT + '/sn-8-teach.png', fullPage: true });
+  await A.click('[data-part=comp]'); await A.waitForTimeout(150);
+  await A.click('[data-reveal]'); await A.waitForTimeout(100);
+  ok('수업 화면: 내용 확인 T/F 정답 보기', (await A.$$('.sn-opt button[data-ans="1"].on')).length === 1);
+  if (SHOT) await A.screenshot({ path: SHOT + '/sn-8b-comp.png', fullPage: true });
+  await A.click('.sn-tabs [data-tab=progress]'); await A.waitForTimeout(150);
+  await A.click('#sn-qr'); await A.waitForTimeout(200);
+  await A.click('#sn-qr-all'); await A.waitForTimeout(200);
+  const qr = await A.evaluate(() => {
+    const kids = Store.students({ active: true }), codes = kids.map(s => SN.studentPlan(s.id).homeCode);
+    const fakeQ = function () { return { addData() {}, make() {}, createSvgTag() { return '<svg></svg>'; } }; };
+    const h = Views.supernova._qrCardsHtml(fakeQ, kids);
+    return { codes, ok: codes.every(c => /^[A-HJKMNP-Z2-9]{8}$/.test(c)), uniq: new Set(codes).size === codes.length, cards: (h.match(/class="c"/g) || []).length, url: Views.supernova._homeUrl(codes[0]) };
+  });
+  ok('집 접속 코드: 학생마다 8자리, 서로 다름, 카드 인쇄 HTML', qr.ok && qr.uniq && qr.cards === qr.codes.length && /supernova\.html#h=/.test(qr.url), JSON.stringify(qr));
+  if (SHOT) await A.screenshot({ path: SHOT + '/sn-10-qr.png' });
+  await A.click('[data-close]'); await A.waitForTimeout(100);
+  await A.evaluate(() => Sync.push()); await A.waitForTimeout(800);
+
+  // 집 접속: 학원 계정 없이 코드로 들어와 풀고 결과 보내기 (서버 함수는 SQL 과 같은 규칙으로 흉내)
+  const H = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  H.on('pageerror', e => errs.push('집: ' + e.message));
+  await H.addInitScript(`
+    window.addEventListener('DOMContentLoaded', function () {
+      Cloud.setRpc(function (name, args) {
+        return fetch('http://127.0.0.1:8902/since?ts=').then(function (r) { return r.json(); }).then(function (all) {
+          var plan = all.filter(function (r) { return r.kind === 'snplan' && r.data.homeCode === String(args.p_code).toUpperCase(); })[0];
+          if (!plan) return name === 'sn_home_get' ? null : false;
+          var sid = plan.data.studentId, stu = all.filter(function (r) { return r.kind === 'student' && r.id === sid; })[0];
+          if (name === 'sn_home_get') {
+            var rows = [{ kind: 'student', id: sid, updatedAt: stu.updated_at, data: { id: sid, name: stu.data.name, classId: stu.data.classId, active: true } }];
+            all.forEach(function (r) {
+              if ((r.kind === 'snplan' && (r.id === 'stu_' + sid || r.id === 'cls_' + stu.data.classId)) || r.kind === 'sncontent' || (r.kind === 'snwork' && r.data.studentId === sid))
+                rows.push({ kind: r.kind, id: r.id, updatedAt: r.updated_at, data: r.data });
+            });
+            return { student: sid, rows: rows };
+          }
+          var d = Object.assign({}, args.p_data, { id: args.p_id, studentId: sid, studentName: stu.data.name, from: 'home', checked: false, retry: false });
+          return fetch('http://127.0.0.1:8902/upsert', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ rows: [{ kind: 'snwork', id: args.p_id, data: d }] }) }).then(function () { return true; });
+        });
+      });
+    }, true);`);
+  await H.goto(ROOT + 'supernova.html#h=WRONG123', { waitUntil: 'networkidle' }); await H.waitForTimeout(600);
+  ok('집: 틀린 코드면 다시 넣으라는 안내', (await H.textContent('#sn-body')).includes('코드가 맞지 않아요'));
+  await H.fill('#sn-hcode', qr.codes[0]); await H.click('[data-act=hgo]'); await H.waitForTimeout(1200);
+  ok('집: 코드로 들어가면 학원 계정 없이 네 교재 카드가 보임', (await H.$$('.snk-book')).length === 4 && !(await H.$('.auth-gate, #auth-gate')));
+  await H.click('.snk-step[data-book=R][data-step=comp]'); await H.waitForTimeout(200);
+  if (SHOT) await H.screenshot({ path: SHOT + '/sn-11-home-comp.png', fullPage: true });
+  await H.click('[data-act=grade]'); await H.waitForTimeout(800);
+  ok('집: 결과를 선생님께 보냄', (await H.textContent('#sn-status')).includes('보냈어요'));
+  await H.click('[data-act=after]'); await H.waitForTimeout(200);
+  await H.click('.snk-step[data-book=S][data-step=svoc]'); await H.waitForTimeout(200);
+  if (SHOT) await H.screenshot({ path: SHOT + '/sn-12-home-svoc.png', fullPage: true });
+  await A.evaluate(() => Sync.syncNow && Sync.syncNow()); await A.waitForTimeout(1200);
+  await A.click('.sn-tabs [data-tab=review]'); await A.waitForTimeout(300);
+  ok('원장님 화면: 집에서 푼 결과가 "집" 표시로 올라옴', (await A.textContent('.sn-root')).includes('내용 확인') && (await A.$$('.sn-root .tag')).length > 0 && (await A.textContent('.sn-root')).includes('집'));
   const wb = await A.evaluate(() => { const h = Views.supernova._workbookHtml(1, 6, ['chunk', 'gram', 'order', 'blank', 'voca'], true, '고래영어 초전동캠퍼스');
     return { sections: (h.match(/<section>/g) || []).length, camp: h.includes('고래영어 초전동캠퍼스'), noDate: !/2026-|2026\./.test(h) }; });
   ok('워크북: 6지문 + 정답지 6장, 캠퍼스명 있음, 날짜 없음', wb.sections === 12 && wb.camp && wb.noDate, JSON.stringify(wb));
+  await A.click('.sn-tabs [data-tab=teach]'); await A.waitForTimeout(200);
   await A.click('#sn-present'); await A.waitForTimeout(200);
   await A.click('.sn-pres [data-pen]'); await A.mouse.move(400, 400); await A.mouse.down(); await A.mouse.move(600, 450); await A.mouse.up();
   if (SHOT) await A.screenshot({ path: SHOT + '/sn-9-present.png' });
