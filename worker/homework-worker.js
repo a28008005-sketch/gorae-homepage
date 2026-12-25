@@ -510,7 +510,8 @@ async function resFile(env, url) {
   const obj = await env.HW.get(key);
   if (!obj) return new Response('파일을 찾지 못했습니다. 자료실에서 다시 올려 주세요.', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   const type = obj.httpMetadata?.contentType || 'application/octet-stream';
-  const fn = dec(obj.customMetadata?.filename) || 'file';
+  // 이름 기록이 없는 파일(관리 도구로 직접 올린 파일)은 열쇠 뒷부분을 파일 이름으로 씁니다
+  const fn = dec(obj.customMetadata?.filename) || key.replace(/^res\/[0-9]+_/, '') || 'file';
   const inline = !url.searchParams.get('dl') && RES_INLINE.test(type);
   const h = new Headers();
   h.set('Content-Type', inline ? type : 'application/octet-stream');

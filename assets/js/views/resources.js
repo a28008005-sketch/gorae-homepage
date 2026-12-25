@@ -71,6 +71,7 @@ Views.resources = (function () {
     }
     addVocaInstall();
     fixSurvivalLinks();
+    addPhonicsCards();
   }
 
   /* ---------- 센텐스뱅크 서바이벌 영상 주소 바꾸기 (2026-11-06) ----------
@@ -142,6 +143,33 @@ Views.resources = (function () {
       url: VOCA_INSTALL,
       notice: VOCA_NOTICE,
       date: U.ymd()
+    });
+  }
+
+  /* ---------- 웨일 파닉스 카드 인쇄용 (2026-12-25 추가) ----------
+   * 워크시트 > 파닉스카드 폴더에 Vol.1~6 인쇄용 PDF(A4 양면 → 반 잘라 A5 카드)와 인쇄·사용 설명서를 넣습니다.
+   * 파일은 R2 res/ 폴더에 미리 올려 두었고, 자료 id 를 고정해 두어 여러 기기에서 열어도 한 번만 들어갑니다. */
+  var PH_FOLDER = '파닉스카드';
+  var PH_DESC = '웨일 파닉스 교재 단어 카드(교재 원본 그림). A4 양면 인쇄(긴 쪽 넘기기 · 실제 크기 100%) 후 가운데 선을 자르면 A5 카드가 됩니다. Unit마다 새 장에서 시작합니다.';
+  var PH_FILES = [
+    { id: 'res-phcard-guide', title: '[설명서] 파닉스 카드 인쇄·사용법', key: 'res/1798200000007_phonicsguide.pdf', name: '웨일파닉스_카드_인쇄사용설명서.pdf', size: 517252,
+      desc: '인쇄 설정(양면 긴 쪽 넘기기 · 실제 크기 100%), 용지 고르기, 자르기·코팅, 보관, 수업 활용 6가지, Unit별 인쇄 쪽 번호까지 3쪽으로 정리했습니다. 처음 인쇄하기 전에 먼저 읽어 주세요.' }
+  ];
+  [14346557, 16529581, 20839592, 19852164, 15961632, 20784241].forEach(function (sz, i) {
+    var v = i + 1;
+    PH_FILES.push({ id: 'res-phcard-v' + v, title: '파닉스 카드 Vol.' + v + ' (A5 양면 인쇄용)', key: 'res/179820000000' + v + '_phonicsv' + v + '.pdf',
+      name: '웨일파닉스_카드_Vol' + v + '_A5양면.pdf', size: sz, desc: PH_DESC });
+  });
+  function addPhonicsCards() {
+    var all = Store.resources();
+    if (!all.length) return;   // 클라우드 자료를 받아 온 뒤에 넣습니다
+    PH_FILES.forEach(function (f) {
+      if (all.some(function (r) { return r.id === f.id; })) return;
+      Store.saveResource({
+        id: f.id, title: f.title, category: '워크시트', folder: PH_FOLDER, desc: f.desc,
+        file: { key: f.key, name: f.name, size: f.size, type: 'application/pdf' },
+        date: '2026-12-25'
+      });
     });
   }
 
