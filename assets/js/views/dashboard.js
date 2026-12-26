@@ -14,11 +14,12 @@ Views.dashboard = (function () {
     var openLib = Store.loans({ open: true });
     var today = Store.dayOverview(U.ymd());
 
-    return '<div class="grid g-3" style="margin-bottom:28px">' +
+    return '<div class="grid g-4">' +
       '<div class="stat">' +
         '<div class="lbl">' + Icon.svg('check', 13) + ' 오늘 출석</div>' +
         '<div class="val">' + today.present + '<small>/ ' + today.expected.length + '</small></div>' +
       '</div>' +
+      Brief.rateStat() +
       '<div class="stat">' +
         '<div class="lbl">' + Icon.svg('homework', 13) + ' 진행 중 숙제</div>' +
         '<div class="val">' + openHw.length + '</div>' +
@@ -167,13 +168,25 @@ Views.dashboard = (function () {
     }).join('');
   }
 
+  /** 할 일 기한 표시 — 지남 · 오늘 · 임박(3일 안) */
+  function dueTag(t, today) {
+    if (!t.due || t.done) return '';
+    var n = U.dayDiff(today, t.due);
+    return ' <span class="tag ' + (n < 0 ? 'bad' : n <= 3 ? 'warn' : 'gray') + '">' +
+      (n < 0 ? Math.abs(n) + '일 지남' : n === 0 ? '오늘까지' : U.esc(U.shortDate(t.due)) + '까지') + '</span>';
+  }
+
   function taskList(bucket) {
-    var list = Store.tasks(bucket);
+    var today = U.ymd();
+    // 안 끝난 일 먼저, 그 안에서는 기한이 급한 순
+    var list = Store.tasks(bucket).sort(function (a, b) {
+      return (a.done ? 1 : 0) - (b.done ? 1 : 0) || String(a.due || '9999').localeCompare(String(b.due || '9999'));
+    });
     if (!list.length) return '<div style="padding:10px 0;color:#93a4b4;font-size:12.5px">할 일이 없습니다.</div>';
     return list.map(function (t) {
       return '<div class="memo-item' + (t.done ? ' done' : '') + '">' +
         '<input type="checkbox" class="cbx" data-task="' + t.id + '"' + (t.done ? ' checked' : '') + '>' +
-        '<div class="txt">' + U.esc(t.text) + '</div>' +
+        '<div class="txt">' + U.esc(t.text) + dueTag(t, today) + '</div>' +
         '<button class="x-btn" data-task-del="' + t.id + '" title="삭제">&times;</button>' +
       '</div>';
     }).join('');
@@ -300,11 +313,20 @@ Views.dashboard = (function () {
     el.innerHTML =
       '<div class="stack">' +
 
+      // 학생 한눈에 보기 (2026-12-27 추가)
+      Brief.searchCard() +
+
       // 주요 현황 요약 (상단)
       mainCards() +
 
+      // 먼저 챙길 학생 — 이름은 접어 둡니다
+      Brief.careCard() +
+
       // 오늘 반 · 담당 선생님 (반 · 시간표와 같은 반, 2026-11-16 추가)
       (Views.classes && Views.classes.dashboardCard ? '<div class="dash-cls">' + Views.classes.dashboardCard() + '</div>' : '') +
+
+      // 오늘 학부모 피드백 (2026-12-27 추가)
+      Brief.feedbackCard() +
 
       // 본사 교재 주문 알림 (학습 현황판, 2026-11-07 추가)
       (Views.board ? Views.board.dashboardCard() : '') +
@@ -369,8 +391,9 @@ Views.dashboard = (function () {
       '<div class="card"><div class="card-h"><h2>업무 메모</h2><div class="sp"></div>' +
         '<span class="hint">오늘 / 이번주 / 미뤄두기로 나눠 기록하세요</span></div>' +
         '<div class="card-b">' +
-          '<div class="row" style="margin-bottom:14px">' +
-            '<input type="text" id="task-text" placeholder="할 일을 입력하고 Enter" style="flex:1;min-width:200px">' +
+          '<div class="task-add">' +
+            '<input type="text" id="task-text" placeholder="할 일을 입력하고 Enter">' +
+            '<input type="date" id="task-due" title="기한 (선택)" aria-label="기한 (선택)" style="width:150px">' +
             '<select id="task-bucket" style="width:120px">' +
               '<option value="today">오늘</option><option value="week">이번주</option><option value="later">미뤄두기</option>' +
             '</select>' +
@@ -400,8 +423,10 @@ Views.dashboard = (function () {
     if (Views.classes && Views.classes.bindDashboard) Views.classes.bindDashboard(el);
     if (Views.hwvideo && Views.hwvideo.fillToday) Views.hwvideo.fillToday(el.querySelector('#dash-hw'));
 
-    // 이벤트
-    UI.on(el, '[data-mark]', 'click', function (e, btn) {
+    // 이벤트 — 다시 그릴 때마다 새로 생기는 틀(root)에 걸어 연결이 쌓이지 않게 합니다
+    var root = el.querySelector('.stack');
+    Brief.bind(root, function () { render(el); });
+    UI.on(root, '[data-mark]', 'click', function (e, btn) {
       var row = btn.closest('[data-sid]');
       var sid = row.getAttribute('data-sid');
       var patch = { status: btn.getAttribute('data-mark') };
@@ -417,7 +442,7 @@ Views.dashboard = (function () {
       var input = el.querySelector('#task-text');
       var text = input.value.trim();
       if (!text) return;
-      Store.addTask(text, el.querySelector('#task-bucket').value);
+      Store.addTask(text, el.querySelector('#task-bucket').value, el.querySelector('#task-due').value);
       input.value = '';
       render(el);
     }
@@ -426,11 +451,11 @@ Views.dashboard = (function () {
       if (e.key === 'Enter') addTask();
     });
 
-    UI.on(el, '[data-task]', 'change', function (e, cb) {
+    UI.on(root, '[data-task]', 'change', function (e, cb) {
       Store.updateTask(cb.getAttribute('data-task'), { done: cb.checked });
       render(el);
     });
-    UI.on(el, '[data-task-del]', 'click', function (e, btn) {
+    UI.on(root, '[data-task-del]', 'click', function (e, btn) {
       Store.deleteTask(btn.getAttribute('data-task-del'));
       render(el);
     });
@@ -447,7 +472,6 @@ Views.dashboard = (function () {
       }
       el.querySelector('#cal-month').textContent = currentYear + '년 ' + (currentMonth + 1) + '월';
       el.querySelector('#full-calendar').innerHTML = buildCalendar(currentYear, currentMonth, today);
-      addCalendarEvents();
     });
 
     el.querySelector('#next-month').addEventListener('click', function() {
@@ -458,11 +482,10 @@ Views.dashboard = (function () {
       }
       el.querySelector('#cal-month').textContent = currentYear + '년 ' + (currentMonth + 1) + '월';
       el.querySelector('#full-calendar').innerHTML = buildCalendar(currentYear, currentMonth, today);
-      addCalendarEvents();
     });
 
     function addCalendarEvents() {
-      UI.on(el, '[data-date]', 'click', function(e, cell) {
+      UI.on(root, '[data-date]', 'click', function(e, cell) {
         var date = cell.getAttribute('data-date');
         document.querySelectorAll('[data-date]').forEach(function(c) {
           c.classList.remove('selected');
@@ -528,7 +551,7 @@ Views.dashboard = (function () {
       el.querySelector('#selected-tasks').innerHTML = html;
     }
 
-    /** 오늘부터 7일 안에 걸린 숙제 마감·도서 반납을 모읍니다. */
+    /** 오늘부터 7일 안에 걸린 숙제 마감·도서 반납·상담 확인·기한 있는 할 일을 모읍니다. */
     function renderUpcomingTasks() {
       var until = U.ymd(new Date(todayDate.getTime() + 7 * 86400000));
       var rows = [];
@@ -544,6 +567,15 @@ Views.dashboard = (function () {
           rows.push({ date: l.dueDate, text: '도서 반납 · ' + (st ? st.name : '') });
         }
       });
+      Store.counsels({ pending: true }).forEach(function (c) {
+        if (c.followUpDate >= today && c.followUpDate <= until) {
+          var cs = Store.student(c.studentId);
+          rows.push({ date: c.followUpDate, text: '상담 팔로우업 · ' + (cs ? cs.name : '') });
+        }
+      });
+      Store.tasks().forEach(function (t) {
+        if (!t.done && t.due && t.due >= today && t.due <= until) rows.push({ date: t.due, text: '할 일 · ' + t.text });
+      });
       rows.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
 
       var list = el.querySelector('#upcoming-tasks');
@@ -552,122 +584,6 @@ Views.dashboard = (function () {
             return '<div class="cal-task"><b>' + U.esc(U.shortDate(r.date)) + '</b> ' + U.esc(r.text) + '</div>';
           }).join('') + (rows.length > 5 ? '<div class="cal-task empty">외 ' + (rows.length - 5) + '건</div>' : '')
         : '<div class="cal-task empty">앞으로 7일 안에 예정된 일정이 없습니다.</div>';
-    }
-
-    // 캘린더 네비게이션
-    var currentMonth = month;
-    var currentYear = year;
-
-    el.querySelector('#prev-month').addEventListener('click', function() {
-      currentMonth--;
-      if (currentMonth < 0) {
-        currentMonth = 11;
-        currentYear--;
-      }
-      el.querySelector('#cal-month').textContent = currentYear + '년 ' + (currentMonth + 1) + '월';
-      el.querySelector('#full-calendar').innerHTML = buildCalendar(currentYear, currentMonth, today);
-      addCalendarEvents();
-    });
-
-    el.querySelector('#next-month').addEventListener('click', function() {
-      currentMonth++;
-      if (currentMonth > 11) {
-        currentMonth = 0;
-        currentYear++;
-      }
-      el.querySelector('#cal-month').textContent = currentYear + '년 ' + (currentMonth + 1) + '월';
-      el.querySelector('#full-calendar').innerHTML = buildCalendar(currentYear, currentMonth, today);
-      addCalendarEvents();
-    });
-
-    function addCalendarEvents() {
-      UI.on(el, '[data-date]', 'click', function(e, cell) {
-        var date = cell.getAttribute('data-date');
-        document.querySelectorAll('[data-date]').forEach(function(c) {
-          c.classList.remove('selected');
-        });
-        cell.classList.add('selected');
-        renderSelectedTasks(date);
-      });
-    }
-    addCalendarEvents();
-
-    /**
-     * 달력에서 고른 날짜의 일정을 오른쪽 칸에 정리합니다.
-     * 달력에 찍힌 점(숙제 마감·도서 반납·수업 예정)과 같은 내용을 글로 풀어 줍니다.
-     */
-    function renderSelectedTasks(dateStr) {
-      var d = U.parseYmd(dateStr);
-      var label = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
-
-      var hw = Store.homeworks({ open: true }).filter(function (h) { return h.dueDate === dateStr; });
-      var loans = Store.loans({ open: true }).filter(function (l) { return l.dueDate === dateStr; });
-      var overview = Store.dayOverview(dateStr);
-      // 상담 팔로우업 — 오늘 칸에는 날짜가 지난 것까지 함께 보여 줍니다
-      var follows = Store.counsels({ pending: true }).filter(function (c) {
-        return dateStr === today ? c.followUpDate <= dateStr : c.followUpDate === dateStr;
-      });
-
-      var html = '<div class="section-title">' + U.esc(label) + ' (' + U.dayOf(dateStr) + ')</div>';
-      var any = false;
-
-      if (overview.expected.length) {
-        any = true;
-        html += '<div class="cal-item"><i class="dot cls"></i>' +
-          '<div><b>수업 ' + overview.expected.length + '명</b>' +
-          '<span>' + U.esc(overview.expected.slice(0, 4).map(function (s) { return s.name; }).join(', ')) +
-          (overview.expected.length > 4 ? ' 외 ' + (overview.expected.length - 4) + '명' : '') + '</span></div></div>';
-      }
-      hw.forEach(function (h) {
-        any = true;
-        var pr = Store.homeworkProgress(h.id);
-        html += '<div class="cal-item"><i class="dot hw"></i>' +
-          '<div><b>숙제 마감 · ' + U.esc(h.title) + '</b>' +
-          '<span>제출 ' + pr.done + '/' + pr.total + '명</span></div></div>';
-      });
-      loans.forEach(function (l) {
-        any = true;
-        var b = Store.book(l.bookId), st = Store.student(l.studentId);
-        html += '<div class="cal-item"><i class="dot lib"></i>' +
-          '<div><b>도서 반납 · ' + U.esc(st ? st.name : '') + '</b>' +
-          '<span>' + U.esc(b ? b.title : '(삭제된 책)') + '</span></div></div>';
-      });
-
-      follows.forEach(function (c) {
-        any = true;
-        var st = Store.student(c.studentId);
-        html += '<a class="cal-item" href="#/grades?tab=counsel&student=' + encodeURIComponent(c.studentId) + '"><i class="dot csl"></i>' +
-          '<div><b>상담 팔로우업 · ' + U.esc(st ? st.name : '') +
-          (c.followUpDate < dateStr ? ' (' + U.dayDiff(c.followUpDate, dateStr) + '일 지남)' : '') + '</b>' +
-          '<span>' + U.esc(c.topic || '') + (c.plan ? ' · ' + U.esc(c.plan.slice(0, 40)) : '') + '</span></div></a>';
-      });
-
-      if (!any) html += '<div class="empty-day">이 날은 예정된 일정이 없습니다.</div>';
-
-      el.querySelector('#selected-tasks').innerHTML = html;
-    }
-
-    function renderUpcomingTasks() {
-      var upcoming = [];
-      var date = new Date(year, month, todayDate.getDate());
-
-      for (var i = 0; i < 7; i++) {
-        var tasks = Store.tasks('today').filter(function(t) { return !t.done; });
-        if (tasks.length && i === 0) {
-          upcoming.push(tasks[0].text.substring(0, 20));
-        }
-        date.setDate(date.getDate() + 1);
-      }
-
-      var list = el.querySelector('#upcoming-tasks');
-      if (upcoming.length) {
-        var html = upcoming.slice(0, 3).map(function(t) {
-          return '<div class="cal-task">· ' + U.esc(t) + '</div>';
-        }).join('');
-        list.innerHTML = html;
-      } else {
-        list.innerHTML = '<div class="cal-task empty">예정된 일정이 없습니다</div>';
-      }
     }
   }
 

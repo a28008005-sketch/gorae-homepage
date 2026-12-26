@@ -1059,3 +1059,23 @@ tr.s-warn .bd-name{border-left-color:var(--warn)} tr.s-urgent .bd-name{border-le
 .sp-score{flex:0 0 64px;text-align:center}
 .sp-meta{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 240px}
 .sp-act{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ---------- 대시보드: 학생 한눈에 보기 · 먼저 챙길 학생 (2026-12-27) ---------- */
+.brief-search{display:flex;align-items:center;gap:12px;padding:12px 18px;flex-wrap:wrap}
+.brief-search label{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.brief-search input{flex:1;min-width:200px;width:auto}
+.brief-search .chips:empty{display:none}
+.brief-search .chips{width:100%}
+.care-row{display:grid;grid-template-columns:130px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #edf0f3}
+.care-row:last-of-type{border-bottom:0}
+.care-who b{display:block;font-size:14px}
+.care-who span{font-size:12px;color:var(--muted)}
+.care-act{display:flex;gap:6px}
+.brief-line{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:10px 0;border-top:1px solid #edf0f3;font-size:14px}
+.brief-line .k{font-size:13px;font-weight:700;color:var(--mint)}
+.brief-line span{display:block;margin-top:3px;font-size:12.5px;line-height:1.6;color:var(--muted);word-break:break-word}
+.task-add{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.task-add #task-text{flex:1;min-width:200px}
+@media(max-width:760px){
+  .care-row{grid-template-columns:1fr;gap:7px}
+}

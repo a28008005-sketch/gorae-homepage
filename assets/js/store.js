@@ -577,8 +577,9 @@ var Store = (function () {
     if (bucket) list = list.filter(function (t) { return t.bucket === bucket; });
     return list;
   }
-  function addTask(text, bucket) {
+  function addTask(text, bucket, due) {
     var t = stamp({ id: U.uid('task'), text: text, bucket: bucket || 'today', done: false, at: new Date().toISOString() });
+    if (due) t.due = due;   // 기한 (선택)
     get().tasks.push(t);
     save({ kind: 'task', id: t.id });
   }
