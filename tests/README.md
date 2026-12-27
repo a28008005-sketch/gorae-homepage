@@ -24,6 +24,7 @@ node tests/points.test.mjs                   # 고래 포인트 · 사용(빼기
 node tests/resources-voca-install.test.mjs   # 학원자료실 · 보카 앱 설치 안내 · 학부모 안내문 복사 (hwvideo-server 필요)
 node tests/dashboard-brief.test.js            # 대시보드 · 학생 한눈에 보기 · 먼저 챙길 학생 · 학부모 피드백 · 할 일 기한 · 달력
 node tests/pads.test.js                        # 대시보드 · 오늘 학습 앱 현황 (보카·스피킹·카드 모아 보기)
+node tests/dailynews.test.js                   # Daily News 탭 · 학생용 신문 페이지 · 호마다 파일이 다 있는지
 node tests/bundle-check.js                   # dist 단일 파일이 제대로 동작하는지
 ```
 

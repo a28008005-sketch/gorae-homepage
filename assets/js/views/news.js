@@ -13,7 +13,7 @@ Views.news = (function () {
   var NOTION_MASTER  = 'https://app.notion.com/p/3c8dc243c7ea4ebb9956508c1dc61c7c';
 
   var filter = { level: '', status: '', q: '' };
-  var tab = 'list';                       // 'list' 워크시트 목록 · 'progress' 학생별 진도
+  var tab = 'list';                       // 'daily' Daily News · 'list' 워크시트 목록 · 'progress' 학생별 진도
   var pf = { classId: '', level: '' };    // 학생별 진도 거르기
 
   function title() { return '영자신문 워크시트'; }
@@ -133,12 +133,74 @@ Views.news = (function () {
 
   function tabsHtml() {
     return '<div class="seg np-tabs" role="tablist">' +
+      '<button data-tab="daily"' + (tab === 'daily' ? ' class="on"' : '') + '>Daily News</button>' +
       '<button data-tab="list"' + (tab === 'list' ? ' class="on"' : '') + '>워크시트 목록</button>' +
       '<button data-tab="progress"' + (tab === 'progress' ? ' class="on"' : '') + '>학생별 진도</button>' +
     '</div>';
   }
   function bindTabs(el) {
     UI.on(el, '[data-tab]', 'click', function (e, btn) { tab = btn.getAttribute('data-tab'); render(el); });
+  }
+
+  /* ---------- Daily News ----------
+   * 평일마다 자동으로 만들어지는 어린이 영자신문입니다. 파일은 dailynews/ 폴더에 호마다 쌓입니다.
+   * 학생에게는 비밀번호 없이 열리는 /p/ 주소를 줍니다 (worker.js 의 공개 통로). */
+  var DAILY = 'dailynews/';
+  var DAILY_PUBLIC = 'https://staff.whalejinju.kr/p/dailynews/';
+  var dailyList = null;
+
+  function dailyRow(n) {
+    var base = DAILY + 'issues/' + encodeURIComponent(n.id) + '/';
+    function set(folder) {
+      return Store.NEWS_LEVELS.map(function (lv) { return linkBtn(base + folder + '/' + encodeURIComponent(lv) + '.pdf', U.esc(lv)); }).join('');
+    }
+    return '<tr>' +
+      '<td class="nm">' + U.esc(n.title) + '<div class="np-sub">' + U.esc(n.section || '') + '</div></td>' +
+      '<td>' + U.esc(n.id) + '</td>' +
+      '<td>' + linkBtn(DAILY + '#d-' + encodeURIComponent(n.id), '신문 열기') + '</td>' +
+      '<td>' + set('print') + '</td>' +
+      '<td>' + set('teacher') + '</td>' +
+    '</tr>';
+  }
+
+  function drawDaily(el) {
+    var box = el.querySelector('#dn-rows');
+    if (!box) return;                       // 그 사이 다른 화면으로 옮겼으면 그만둡니다
+    if (!dailyList || !dailyList.length) {
+      box.innerHTML = '<tr><td colspan="5">' + UI.emptyBox('신문 목록을 불러오지 못했습니다. 인터넷 연결을 확인하고 다시 열어 주세요.', 'news') + '</td></tr>';
+      return;
+    }
+    box.innerHTML = dailyList.map(dailyRow).join('');
+  }
+
+  function renderDaily(el) {
+    el.innerHTML =
+      '<div class="stack">' + tabsHtml() +
+        '<div class="card"><div class="card-h"><h2>학생에게 보여 주기</h2></div>' +
+          '<div class="card-b"><div class="row dn-share">' +
+            '<img class="dn-qr" src="' + DAILY + 'qr.svg" alt="학생용 신문 QR 코드" width="128" height="128">' +
+            '<div style="flex:1;min-width:220px">' +
+              '<p class="hint" style="margin:0 0 10px">학생은 <b>비밀번호 없이</b> 신문만 볼 수 있습니다. QR을 비추거나 링크를 보내 주세요. 원생 정보는 열리지 않습니다.</p>' +
+              '<div class="row"><button class="btn primary" id="dn-copy">학생용 링크 복사</button>' +
+              linkBtn(DAILY, '오늘 신문 열기') + '</div>' +
+              '<div class="np-sub" style="margin-top:8px">' + DAILY_PUBLIC + '</div>' +
+            '</div></div></div></div>' +
+        '<div class="card"><div class="card-h"><h2>지난 신문</h2></div>' +
+          '<div class="card-b">' +
+            '<p class="hint" style="margin:0 0 12px"><b>학생용</b>은 기사와 생각 활동지, <b>선생님용</b>은 여기에 한글 수업 안내가 더 붙은 PDF입니다.</p>' +
+            '<div class="table-wrap"><table class="tbl"><thead><tr><th>머리기사</th><th>날짜</th><th></th><th>학생용 인쇄</th><th>선생님용 인쇄</th></tr></thead>' +
+            '<tbody id="dn-rows"><tr><td colspan="5">불러오는 중입니다…</td></tr></tbody></table></div>' +
+          '</div></div>' +
+      '</div>';
+    bindTabs(el);
+    el.querySelector('#dn-copy').addEventListener('click', function () {
+      U.copy(DAILY_PUBLIC).then(function () { UI.toast('학생용 링크를 복사했습니다.'); },
+        function () { window.prompt('복사해 주세요', DAILY_PUBLIC); });
+    });
+    fetch(DAILY + 'issues/index.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { dailyList = d.issues || []; drawDaily(el); })
+      .catch(function () { drawDaily(el); });
   }
 
   /* ---------- 학생별 진도 ---------- */
@@ -421,6 +483,7 @@ Views.news = (function () {
   }
 
   function render(el) {
+    if (tab === 'daily') { renderDaily(el); return; }
     if (tab === 'progress') { renderProgress(el); return; }
     el.innerHTML =
       '<div class="stack">' +

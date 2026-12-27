@@ -1,0 +1,756 @@
+{
+ "id": "2026-12-27",
+ "no": 1,
+ "dateText": "Sunday, December 27, 2026",
+ "section": "Animals",
+ "color": "#173f39",
+ "art": "issues/2026-12-27/lead.jpg",
+ "artAlt": "A painting of a tiny brown shrew on a mossy log at sunset, next to a big yellow leaf.",
+ "artNote": "This shrew weighs 3 grams or less. A 100-won coin weighs more than 5 grams.",
+ "sources": [
+  {
+   "name": "CU Boulder Today, Dec. 15, 2026",
+   "url": "https://www.colorado.edu/today/2026/12/14/cu-scientists-discover-first-new-land-mammal-us-eight-decades"
+  },
+  {
+   "name": "ZME Science, Dec. 22, 2026",
+   "url": "https://www.zmescience.com/feature-post/1-15-incredible-animals-scientists-discovered-in-2026-including-a-wildcat-someone-mistook-for-a-pet/"
+  }
+ ],
+ "levels": {
+  "K1": {
+   "title": "A Tiny New Animal",
+   "paras": [
+    [
+     [
+      "Look!",
+      "보세요!"
+     ],
+     [
+      "A new animal!",
+      "새로운 동물이에요!"
+     ]
+    ],
+    [
+     [
+      "It is a shrew.",
+      "땃쥐예요."
+     ],
+     [
+      "A shrew looks like a mouse with a long nose.",
+      "땃쥐는 코가 긴 생쥐처럼 생겼어요."
+     ]
+    ],
+    [
+     [
+      "This shrew is very, very small.",
+      "이 땃쥐는 아주, 아주 작아요."
+     ],
+     [
+      "It weighs less than a coin!",
+      "동전보다도 가벼워요!"
+     ]
+    ],
+    [
+     [
+      "Scientists found it in the mountains of Colorado, in the United States.",
+      "과학자들이 미국 콜로라도의 산에서 찾았어요."
+     ],
+     [
+      "Its name means “tiny.”",
+      "이름은 ‘아주 작다’는 뜻이에요."
+     ]
+    ],
+    [
+     [
+      "Are more tiny animals hiding?",
+      "작은 동물이 더 숨어 있을까요?"
+     ],
+     [
+      "Maybe!",
+      "그럴지도 몰라요!"
+     ]
+    ]
+   ],
+   "words": [
+    [
+     "shrew",
+     "a small animal with a long nose",
+     "땃쥐"
+    ],
+    [
+     "weighs",
+     "how heavy it is",
+     "무게가 나가다"
+    ],
+    [
+     "mountains",
+     "very high land",
+     "산"
+    ],
+    [
+     "hiding",
+     "staying where no one can see",
+     "숨어 있는"
+    ]
+   ],
+   "sheet": {
+    "title": "Think Tiny!",
+    "acts": [
+     {
+      "move": "flip",
+      "name": "Be the shrew",
+      "ask": "You are tiny. Look up! A big boot! Draw what you see.",
+      "tool": "draw",
+      "label": "What the shrew sees",
+      "frames": [
+       "It looks like a ______."
+      ],
+      "size": 1.1,
+      "nameKo": "땃쥐가 되어 봐요",
+      "askKo": "아주 작아졌어요. 위를 봐요! 커다란 신발이에요! 보이는 것을 그려요."
+     },
+     {
+      "move": "break",
+      "name": "The bus-size shrew",
+      "ask": "Oh no! Today the shrew is as big as a bus. What can it do now?",
+      "tool": "draw",
+      "label": "Draw the big, big shrew",
+      "frames": [
+       "Now it can ______.",
+       "Now it can’t ______."
+      ],
+      "size": 1.1,
+      "nameKo": "버스만 한 땃쥐",
+      "askKo": "이런! 오늘은 땃쥐가 버스만큼 커요. 이제 무엇을 할 수 있을까요?"
+     },
+     {
+      "move": "make",
+      "name": "Find a new animal",
+      "ask": "Circle one from each list. Mix them. Draw your new animal!",
+      "tool": "mix",
+      "label": "My new animal",
+      "frames": [
+       "Its name is ______."
+      ],
+      "groups": [
+       {
+        "name": "Nose",
+        "options": [
+         "long",
+         "round",
+         "curly"
+        ]
+       },
+       {
+        "name": "Feet",
+        "options": [
+         "2 feet",
+         "6 feet",
+         "wheels"
+        ]
+       },
+       {
+        "name": "Home",
+        "options": [
+         "a shoe",
+         "a cloud",
+         "a cup"
+        ]
+       }
+      ],
+      "size": 1,
+      "nameKo": "새 동물을 찾아요",
+      "askKo": "목록마다 하나씩 동그라미 쳐요. 섞어요. 새 동물을 그려요!"
+     }
+    ],
+    "titleKo": "작게 생각해요!"
+   },
+   "titleKo": "아주 작은 새 동물"
+  },
+  "G2": {
+   "title": "The Shrew Nobody Knew",
+   "paras": [
+    [
+     [
+      "Scientists in the United States have found a new animal.",
+      "미국의 과학자들이 새로운 동물을 찾았어요."
+     ],
+     [
+      "It is a shrew, a small animal with a long, pointed nose.",
+      "바로 땃쥐예요. 땃쥐는 코가 길고 뾰족한 작은 동물이에요."
+     ],
+     [
+      "It lives high in the mountains of Colorado.",
+      "콜로라도의 높은 산에 살아요."
+     ]
+    ],
+    [
+     [
+      "This shrew is only about 7.5 centimeters long.",
+      "이 땃쥐는 길이가 7.5센티미터쯤밖에 안 돼요."
+     ],
+     [
+      "It weighs less than a 100-won coin.",
+      "100원짜리 동전보다 가벼워요."
+     ]
+    ],
+    [
+     [
+      "Christy McCain is a scientist.",
+      "크리스티 매케인은 과학자예요."
+     ],
+     [
+      "She first found the little shrew in 2012.",
+      "매케인은 2012년에 이 작은 땃쥐를 처음 찾았어요."
+     ],
+     [
+      "But was it really new?",
+      "그런데 정말 새로운 동물이었을까요?"
+     ],
+     [
+      "Her team looked at its tiny skull.",
+      "매케인의 팀은 아주 작은 머리뼈를 살펴봤어요."
+     ],
+     [
+      "They studied its genes, too.",
+      "유전자도 연구했어요."
+     ],
+     [
+      "In December 2026, they told the world: Yes, it is new!",
+      "2026년 12월, 팀은 세상에 알렸어요. “네, 새로운 동물이에요!”"
+     ]
+    ],
+    [
+     [
+      "Its name is the Miipuvuchi shrew.",
+      "이름은 미푸부치 땃쥐예요."
+     ],
+     [
+      "The name comes from the Ute people’s word for “tiny.”",
+      "유트 사람들의 말로 ‘아주 작다’는 뜻에서 온 이름이에요."
+     ]
+    ]
+   ],
+   "words": [
+    [
+     "pointed",
+     "with a thin, sharp end",
+     "뾰족한"
+    ],
+    [
+     "weighs",
+     "has a certain heaviness",
+     "무게가 나가다"
+    ],
+    [
+     "skull",
+     "the bones inside a head",
+     "머리뼈"
+    ],
+    [
+     "genes",
+     "tiny instructions inside living things",
+     "유전자"
+    ]
+   ],
+   "sheet": {
+    "title": "The Case of the Hidden Shrew",
+    "acts": [
+     {
+      "move": "flip",
+      "name": "Two sides of one meeting",
+      "ask": "They meet for the first time. What does each one think?",
+      "tool": "split",
+      "sides": [
+       {
+        "who": "The scientist thinks",
+        "start": "Wow! Is this",
+        "lines": 4
+       },
+       {
+        "who": "The shrew thinks",
+        "start": "Oh no! Is this",
+        "lines": 4
+       }
+      ],
+      "size": 1,
+      "nameKo": "한 만남, 두 마음",
+      "askKo": "둘이 처음 만났어요. 각자 무슨 생각을 할까요?"
+     },
+     {
+      "move": "break",
+      "name": "Just a mouse?",
+      "ask": "What if the scientist said, “Just a mouse,” and left?",
+      "tool": "chain",
+      "steps": [
+       "First,",
+       "Then,",
+       "Ten years later,"
+      ],
+      "lines": 3,
+      "size": 1,
+      "nameKo": "그냥 생쥐라고?",
+      "askKo": "과학자가 “그냥 생쥐네.” 하고 가 버렸다면 어떻게 됐을까요?"
+     },
+     {
+      "move": "make",
+      "name": "The shrew finder",
+      "ask": "Find shrews, but never scare them. Circle and use two parts.",
+      "tool": "gadget",
+      "parts": [
+       "a phone",
+       "honey",
+       "a leaf",
+       "a bell",
+       "string",
+       "a sock"
+      ],
+      "label": "My shrew finder",
+      "frames": [
+       "It is called ______.",
+       "First, it ______.",
+       "The shrew is not scared because ______."
+      ],
+      "size": 1.25,
+      "nameKo": "땃쥐 찾는 기계",
+      "askKo": "땃쥐를 찾되 절대 놀라게 하지 마세요. 부품 두 개를 골라 써요."
+     }
+    ],
+    "titleKo": "숨어 있던 땃쥐 사건"
+   },
+   "titleKo": "아무도 몰랐던 땃쥐"
+  },
+  "G3-4": {
+   "title": "Nine Tiny Secrets",
+   "paras": [
+    [
+     [
+      "How small can a secret be?",
+      "비밀은 얼마나 작을 수 있을까요?"
+     ],
+     [
+      "In the mountains of Colorado, scientists found one that weighs less than a coin.",
+      "과학자들이 콜로라도의 산에서 동전보다 가벼운 비밀을 찾아냈어요."
+     ],
+     [
+      "It is a new kind of shrew, a furry animal with a long nose and unusual teeth.",
+      "새로운 종류의 땃쥐예요. 땃쥐는 코가 길고 이빨이 독특한, 털이 난 동물이에요."
+     ]
+    ],
+    [
+     [
+      "Christy McCain, a scientist at the University of Colorado Boulder, first came across it in 2012.",
+      "콜로라도대학교 볼더의 과학자 크리스티 매케인은 2012년에 이 동물을 처음 만났어요."
+     ],
+     [
+      "In 2024, she went back and searched hard.",
+      "2024년에는 다시 가서 열심히 찾았어요."
+     ],
+     [
+      "She caught only two.",
+      "하지만 두 마리밖에 잡지 못했어요."
+     ],
+     [
+      "So far, just nine have been found.",
+      "지금까지 발견된 것은 아홉 마리뿐이에요."
+     ]
+    ],
+    [
+     [
+      "How did her team know it was new?",
+      "새로운 동물이라는 것을 어떻게 알았을까요?"
+     ],
+     [
+      "They made a 3D scan of its skull, which is only about half an inch long.",
+      "길이가 1.3센티미터쯤인 머리뼈를 3D로 촬영했어요."
+     ],
+     [
+      "They also read its genes.",
+      "유전자도 읽었어요."
+     ],
+     [
+      "The clues agreed: This species had never been named.",
+      "단서들은 같은 답을 가리켰어요. 아직 아무도 이름 붙이지 않은 종이었어요."
+     ]
+    ],
+    [
+     [
+      "It is now called the Miipuvuchi shrew, from the Ute word for “tiny.”",
+      "이제 이 동물은 미푸부치 땃쥐라고 불려요. ‘아주 작다’는 뜻의 유트 말에서 왔어요."
+     ],
+     [
+      "The Ute people have cared for this land for centuries.",
+      "유트 사람들은 수백 년 동안 이 땅을 돌봐 왔어요."
+     ]
+    ],
+    [
+     [
+      "Is the shrew truly rare, or just great at hiding?",
+      "이 땃쥐는 정말 드문 걸까요, 아니면 그저 잘 숨는 걸까요?"
+     ],
+     [
+      "Scientists do not know yet.",
+      "과학자들도 아직 몰라요."
+     ]
+    ]
+   ],
+   "words": [
+    [
+     "species",
+     "one kind of living thing",
+     "생물의 종"
+    ],
+    [
+     "scan",
+     "a picture made by a machine",
+     "기계로 찍은 정밀 사진"
+    ],
+    [
+     "genes",
+     "instructions inside living things",
+     "유전자"
+    ],
+    [
+     "rare",
+     "not found very often",
+     "드문"
+    ]
+   ],
+   "sheet": {
+    "title": "What Nine Shrews Can’t Tell Us",
+    "acts": [
+     {
+      "move": "flip",
+      "name": "One clue, two stories",
+      "ask": "Clue: Only nine were found. Make both stories sound true.",
+      "tool": "clue",
+      "stories": [
+       {
+        "title": "There are only a few because"
+       },
+       {
+        "title": "There are many, but"
+       }
+      ],
+      "lines": 3,
+      "test": "What could you do to find out which story is right?",
+      "testLines": 1,
+      "size": 1.15,
+      "nameKo": "단서 하나, 이야기 둘",
+      "askKo": "단서: 아홉 마리만 발견됐어요. 두 이야기 모두 그럴듯하게 써요."
+     },
+     {
+      "move": "break",
+      "name": "Ten coins to spend",
+      "ask": "Color ten coins in all to help the shrew. No more than ten!",
+      "tool": "coins",
+      "total": 10,
+      "rows": [
+       "Look for more shrews",
+       "Get ready for wildfires",
+       "Teach people about it",
+       "My idea: ______"
+      ],
+      "frames": [
+       "I gave the fewest coins to ______",
+       "because ______."
+      ],
+      "size": 1.1,
+      "nameKo": "동전 열 개",
+      "askKo": "땃쥐를 돕는 데 동전을 모두 열 개만 색칠해요. 열 개를 넘으면 안 돼요!"
+     },
+     {
+      "move": "make",
+      "name": "Name the nameless",
+      "ask": "What near you has no name? (The last bit of an eraser?)",
+      "tool": "word",
+      "label": "Picture",
+      "lines": 1,
+      "size": 1.2,
+      "nameKo": "이름 없는 것에 이름을",
+      "askKo": "내 주변에 이름 없는 것은 무엇일까요? (지우개의 마지막 조각?)"
+     }
+    ],
+    "titleKo": "아홉 마리로는 알 수 없는 것"
+   },
+   "titleKo": "작은 비밀 아홉 개"
+  },
+  "G5-6": {
+   "title": "Found at Last. Now What?",
+   "paras": [
+    [
+     [
+      "For 88 years, no one in the United States had collected a land mammal that turned out to be entirely new to science.",
+      "88년 동안 미국에서는 새로 채집한 육상 포유류가 과학계에 전혀 알려지지 않은 종으로 밝혀진 일이 없었어요."
+     ],
+     [
+      "This month, a three-inch shrew ended the wait.",
+      "이번 달, 약 7.5센티미터짜리 땃쥐가 그 기다림을 끝냈어요."
+     ]
+    ],
+    [
+     [
+      "The Miipuvuchi shrew weighs 3 grams or less.",
+      "미푸부치 땃쥐의 무게는 3그램 이하예요."
+     ],
+     [
+      "Christy McCain of the University of Colorado Boulder first encountered it in 2012, but proving it was new took years.",
+      "콜로라도대학교 볼더의 크리스티 매케인은 2012년에 이 땃쥐를 처음 만났지만, 새로운 종임을 증명하는 데는 여러 해가 걸렸어요."
+     ],
+     [
+      "Her team scanned its half-inch skull and read its genome.",
+      "연구팀은 1.3센티미터쯤 되는 머리뼈를 촬영하고 유전체를 읽었어요."
+     ],
+     [
+      "Its name, chosen with two Ute tribes, comes from the Ute word for “tiny.”",
+      "유트족 두 부족과 함께 정한 이름은 ‘아주 작다’는 뜻의 유트 말에서 왔어요."
+     ]
+    ],
+    [
+     [
+      "The discovery raised harder questions.",
+      "이 발견은 더 어려운 질문을 남겼어요."
+     ],
+     [
+      "Only nine shrews have been documented, all of them at two locations high in the San Juan Mountains.",
+      "기록된 땃쥐는 아홉 마리뿐이고, 모두 샌환산맥 높은 곳 두 군데에서 나왔어요."
+     ],
+     [
+      "That may mean the species is rare.",
+      "이 종이 드물다는 뜻일 수 있어요."
+     ],
+     [
+      "It may also mean the animal is good at avoiding traps.",
+      "덫을 잘 피하는 동물이라는 뜻일 수도 있어요."
+     ],
+     [
+      "McCain plans more surveys to find out.",
+      "매케인은 답을 찾기 위해 더 많은 조사를 할 계획이에요."
+     ]
+    ],
+    [
+     [
+      "The answer matters.",
+      "답은 중요해요."
+     ],
+     [
+      "Rising temperatures, grazing, and wildfire all threaten its habitat.",
+      "오르는 기온, 가축 방목, 산불이 모두 서식지를 위협하고 있어요."
+     ],
+     [
+      "When an animal lives in such a small area, trouble in one place could be serious for the whole species.",
+      "동물이 이렇게 좁은 곳에만 살면, 한 곳에서 생긴 문제가 종 전체에 큰일이 될 수 있어요."
+     ]
+    ]
+   ],
+   "words": [
+    [
+     "genome",
+     "all the genetic instructions of a living thing",
+     "유전체"
+    ],
+    [
+     "documented",
+     "recorded with proof",
+     "증거로 기록된"
+    ],
+    [
+     "surveys",
+     "careful searches that collect facts",
+     "현장 조사"
+    ],
+    [
+     "habitat",
+     "the place where an animal naturally lives",
+     "서식지"
+    ]
+   ],
+   "sheet": {
+    "title": "The Trouble With Finding Things",
+    "acts": [
+     {
+      "move": "flip",
+      "name": "The missing voices",
+      "ask": "Not in the story! What would each one ask the scientist?",
+      "tool": "voices",
+      "people": [
+       "A hiker on the trail",
+       "A cow rancher",
+       "The tenth shrew"
+      ],
+      "size": 0.95,
+      "nameKo": "빠진 목소리",
+      "askKo": "기사에 없는 이들이에요! 과학자에게 각자 무엇을 물어볼까요?"
+     },
+     {
+      "move": "break",
+      "name": "To tell or not to tell",
+      "ask": "Should scientists share the exact place? Color one circle.",
+      "tool": "scale",
+      "left": "Tell everyone",
+      "right": "Tell no one",
+      "prompts": [
+       "Why did you stop there?",
+       "What new fact would make you move your mark?"
+      ],
+      "lines": 2,
+      "size": 1.25,
+      "nameKo": "알릴까, 숨길까",
+      "askKo": "과학자는 정확한 장소를 알려야 할까요? 동그라미 하나를 색칠해요."
+     },
+     {
+      "move": "make",
+      "name": "Front page, 2046",
+      "ask": "Something we believed in 2026 was wrong! Report the news.",
+      "tool": "frontpage",
+      "paper": "Daily News",
+      "date": "December 27, 2046",
+      "label": "Picture",
+      "frames": [
+       "In 2026, people thought ______."
+      ],
+      "lines": 4,
+      "size": 1.45,
+      "nameKo": "2046년 신문 1면",
+      "askKo": "2026년에 우리가 믿던 것이 틀렸대요! 뉴스로 써요."
+     }
+    ],
+    "titleKo": "찾아내면 생기는 고민"
+   },
+   "titleKo": "드디어 찾았다. 이제 어떻게 할까?"
+  }
+ },
+ "briefs": [
+  {
+   "section": "Space",
+   "title": "A robot sets a Mars record",
+   "easy": [
+    [
+     "Curiosity is a robot on Mars.",
+     "큐리오시티는 화성에 있는 로봇이에요."
+    ],
+    [
+     "On December 23, it reached 5,112 Martian days of work.",
+     "12월 23일, 화성에서 일한 지 화성 날짜로 5,112일이 됐어요."
+    ],
+    [
+     "That is one day more than the old record!",
+     "예전 기록보다 하루 더 길어요!"
+    ]
+   ],
+   "full": [
+    [
+     "On December 23, NASA’s Curiosity rover reached its 5,112th Martian day.",
+     "12월 23일, 나사의 탐사 로봇 큐리오시티가 화성에서 5,112번째 화성일을 맞았어요."
+    ],
+    [
+     "That is one day longer than Opportunity, the rover that held the old record.",
+     "예전 기록을 가진 로봇 오퍼튜니티보다 하루 더 길어요."
+    ],
+    [
+     "Curiosity landed in 2012 for a mission planned to last two years.",
+     "큐리오시티는 2년 예정의 임무로 2012년에 착륙했어요."
+    ]
+   ],
+   "think": "Should a robot that old get a rest? Who decides?",
+   "source": {
+    "name": "Phys.org / NASA",
+    "url": "https://phys.org/news/2026-12-nasa-curiosity-mars-rover-longest.html"
+   },
+   "titleKo": "로봇, 화성에서 신기록을 세우다",
+   "art": "issues/2026-12-27/rover.jpg",
+   "thinkKo": "그렇게 오래된 로봇은 쉬어야 할까요? 누가 정할까요?"
+  },
+  {
+   "section": "Science",
+   "title": "Roses can be blue now",
+   "easy": [
+    [
+     "Roses do not grow blue by themselves.",
+     "장미는 스스로 파랗게 자라지 않아요."
+    ],
+    [
+     "Scientists in Japan used genes from other flowers.",
+     "일본의 과학자들은 다른 꽃의 유전자를 이용했어요."
+    ],
+    [
+     "Now they have a blue rose!",
+     "이제 파란 장미가 생겼어요!"
+    ]
+   ],
+   "full": [
+    [
+     "Roses cannot make blue color on their own.",
+     "장미는 스스로 파란색을 만들지 못해요."
+    ],
+    [
+     "Researchers in Japan added four genes from other plants to a light pink rose.",
+     "일본 연구자들은 연분홍 장미에 다른 식물의 유전자 네 개를 넣었어요."
+    ],
+    [
+     "The blue only showed up with the help of a second, nearly colorless molecule.",
+     "파란색은 거의 색이 없는 두 번째 분자의 도움을 받고서야 나타났어요."
+    ]
+   ],
+   "think": "If you could add one color to nature, what might go wrong?",
+   "source": {
+    "name": "Science News Explores",
+    "url": "https://www.snexplores.org/article/true-blue-rose-flower-genes"
+   },
+   "titleKo": "이제 장미도 파랗다",
+   "art": "issues/2026-12-27/rose.jpg",
+   "thinkKo": "자연에 색을 하나 더할 수 있다면, 어떤 문제가 생길까요?"
+  },
+  {
+   "section": "Korea",
+   "title": "Busan’s famous shark",
+   "easy": [
+    [
+     "In September, a shark swam up to a park by the water in Busan.",
+     "9월에 상어 한 마리가 부산의 물가 공원까지 헤엄쳐 왔어요."
+    ],
+    [
+     "People named it Bukangi.",
+     "사람들은 부캉이라는 이름을 붙였어요."
+    ],
+    [
+     "It stayed more than a month.",
+     "상어는 한 달 넘게 머물렀어요."
+    ],
+    [
+     "Then people helped it go back to sea.",
+     "그 뒤 사람들이 바다로 돌아가게 도와줬어요."
+    ]
+   ],
+   "full": [
+    [
+     "One of Korea’s biggest stories of 2026 had fins.",
+     "2026년 한국의 큰 화젯거리 하나에는 지느러미가 있었어요."
+    ],
+    [
+     "In September, a shark about three meters long appeared in a channel at North Port in Busan.",
+     "9월에 길이가 3미터쯤 되는 상어가 부산 북항의 수로에 나타났어요."
+    ],
+    [
+     "Fans called it Bukangi.",
+     "팬들은 부캉이라고 불렀어요."
+    ],
+    [
+     "It stayed for more than a month before it was guided back to sea.",
+     "한 달 넘게 머물다가 안내를 받아 바다로 돌아갔어요."
+    ]
+   ],
+   "think": "What would Bukangi write in a review of Busan?",
+   "source": {
+    "name": "The Korea Herald, Dec. 26, 2026",
+    "url": "https://www.koreaherald.com/article/10977593"
+   },
+   "titleKo": "부산의 유명한 상어",
+   "art": "issues/2026-12-27/shark.jpg",
+   "thinkKo": "상어가 부산 여행 후기를 쓴다면 뭐라고 쓸까요?"
+  }
+ ],
+ "artNoteKo": "이 땃쥐의 무게는 3그램 이하예요. 100원짜리 동전은 5그램이 넘어요.",
+ "film": "issues/2026-12-27/film.mp4"
+}

@@ -706,6 +706,8 @@ div.fld input[type=file]{font-size:13px;color:var(--ink);font-weight:400}
 
 /* ===== 영자신문 학생별 진도 ===== */
 .np-tabs{align-self:flex-start}
+.dn-share{align-items:center;gap:20px}
+.dn-qr{border:1px solid var(--line);border-radius:10px;background:#fff}
 .np-sub{font-size:12px;color:var(--muted);font-weight:400;margin-top:2px}
 .np-none{color:var(--muted);font-size:12.5px}
 .np-name{border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--navy-2);cursor:pointer;text-align:left}

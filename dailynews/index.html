@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily News</title>
+<meta name="claude:search" content="Daily News, a children's English newspaper. Each issue tells one lead news story at four reading levels, K-1 to grades 5-6, with three short news items and a printable Think Sheet of three creative thinking activities. Readers pick a level, hear it read aloud, tap a sentence for its Korean meaning, watch a short news film, print the pages, and open past issues. Yellow masthead with painted storybook pictures.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Source+Serif+4:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="sheet.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191c);--ink:light-dark(#14201b,#eef4f1);--soft:light-dark(#53665d,#a9bbb3);--rule:light-dark(#cfdcd6,#33454a);--sun:#ffc933;--sea:#0d4a5c;--leaf:#0b6e4f;--clay:#e2573b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+.in{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
+button{font:700 16px/1.2 Andika,Verdana,sans-serif;min-height:44px;padding:10px 18px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+a{color:inherit}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background:var(--sun);color:#14201b}.top .in{padding-block:18px 16px}
+.name{display:flex;align-items:end;justify-content:space-between;gap:8px 24px;flex-wrap:wrap}
+.name div>p{font-weight:700;font-size:18px}.name h1{font-size:clamp(42px,9.4vw,120px);line-height:.92;letter-spacing:-.03em;display:flex;align-items:end;gap:.12em;white-space:nowrap}.name svg{width:.95em;height:.72em}
+.lv{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}.lv button[aria-pressed=true]{background:#14201b;color:var(--sun);border-color:#14201b}
+@media(max-width:480px){.lv{display:grid;grid-template-columns:1fr 1fr}}
+</style>
+<header class="top"><div class="in"><div class="name"><div><p>Whale English</p><h1>Daily News<svg viewBox="0 0 100 76" aria-hidden="true"><path fill="#0d4a5c" d="M50 76C46 58 44 48 34 40 20 38 6 28 2 6 20 6 40 12 50 30 60 12 80 6 98 6 94 28 80 38 66 40 56 48 54 58 50 76z"/></svg></h1></div><p id="date"></p></div>
+<div class="lv" id="levels" role="group" aria-label="Reading level"></div></div></header>
+<style>
+.hero{color:#fff}.hero .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:0 clamp(20px,4vw,56px);align-items:center;padding-left:0;max-width:none;padding-right:max(clamp(16px,4vw,48px),calc((100vw - 1240px)/2 + 48px))}
+.hero img{width:100%;height:clamp(320px,46vw,680px);object-fit:cover;display:block}
+.hero video{width:100%;height:clamp(320px,46vw,680px);object-fit:contain;background:#000;display:block}.hero h2{font-size:clamp(34px,4.6vw,66px)}.hero .t{padding-block:24px}.hero p{margin-top:16px}.hero .ko{font-size:20px}
+@media(max-width:760px){.hero .in{display:block;padding:0}.hero .t{padding:22px 16px 28px}.hero img{height:66vw}.hero video{height:56.25vw}}
+.ko{display:none;color:inherit;opacity:.86;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400;line-height:1.5;word-break:keep-all}.showko .ko,.open .ko{display:block}
+.s{cursor:pointer;border-radius:6px;-webkit-tap-highlight-color:transparent}.s:hover{text-decoration:underline;text-decoration-color:var(--sun);text-decoration-thickness:3px;text-underline-offset:5px}.s:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.showko .text .s,.text .s.open{display:block;margin-bottom:.45em}.s .ko{font-size:17px;text-decoration:none}.on{background:var(--sun);color:#14201b;box-shadow:0 0 0 4px var(--sun)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--rule)}.bar .in{display:flex;gap:10px;padding-block:10px;align-items:center;flex-wrap:wrap}
+.bar button{display:flex;align-items:center;gap:9px;border-color:var(--ink)}.bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}.bar small{font:400 14px/1.1 'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;display:block}
+.bar button[aria-pressed=true]{background:#14201b;color:var(--sun);border-color:var(--sun)}#listen{background:var(--sun);color:#14201b;border-color:var(--sun)}
+.bar p{font-size:15px;flex-basis:100%;color:var(--soft)}.bar p:empty{display:none}
+@media(max-width:640px){.bar .in{gap:6px}.bar button{flex:1 1 0;min-width:0;flex-direction:column;gap:3px;padding:8px 2px;border-radius:14px;font-size:14px;text-align:center}.bar small{font-size:13px}}
+.tip{grid-column:1/-1;color:var(--soft);margin-bottom:-6px}
+.story .in{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px clamp(28px,6vw,88px);padding-block:clamp(28px,5vw,60px)}
+.text p{margin-bottom:.8em;max-width:40em}.text.k1{font-size:clamp(23px,2.6vw,30px);line-height:1.5}.text.g2{font-size:21px;line-height:1.6}.text.g34,.text.g56{font:400 20px/1.62 'Source Serif 4',Georgia,serif}
+.words{margin:0;border-top:4px solid var(--ink)}.words div{padding:12px 0;border-bottom:1px solid var(--rule)}.words dt{font-weight:700;font-size:19px}.words dd{margin:0}
+@media(max-width:860px){.story .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><section class="hero" id="hero"><div class="in"><div class="pic"><img id="art" alt=""><video id="film" controls playsinline preload="none" hidden></video></div><div class="t"><h2 id="title">Opening today’s paper…</h2><p class="ko" id="titleKo"></p><p id="note"></p></div></div></section>
+<nav class="bar" aria-label="Reading tools"><div class="in">
+<button id="listen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 010 6M19 6.5a8 8 0 010 11"/></svg><span><span id="lt">Listen</span><small id="lk">듣기</small></span></button>
+<button id="watch" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9l5 3-5 3z"/></svg><span><span id="wt">Watch</span><small id="wk">영상 보기</small></span></button>
+<button id="slow" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 13V8.5M12 13l3.5 2M9 2h6"/></svg><span>Slow<small>천천히</small></span></button>
+<button id="korean" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v12H11l-5 4v-4H3zM7 9h10M7 13h6"/></svg><span>Korean<small id="kk">해석 켜기</small></span></button>
+<button id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></svg><span>Print<small>프린트</small></span></button><p id="say" role="status"></p></div></nav>
+<section class="story"><div class="in"><p class="tip">Tap a sentence to hear it and see it in Korean. <span lang="ko">문장을 누르면 소리와 해석이 나와요.</span></p><div class="text" id="text"></div><dl class="words" id="words"></dl></div></section>
+<style>
+.now h2{font-size:clamp(28px,4vw,46px);margin-bottom:18px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards img{display:block;width:calc(100% + 2*clamp(18px,3vw,40px));margin:0 calc(-1*clamp(18px,3vw,40px)) 10px;aspect-ratio:3/2;object-fit:cover}.cards article{padding:0 clamp(18px,3vw,40px) 30px;display:flex;flex-direction:column;gap:12px;color:#fff;background:var(--clay)}.cards article:nth-child(1){background:#8f3b27}.cards article:nth-child(2){background:#3d4296}.cards article:nth-child(3){background:var(--sea)}
+.cards h3{font-size:clamp(23px,2.4vw,31px)}.cards b{margin-top:auto;padding-top:12px;border-top:2px solid #ffffff80}.cards a{font-size:14px}
+@media(max-width:860px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="now"><div class="in"><h2>Also happening</h2></div><div class="cards" id="briefs"></div></section>
+<style>
+.lab{background:var(--leaf);color:#fff}.lab .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(24px,5vw,72px);padding-block:clamp(32px,6vw,72px);align-items:start}
+#sheetTitle{font-size:clamp(34px,5vw,60px)}.lab ol{list-style:none;margin:24px 0;padding:0}.lab li{padding:16px 0;border-top:2px solid #ffffff59}.lab li b{color:var(--sun);font-size:19px}.lab li h3{font-size:25px;margin:2px 0 4px}
+.lab .on,.cards .on{color:#14201b}
+#paper{overflow:hidden;box-shadow:0 14px 40px #0006}#paper .a4{transform-origin:0 0}
+@media(max-width:860px){.lab .in{grid-template-columns:minmax(0,1fr)}}
+.past .in{padding-block:36px 48px}.past h2{font-size:30px;margin-bottom:10px}.past ul{list-style:none;margin:0;padding:0}.past li{border-top:1px solid var(--rule)}.past li a{display:flex;justify-content:space-between;gap:16px;padding:13px 0;text-decoration:none}.past li a:hover{text-decoration:underline}.past small{color:var(--soft);font-size:15px;display:block;margin-top:26px}
+</style>
+<section class="lab"><div class="in"><div><h2 id="sheetTitle"></h2><ol id="acts"></ol></div><div id="paper" aria-hidden="true"></div></div></section>
+<section class="past"><div class="in"><h2>Past papers</h2><ul id="past"></ul><small id="src"></small></div></section></main>
+<script src="render.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L={K1:['K–1','k1'],G2:['Grade 2','g2'],'G3-4':['Grades 3–4','g34'],'G5-6':['Grades 5–6','g56']};
+const MOVE={flip:'Flip it',break:'Break it',make:'Make it'};
+let level='G2',issue,list=[],downloads=null,tts=null,ko=false,slow=false,run=0,queue=[];
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+if(L[get('whale-level')])level=get('whale-level');ko=get('whale-ko')==='1';slow=get('whale-slow')==='1';
+const link=(u,t)=>/^https:\/\//.test(u)?`<a href="${E(u)}">${E(t)}</a>`:E(t);
+const sen=(en,k,html)=>`<span class="s" role="button" tabindex="0" data-t="${E(en)}">${html||E(en)}<span class="ko" lang="ko">${E(k)}</span></span>`;
+const fit=()=>{const a=$('paper').firstElementChild;if(!a)return;const k=$('paper').clientWidth/794;a.style.transform=`scale(${k})`;$('paper').style.height=1122*k+'px'};
+const synth=window.speechSynthesis&&window.SpeechSynthesisUtterance?window.speechSynthesis:null;
+// Reading aloud: Claude's voice where the page has it, the browser's own voice elsewhere. The sentence being read is highlighted.
+const mark=el=>{document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(!el)return;el.classList.add('on');const b=el.getBoundingClientRect();if(queue.length>1&&(b.top<110||b.bottom>innerHeight-20))el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+const face=on=>{$('lt').textContent=on?'Stop':'Listen';$('lk').textContent=on?'멈추기':'듣기'};
+const quiet=()=>{run++;queue=[];try{tts?.stop()}catch{}synth?.cancel();mark();face(false)};
+function browserVoice(els,id){
+  if(!synth){$('say').textContent='This browser cannot read aloud. 이 브라우저에서는 소리가 나지 않아요.';return quiet()}
+  els.forEach((el,n)=>{const u=new SpeechSynthesisUtterance(el.dataset.t);u.lang='en-US';u.rate=slow?.65:.9;u.onstart=()=>id===run&&mark(el);u.onend=()=>id===run&&n===els.length-1&&quiet();u.onerror=()=>id===run&&quiet();synth.speak(u)});
+}
+async function read(els){
+  quiet();const id=run;queue=els;face(true);$('say').textContent='';mark(els[0]);
+  if(!tts)return browserVoice(els,id);
+  try{await tts.speak(els.map((e,n)=>({text:e.dataset.t,id:String(n)})),{rate:slow?.7:.95,language:'en'});if(id===run)quiet()}
+  catch(e){if(id!==run)return;if(e?.code==='rate_limited'||e?.code==='not_granted'||e?.code==='unavailable')browserVoice(els,id);else quiet()}
+}
+const look=()=>{document.body.classList.toggle('showko',ko);$('korean').setAttribute('aria-pressed',ko);$('kk').textContent=ko?'해석 끄기':'해석 켜기';$('slow').setAttribute('aria-pressed',slow)};
+const showFilm=on=>{const f=$('film');if(!on){f.pause();if(f.currentTime)f.currentTime=0}f.hidden=!on;$('art').hidden=on;$('watch').setAttribute('aria-pressed',on);$('wt').textContent=on?'Close':'Watch';$('wk').textContent=on?'영상 닫기':'영상 보기'};
+function draw(){
+  const v=issue.levels[level],s=v.sheet;quiet();
+  $('levels').innerHTML=Object.keys(L).map(k=>`<button data-l="${k}" aria-pressed="${k===level}">${L[k][0]}</button>`).join('');
+  $('date').textContent=issue.dateText;$('hero').style.background=/^#[0-9a-f]{6}$/i.test(issue.color)?issue.color:'#173f39';
+  showFilm(false);$('watch').hidden=!issue.film;$('art').src=issue.art;$('art').alt=issue.artAlt;$('title').textContent=v.title;$('titleKo').textContent=v.titleKo;$('note').innerHTML=sen(issue.artNote,issue.artNoteKo);
+  $('text').className='text '+L[level][1];$('text').innerHTML=v.paras.map(p=>`<p>${p.map(x=>sen(x[0],x[1])).join(' ')}</p>`).join('');
+  $('words').innerHTML=v.words.map(w=>`<div><dt>${sen(w[0],w[2])}</dt><dd>${E(w[1])}</dd></div>`).join('');
+  const easy=level==='K1'||level==='G2';
+  $('briefs').innerHTML=issue.briefs.map(b=>`<article><img src="${E(b.art)}" alt="" loading="lazy"><h3>${sen(b.title,b.titleKo)}</h3><p>${(easy?b.easy:b.full).map(x=>sen(x[0],x[1])).join(' ')}</p><b>${sen(b.think,b.thinkKo)}</b>${link(b.source.url,b.source.name)}</article>`).join('');
+  $('sheetTitle').innerHTML=sen(s.title,s.titleKo);$('acts').innerHTML=s.acts.map(a=>`<li><b>${MOVE[a.move]}</b><h3>${sen(a.name,a.nameKo)}</h3><p>${sen(a.ask,a.askKo)}</p></li>`).join('');
+  $('paper').innerHTML=WhaleSheet.sheet(issue,level);fit();$('say').textContent='';look();
+  $('past').innerHTML=list.map(i=>`<li><a href="#d-${E(i.id)}"><span>${E(i.title)}</span><span>${E(i.dateText)}</span></a></li>`).join('');
+  $('src').innerHTML='Written with AI from published news reports, then checked against them. Pictures are imagined paintings, not photos. Main story sources: '+issue.sources.map(x=>link(x.url,x.name)).join(', ')+'.';
+}
+async function open(){
+  try{
+    if(!list.length)list=(await (await fetch('issues/index.json',{cache:'no-cache'})).json()).issues;
+    const want=location.hash.slice(3),id=(list.find(i=>i.id===want)||list[0]).id;
+    if(issue?.id===id)return;
+    const first=!issue;issue=await (await fetch(`issues/${id}/issue.json`)).json();draw();if(!first)scrollTo(0,0);
+  }catch(e){$('title').textContent='The paper did not open. Please reload the page.'}
+}
+$('levels').onclick=e=>{const b=e.target.closest('button');if(!b)return;level=b.dataset.l;put('whale-level',level);draw();$('levels').querySelector('[aria-pressed=true]').focus()};
+const tap=e=>{const el=e.target.closest('.s');if(!el||!issue)return;if(e.type==='keydown'){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault()}const same=el.classList.contains('on');if(same)return quiet();if(!ko)document.querySelectorAll('.s.open').forEach(x=>x!==el&&x.classList.remove('open'));el.classList.add('open');read([el])};
+document.addEventListener('click',tap);document.addEventListener('keydown',tap);
+$('listen').onclick=()=>{if(!issue)return;if(queue.length)return quiet();document.querySelectorAll('.s.open').forEach(x=>x.classList.remove('open'));read([...$('text').querySelectorAll('.s')])};
+let filmOf='';
+$('watch').onclick=async()=>{if(!issue?.film)return;const on=$('film').hidden;quiet();showFilm(on);if(on){
+  if(filmOf!==issue.film){const f=issue.film;filmOf=f;if(onSite){$('say').textContent='Loading the film… 영상을 가져오는 중이에요.';try{const b=await (await fetch(f)).blob();if(filmOf!==f)return;$('film').src=URL.createObjectURL(b);$('say').textContent=''}catch{filmOf='';$('say').textContent='The film did not open. 영상이 열리지 않았어요. 다시 눌러 주세요.';return}}else $('film').src=f}
+  if($('film').hidden)return;$('hero').scrollIntoView({block:'start'});$('film').play().catch(()=>{})}};
+$('slow').onclick=()=>{slow=!slow;put('whale-slow',slow?1:0);look();const q=queue;if(q.length)read(q)};
+$('korean').onclick=()=>{ko=!ko;put('whale-ko',ko?1:0);document.querySelectorAll('.s.open').forEach(x=>x.classList.remove('open'));look()};
+// On the academy site the PDF opens in its own tab, ready to print. In the Claude viewer it is saved as a file.
+const onSite=!window.claude;
+$('save').onclick=async()=>{if(!issue)return;if(onSite){const w=window.open(`issues/${issue.id}/print/${level}.pdf`,'_blank');$('say').textContent=w?'Print it from the new page. 새로 열린 화면에서 프린트해요.':'Please allow the new page. 새 창을 허용해 주세요.';return}if(!downloads){$('say').textContent='Printing is not ready here. Ask your teacher for the pages. 여기서는 프린트할 수 없어요. 선생님께 부탁해요.';return}
+  try{$('say').textContent='Getting your pages…';const r=await fetch(`issues/${issue.id}/print/${level}.pdf`);if(!r.ok)throw 0;await downloads.save({filename:`Daily_News_${issue.id}_${level}.pdf`,data:await r.blob()});$('say').textContent='Open the saved file to print it. 저장된 파일을 열어 프린트해요.'}catch{$('say').textContent='The pages were not saved. Try again. 저장되지 않았어요. 다시 눌러 주세요.'}};
+window.claude?.use?.('downloads').then(d=>{downloads=d}).catch(()=>{});
+window.claude?.use?.('tts').then(t=>{if(!t)return;tts=t;t.onLine(({id,line})=>{const el=queue[Number(id??line)];if(el)mark(el)})}).catch(()=>{});
+addEventListener('hashchange',open);const ro=new ResizeObserver(fit);ro.observe($('paper'));open();
+}
+</script></body></html>
