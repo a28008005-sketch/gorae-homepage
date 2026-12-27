@@ -319,6 +319,9 @@ Views.dashboard = (function () {
       // 주요 현황 요약 (상단)
       mainCards() +
 
+      // 오늘 학습 앱 현황 · 고래 학습패드 (2026-12-27 추가)
+      Pads.card() +
+
       // 먼저 챙길 학생 — 이름은 접어 둡니다
       Brief.careCard() +
 
@@ -426,6 +429,7 @@ Views.dashboard = (function () {
     // 이벤트 — 다시 그릴 때마다 새로 생기는 틀(root)에 걸어 연결이 쌓이지 않게 합니다
     var root = el.querySelector('.stack');
     Brief.bind(root, function () { render(el); });
+    Pads.bind(root);
     UI.on(root, '[data-mark]', 'click', function (e, btn) {
       var row = btn.closest('[data-sid]');
       var sid = row.getAttribute('data-sid');
