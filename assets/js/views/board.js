@@ -1034,6 +1034,6 @@ Views.board = (function () {
       '<a class="btn primary" href="#/board">학습 현황판 →</a></div><div class="card-b">' + body + '</div></div>';
   }
 
-  return { title: title, sub: sub, render: render, dashboardCard: dashboardCard, _receive: wtReceive,
+  return { title: title, sub: sub, render: render, dashboardCard: dashboardCard, orderCount: function () { return orderList(['urgent', 'warn']).filter(function (x) { return Shell.mine(x.s); }).length; }, _receive: wtReceive,
     _bookState: function (sid) { return bookState(rec(sid)); } };
 })();

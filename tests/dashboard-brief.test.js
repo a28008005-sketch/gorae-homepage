@@ -50,6 +50,7 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   ok('칭찬 메모는 잘한 점으로', /열심히/.test(sp[0]) && /줄어듦/.test(sp[0]) && /헷갈림/.test(sp[1]) && /못 함/.test(sp[1]));
   await p.fill('#brief-q', '태그'); ok('이름 속 태그는 글자로', await p.locator('#brief-hits b').count() === 0);
 
+  await p.click('[data-dtab="plan"]');
   const due = await p.evaluate(() => U.daysAgo(1));
   await p.fill('#task-text', '교재 주문'); await p.fill('#task-due', due); await p.click('#task-add'); await p.waitForTimeout(200);
   ok('기한 지난 할 일 표시', /교재 주문 1일 지남/.test(await p.textContent('#view')));

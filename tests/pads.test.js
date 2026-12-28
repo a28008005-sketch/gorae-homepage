@@ -31,6 +31,7 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   ok('카드 · 실전 표시와 횟수', /실전 녹화 2회/.test(s));
   ok('이름은 글자 그대로', s.includes('<b>명부없음</b>') && !/마바/.test(s));
   ok('앱 바로가기 5개', await p.locator('#pads-card img').count() === 5);
+  await p.click('[data-dtab="study"]');
   if (SHOT) await p.locator('#pads-card').screenshot({ path: SHOT + '/pads.png' });
   await p.click('[data-pads-todo]'); ok('안 한 학생만 보기', !/다라/.test(await t()) );
   await p.click('[data-pads-todo]');

@@ -1,0 +1,23 @@
+{
+  "id": "/staff-app",
+  "name": "고래영어 원생관리",
+  "short_name": "고래 원생관리",
+  "description": "고래영어학원 초전동캠퍼스 원생관리",
+  "lang": "ko",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0a2033",
+  "theme_color": "#0a2033",
+  "launch_handler": { "client_mode": "focus-existing" },
+  "icons": [
+    { "src": "assets/img/staff-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/staff-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/img/staff-icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "출결 · 일일학습", "url": "/#/attendance" },
+    { "name": "학생 명부", "url": "/#/students" },
+    { "name": "반 · 시간표", "url": "/#/classes" }
+  ]
+}

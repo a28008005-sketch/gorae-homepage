@@ -32,7 +32,7 @@ ok((await post('log', { name: kids[1], level: 'Phonix', vol: 3 })).ok === false,
 
 await ctx.addCookies([{ name: 'gorae_staff', value: 'ok', url: B }]);
 await page.goto(B + '/index.html#/survival'); await page.waitForTimeout(1200);
-ok((await page.textContent('#nav')).includes('센텐스 · 파닉스 서바이벌'), '메뉴 이름');
+ok((await page.textContent('#subtabs')).includes('센텐스 · 파닉스 서바이벌'), '메뉴 이름');
 ok(await page.locator('.sub-row').count() === 3, '센텐스뱅크 + 파닉스카드 기록 3건', String(await page.locator('.sub-row').count()));
 const phRow = page.locator('.sub-row', { hasText: '파닉스카드' }).filter({ hasText: '실전 녹화' });
 ok(await phRow.count() === 1 && (await phRow.innerText()).includes('Whale Phonics · Vol.3 · Unit 2') && (await phRow.innerText()).includes('28/30단어'), '파닉스 실전 영상 줄');

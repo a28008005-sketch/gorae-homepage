@@ -677,6 +677,7 @@ Views.classes = (function () {
     });
     UI.on(el, '.dash-cls [data-teach]', 'click', function (e, b) { toggleTeacher(b); });
     UI.on(el, '.dash-cls [data-open]', 'click', function (e, b) {
+      if (Shell.role() === 'assistant') return;   // 학생 상세에는 연락처·수강료가 있습니다
       Views.students.openDetail(b.getAttribute('data-open'));
     });
   }
@@ -694,6 +695,7 @@ Views.classes = (function () {
 
   return {
     title: title, sub: sub, render: render, openClassForm: openClassForm,
-    dashboardCard: dashboardCard, bindDashboard: bindDashboard
+    dashboardCard: dashboardCard, bindDashboard: bindDashboard,
+    setTeacher: function (t) { tFilter = t || ''; }
   };
 })();

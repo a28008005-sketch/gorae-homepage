@@ -61,7 +61,12 @@ var Pads = (function () {
       if (seoulDay(x.at) !== t) return; var r = row(x.name); if (!r) return;
       if (!r.card) r.card = { n: 0, real: false }; r.card.n++; if (x.mode === 'real') r.card.real = true;
     });
-    return order.map(function (k) { return by[k]; });
+    var list = order.map(function (k) { return by[k]; });
+    if (!Shell.teacher()) return list;
+    // 강사 보기 — 담당 학생만 (앱 기록은 이름만 넘어오므로 명부에서 찾아 봅니다)
+    return list.filter(function (r) {
+      return Store.students({ active: true }).some(function (s) { return norm(s.name) === norm(r.name) && Shell.mine(s); });
+    });
   }
 
   /* ---------- 그리기 ---------- */

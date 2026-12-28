@@ -5,31 +5,90 @@ Views.dashboard = (function () {
   function title() { return '대시보드'; }
   function sub() {
     var o = Store.dayOverview(U.ymd());
-    return U.human(o.date) + ' · 오늘 수업 예정 ' + o.expected.length + '명';
+    return U.human(o.date) + ' · 오늘 수업 예정 ' + o.expected.length + '명 · 등록생 ' + Store.students({ active: true }).length + '명';
   }
 
-  /** 주요 현황 요약 카드 (상단) */
-  function mainCards() {
-    var openHw = Store.homeworks({ open: true });
-    var openLib = Store.loans({ open: true });
-    var today = Store.dayOverview(U.ymd());
+  /* ---------- 위쪽 요약 (2026-12-28 개편) ----------
+   * 숫자 네 칸은 보기(원장 · 실장 · 강사 · 알바)마다 다르고, 누르면 처리하는 곳으로 갑니다. */
+  var tab = 'today';
+  var TABS = [['today', '오늘 수업'], ['study', '학습 · 숙제 · 도서'], ['plan', '일정 · 운영']];
+  function tabsFor() { return Shell.role() === 'assistant' ? TABS.slice(0, 2) : TABS; }
 
-    return '<div class="grid g-4">' +
-      '<div class="stat">' +
-        '<div class="lbl">' + Icon.svg('check', 13) + ' 오늘 출석</div>' +
-        '<div class="val">' + today.present + '<small>/ ' + today.expected.length + '</small></div>' +
-      '</div>' +
-      Brief.rateStat() +
-      '<div class="stat">' +
-        '<div class="lbl">' + Icon.svg('homework', 13) + ' 진행 중 숙제</div>' +
-        '<div class="val">' + openHw.length + '</div>' +
-      '</div>' +
-      '<div class="stat">' +
-        '<div class="lbl">' + Icon.svg('book', 13) + ' 대출 중 도서</div>' +
-        '<div class="val">' + openLib.length + '</div>' +
-      '</div>' +
-    '</div>';
+  /** 오늘 출결 — 강사 보기면 담당 학생만 */
+  function mineOverview() {
+    var o = Store.dayOverview(U.ymd());
+    if (!Shell.teacher()) return o;
+    var list = o.expected.filter(Shell.mine);
+    var n = function (st) {
+      return list.filter(function (s) { var r = Store.attendanceFor(s.id, o.date); return r && r.status === st; }).length;
+    };
+    return { date: o.date, day: o.day, expected: list, present: n('출석'), absent: n('결석') };
   }
+  function pendingOf(o) {
+    return o.expected.filter(function (s) { var r = Store.attendanceFor(s.id, o.date); return !r || !r.status; });
+  }
+
+  /** go: '#/주소' 면 그 화면으로, 아니면 '탭:요소' 로 대시보드 안에서 이동 */
+  function goAttr(go) { return go.charAt(0) === '#' ? ' href="' + go + '"' : ' href="#/dashboard" data-jump="' + go + '"'; }
+  function kpi(icon, label, val, unit, sub, go, rate) {
+    return '<a class="stat kpi"' + goAttr(go) + '><div class="lbl"><i>' + Icon.svg(icon, 16) + '</i>' + label + '</div>' +
+      '<div class="val">' + val + (unit ? '<small>' + unit + '</small>' : '') + '</div>' +
+      (rate === undefined ? '' : '<div class="kpi-bar"><span style="width:' + Math.max(0, Math.min(100, rate)) + '%"></span></div>') +
+      '<div class="sub">' + sub + '</div></a>';
+  }
+
+  function mainCards(o) {
+    var role = Shell.role(), wait = pendingOf(o).length;
+    var fb = Brief.feedbackList(), fbDone = fb.filter(function (x) { return x.done; }).length;
+    var pay = Store.paymentSummary(U.ym(new Date()));
+    var hw = Store.homeworks({ open: true }).length, over = Store.overdueLoans().length;
+    var order = Views.board.orderCount();
+    var card = {
+      att: function () { return kpi('check', Shell.teacher() ? '담당 학생 출석' : '오늘 출석', o.present, '/ ' + o.expected.length + '명',
+        wait ? '아직 체크 안 됨 ' + wait + '명' : o.expected.length ? '출결 체크 완료' : '오늘은 수업이 없습니다', 'today:quick-card', U.pct(o.present, o.expected.length)); },
+      rate: Brief.rateStat,
+      fb: function () { return kpi('share', '학부모 피드백', fbDone, '/ ' + fb.length + '명',
+        fb.length > fbDone ? '아직 안 보낸 학생 ' + (fb.length - fbDone) + '명' : fb.length ? '모두 보냈습니다' : '출석하면 여기에 셉니다', 'today:fb-card', U.pct(fbDone, fb.length)); },
+      pay: function () { return kpi('tuition', '수강료 미납', pay.list.length ? pay.unpaidCount : '-', pay.list.length ? '명' : '',
+        pay.list.length ? '수납률 ' + pay.rate + '%' : '이번 달 청구서 없음', '#/tuition'); },
+      order: function () { return kpi('book', '교재 주문 필요', order, '명', order ? '진도 80% 이상' : '지금 주문할 교재 없음', '#/board'); },
+      hw: function () { return kpi('homework', '진행 중 숙제', hw, '건', hw ? '제출 현황 보기' : '내 준 숙제가 없습니다', '#/homework'); },
+      lib: function () { return kpi('library', '대출 중 도서', Store.loans({ open: true }).length, '권', over ? '연체 ' + over + '권' : '연체 없음', '#/library'); }
+    };
+    var pick = { owner: ['att', 'rate', 'fb', 'pay'], manager: ['att', 'pay', 'order', 'fb'], teacher: ['att', 'fb', 'hw', 'order'], assistant: ['att', 'hw', 'lib'] }[role];
+    return '<div class="kpi-grid">' + pick.map(function (k) { return card[k](); }).join('') + '</div>';
+  }
+
+  /** 지금 처리할 일 — 흩어져 있던 알림을 한 줄로 모읍니다. 이름은 적지 않습니다(아이들이 볼 수 있어서). */
+  function todoCard(o) {
+    var role = Shell.role(), boss = role === 'owner' || role === 'manager', list = [], today = U.ymd();
+    function add(n, text, unit, go, bad) { if (n) list.push({ n: n, text: text, unit: unit, go: go, bad: bad }); }
+    add(pendingOf(o).length, '출결 체크', '명', 'today:quick-card');
+    add(o.expected.filter(function (s) { var r = Store.attendanceFor(s.id, o.date); return r && r.status === '결석' && !r.absentReason; }).length,
+      '결석 사유 적기', '명', 'today:quick-card', true);
+    if (role !== 'assistant') {
+      add(Brief.feedbackList().filter(function (x) { return !x.done; }).length, '학부모 피드백', '명', 'today:fb-card');
+      add(Store.counsels({ pending: true }).filter(function (c) { var s = Store.student(c.studentId); return c.followUpDate <= today && s && Shell.mine(s); }).length,
+        '상담 확인', '건', '#/grades?tab=counsel', true);
+      add(Brief.careList().length, '챙길 학생', '명', 'today:care-card');
+      add(Views.board.orderCount(), '교재 주문', '명', '#/board');
+      add(Store.tasks().filter(function (t) { return !t.done && t.due && t.due <= today; }).length, '기한 된 메모', '건', 'plan:task-card', true);
+    }
+    add(Store.overdueLoans().length, '도서 연체', '권', '#/library', true);
+    if (boss) {
+      var pay = Store.paymentSummary(U.ym(new Date()));
+      add(pay.counts.overdue, '수강료 연체', '명', '#/tuition', true);
+      if (!pay.list.length && Store.students({ active: true }).length) list.push({ n: '', text: '이번 달 청구서 만들기', unit: '', go: '#/tuition' });
+    }
+    return '<div class="card todo" id="todo-card"><h2>지금 처리할 일</h2>' +
+      (list.length
+        ? '<div class="todo-list">' + list.map(function (x) {
+            return '<a class="todo-i' + (x.bad ? ' bad' : '') + '"' + goAttr(x.go) + '>' + U.esc(x.text) + (x.n ? ' <b>' + x.n + x.unit + '</b>' : '') + '</a>';
+          }).join('') + '</div>'
+        : '<p class="hint" style="margin:0">밀린 일이 없습니다.</p>') + '</div>';
+  }
+
+  function panel(id, html) { return '<section class="stack dpanel" data-panel="' + id + '"' + (tab === id ? '' : ' hidden') + '>' + html + '</section>'; }
 
   /* ---------- 센텐스뱅크 서바이벌 영상 (2026-11-06 추가) ----------
    * 교재 한 권을 끝낸 날 바로 띄울 수 있게 레벨·권 버튼을 대시보드에 둡니다.
@@ -55,8 +114,8 @@ Views.dashboard = (function () {
         '<a class="btn" href="#/survival">학생별 기록 · 영상 전송</a>' +
         '<a class="btn primary" target="_blank" rel="noopener" href="' + SURVIVAL + '">앱 열기 →</a></div>' +
       '<div class="card-b">' +
-        '<p style="margin:0 0 12px;font-size:13px;line-height:1.6;color:#5d6b7a">교재 한 권을 끝낸 날, 레벨·권을 눌러 바로 시작하세요. 카드가 교재 순서대로 나오고 영어 질문 → 학생 대답 → 정답 음성 순서로 진행됩니다. ' +
-        '학습패드에서는 처음 연 화면의 <b>📲 이 학습패드에 앱으로 설치</b> 버튼(아이패드는 사파리 공유 → 홈 화면에 추가)으로 홈 화면에 앱을 만들어 두면 됩니다.</p>' +
+        '<details class="help"><summary>사용 방법</summary><p>교재 한 권을 끝낸 날, 레벨·권을 눌러 바로 시작하세요. 카드가 교재 순서대로 나오고 영어 질문 → 학생 대답 → 정답 음성 순서로 진행됩니다. ' +
+        '학습패드에서는 처음 연 화면의 <b>📲 이 학습패드에 앱으로 설치</b> 버튼(아이패드는 사파리 공유 → 홈 화면에 추가)으로 홈 화면에 앱을 만들어 두면 됩니다.</p></details>' +
         rows +
         // 파닉스 서바이벌 카드 (2026-11-07)
         '<div class="row" style="gap:6px;margin-top:4px">' +
@@ -66,37 +125,8 @@ Views.dashboard = (function () {
       '</div></div>';
   }
 
-  /** 민감한 현황 카드 (하단) */
-  function sensitiveCards() {
-    var all = Store.students();
-    var today = Store.dayOverview(U.ymd());
-    var unpaid = Store.paymentSummary(U.ym(new Date()));
-    var unpaidCount = unpaid.list.filter(function(p) {
-      var st = Store.paymentStatus(p);
-      return st.key === 'overdue' || st.key === 'partial' || st.key === 'due';
-    }).length;
-
-    return '<div class="grid g-3" style="margin-top:28px">' +
-      '<div class="stat">' +
-        '<div class="lbl">' + Icon.svg('students', 13) + ' 총 등록생</div>' +
-        '<div class="val">' + all.length + '</div>' +
-      '</div>' +
-      '<div class="stat">' +
-        '<div class="lbl">' + Icon.svg('smile', 13) + ' 수업 태도</div>' +
-        '<div class="val">' + Store.attendanceOn(U.ymd()).filter(function(r) { return (r.attitude || []).length; }).length + '</div>' +
-      '</div>' +
-      '<div class="stat' + (unpaidCount > 0 ? ' bad' : '') + '">' +
-        '<div class="lbl">' + Icon.svg('tuition', 13) + ' 미납자</div>' +
-        '<div class="val">' + unpaidCount + '</div>' +
-      '</div>' +
-    '</div>';
-  }
-
   function quickCheck(o) {
-    var pending = o.expected.filter(function (s) {
-      var r = Store.attendanceFor(s.id, o.date);
-      return !r || !r.status;
-    });
+    var pending = pendingOf(o);
     if (!o.expected.length) {
       return UI.emptyBox('오늘(' + o.day + '요일)은 예정된 수업이 없습니다.', 'calendar');
     }
@@ -152,7 +182,10 @@ Views.dashboard = (function () {
 
   /** 오늘 기록된 수업 태도 */
   function attitudeToday() {
-    var list = Store.attendanceOn(U.ymd()).filter(function (r) { return (r.attitude || []).length; });
+    var list = Store.attendanceOn(U.ymd()).filter(function (r) {
+      var s = Store.student(r.studentId);
+      return (r.attitude || []).length && (!s || Shell.mine(s));
+    });
     if (!list.length) return UI.emptyBox('오늘 기록된 수업 태도가 없습니다.', 'smile');
     list.sort(function (a, b) {
       return ((b.attitude || []).some(Store.isIssue) ? 1 : 0) - ((a.attitude || []).some(Store.isIssue) ? 1 : 0);
@@ -304,44 +337,15 @@ Views.dashboard = (function () {
   }
 
   function render(el) {
-    var o = Store.dayOverview(U.ymd());
+    var o = mineOverview();
+    var role = Shell.role(), boss = role === 'owner' || role === 'manager';
+    if (!tabsFor().some(function (t) { return t[0] === tab; })) tab = 'today';
     var today = U.ymd();
     var todayDate = new Date();
     var year = todayDate.getFullYear();
     var month = todayDate.getMonth();
 
-    el.innerHTML =
-      '<div class="stack">' +
-
-      // 학생 한눈에 보기 (2026-12-27 추가)
-      Brief.searchCard() +
-
-      // 주요 현황 요약 (상단)
-      mainCards() +
-
-      // 오늘 학습 앱 현황 · 고래 학습패드 (2026-12-27 추가)
-      Pads.card() +
-
-      // 먼저 챙길 학생 — 이름은 접어 둡니다
-      Brief.careCard() +
-
-      // 오늘 반 · 담당 선생님 (반 · 시간표와 같은 반, 2026-11-16 추가)
-      (Views.classes && Views.classes.dashboardCard ? '<div class="dash-cls">' + Views.classes.dashboardCard() + '</div>' : '') +
-
-      // 오늘 학부모 피드백 (2026-12-27 추가)
-      Brief.feedbackCard() +
-
-      // 본사 교재 주문 알림 (학습 현황판, 2026-11-07 추가)
-      (Views.board ? Views.board.dashboardCard() : '') +
-
-      // 센텐스뱅크 서바이벌 영상 바로가기
-      survivalCard() +
-
-      // 카카오 채널 · 제출 링크로 오늘 들어온 숙제 (목록은 숙제 영상 화면이 불러옵니다)
-      '<div class="card"><div class="card-h"><h2>오늘 들어온 숙제 · 카톡</h2><div class="sp"></div>' +
-        '<a class="btn primary" href="#/hwvideo">전체 보기 →</a></div>' +
-        '<div class="card-b" id="dash-hw"></div></div>' +
-
+    var calendar =
       // 업무 상세 계획 — 달력은 왼쪽, 그날 일정은 오른쪽에 붙입니다.
       '<div class="card"><div class="card-h"><h2>업무 상세 계획</h2><div class="sp"></div>' +
         '<h3 class="cal-month" id="cal-month">' + year + '년 ' + (month + 1) + '월</h3>' +
@@ -366,32 +370,9 @@ Views.dashboard = (function () {
               '<div id="upcoming-tasks"></div>' +
             '</div>' +
           '</div>' +
-        '</div></div>' +
+        '</div></div>';
 
-      // 출결 및 태도
-      '<div class="grid g-21">' +
-        '<div class="card"><div class="card-h"><h2>오늘 출결 빠른 체크</h2><div class="sp"></div>' +
-          '<a class="btn sm" href="#/attendance">전체 출결표 →</a></div>' +
-          '<div class="card-b tight" id="quick">' + quickCheck(o) + '</div></div>' +
-
-        '<div class="card"><div class="card-h"><h2>오늘 수업 태도</h2><div class="sp"></div>' +
-          '<a class="btn sm" href="#/attendance">기록하기</a></div>' +
-          '<div class="card-b">' + attitudeToday() + '</div></div>' +
-      '</div>' +
-
-      // 숙제 및 도서
-      '<div class="grid g-2">' +
-        '<div class="card"><div class="card-h"><h2>숙제 현황</h2><div class="sp"></div>' +
-          '<a class="btn primary" href="#/homework">숙제 관리 →</a></div>' +
-          '<div class="card-b">' + homeworkBox() + '</div></div>' +
-        '<div class="card"><div class="card-h"><h2>도서 반납</h2><div class="sp"></div>' +
-          '<a class="btn primary" href="#/library">도서 대여 →</a></div>' +
-          '<div class="card-b">' + libraryBox() + '</div></div>' +
-      '</div>' +
-
-      // 업무 메모
-      '<div class="grid g-21">' +
-      '<div class="card"><div class="card-h"><h2>업무 메모</h2><div class="sp"></div>' +
+    var memo = '<div class="card" id="task-card"><div class="card-h"><h2>업무 메모</h2><div class="sp"></div>' +
         '<span class="hint">오늘 / 이번주 / 미뤄두기로 나눠 기록하세요</span></div>' +
         '<div class="card-b">' +
           '<div class="task-add">' +
@@ -407,27 +388,87 @@ Views.dashboard = (function () {
             '<div><div class="section-title">' + Icon.svg('calendar', 13) + ' 이번주</div>' + taskList('week') + '</div>' +
             '<div><div class="section-title">' + Icon.svg('moon', 13) + ' 미뤄두기</div>' + taskList('later') + '</div>' +
           '</div>' +
-        '</div></div>' +
+        '</div></div>';
 
-        '<div class="card"><div class="card-h"><h2>수강료 미납</h2><div class="sp"></div>' +
-          '<a class="btn primary" href="#/tuition">납부 관리 →</a></div>' +
-          '<div class="card-b">' + unpaidList(Store.paymentSummary(U.ym(new Date()))) + '</div></div>' +
-      '</div>' +
+    el.innerHTML =
+      '<div class="stack dash">' +
+      Shell.installBar() +
+      // 상담·성적까지 나오는 창이라 알바 보기에는 두지 않습니다
+      (role === 'assistant' ? '' : Brief.searchCard()) +
+      mainCards(o) +
+      todoCard(o) +
 
-      // 민감한 정보 (하단)
-      '<div class="section-title" style="margin-top:32px;margin-bottom:16px">' +
-        Icon.svg('stats', 13) + ' 관리 현황 요약</div>' +
-      sensitiveCards() +
+      '<div class="dtabs" role="tablist">' + tabsFor().map(function (t) {
+        return '<button role="tab" data-dtab="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + '</button>';
+      }).join('') + '</div>' +
 
+      /* 1) 오늘 수업 — 등원 · 출결 · 태도 · 피드백 */
+      panel('today',
+        '<div class="dash-cls">' + Views.classes.dashboardCard() + '</div>' +
+        '<div class="grid g-21">' +
+          '<div class="card" id="quick-card"><div class="card-h"><h2>오늘 출결 빠른 체크</h2><div class="sp"></div>' +
+            '<a class="btn sm" href="#/attendance">전체 출결표 →</a></div>' +
+            '<div class="card-b tight quick-scroll" id="quick">' + quickCheck(o) + '</div></div>' +
+          '<div class="stack">' +
+            '<div class="card"><div class="card-h"><h2>오늘 수업 태도</h2><div class="sp"></div>' +
+              '<a class="btn sm" href="#/attendance">기록하기</a></div>' +
+              '<div class="card-b">' + attitudeToday() + '</div></div>' +
+            (role === 'assistant' ? '' : Brief.careCard()) +
+          '</div>' +
+        '</div>' +
+        (role === 'assistant' ? '' : Brief.feedbackCard())) +
+
+      /* 2) 학습 · 숙제 · 도서 */
+      panel('study',
+        Pads.card() +
+        // 카카오 채널 · 제출 링크로 오늘 들어온 숙제 (목록은 숙제 영상 화면이 불러옵니다)
+        '<div class="grid g-2">' +
+          '<div class="card"><div class="card-h"><h2>오늘 들어온 숙제 · 카톡</h2><div class="sp"></div>' +
+            '<a class="btn sm" href="#/hwvideo">전체 보기 →</a></div>' +
+            '<div class="card-b" id="dash-hw"></div></div>' +
+          '<div class="card"><div class="card-h"><h2>숙제 현황</h2><div class="sp"></div>' +
+            '<a class="btn sm" href="#/homework">숙제 관리 →</a></div>' +
+            '<div class="card-b">' + homeworkBox() + '</div></div>' +
+        '</div>' +
+        '<div class="grid g-2">' +
+          (role === 'assistant' ? '' : Views.board.dashboardCard()) +
+          '<div class="card"><div class="card-h"><h2>도서 반납</h2><div class="sp"></div>' +
+            '<a class="btn sm" href="#/library">도서 대여 →</a></div>' +
+            '<div class="card-b">' + libraryBox() + '</div></div>' +
+        '</div>' +
+        survivalCard()) +
+
+      /* 3) 일정 · 운영 (알바 보기에는 없음) */
+      (role === 'assistant' ? '' : panel('plan',
+        calendar +
+        (boss
+          ? '<div class="grid g-21">' + memo +
+              '<div class="card"><div class="card-h"><h2>수강료 미납</h2><div class="sp"></div>' +
+                '<a class="btn sm" href="#/tuition">납부 관리 →</a></div>' +
+                '<div class="card-b">' + unpaidList(Store.paymentSummary(U.ym(new Date()))) + '</div></div></div>'
+          : memo))) +
       '</div>';
 
-    renderUpcomingTasks();
-    renderSelectedTasks(today);
+    var root = el.querySelector('.stack');
+    function showTab(id) {
+      tab = id;
+      root.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== id; });
+      root.querySelectorAll('[data-dtab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-dtab') === id); });
+    }
+    UI.on(root, '[data-dtab]', 'click', function (e, b) { showTab(b.getAttribute('data-dtab')); });
+    UI.on(root, '[data-jump]', 'click', function (e, b) {
+      e.preventDefault();
+      var go = b.getAttribute('data-jump').split(':'), t;
+      showTab(go[0]);
+      t = document.getElementById(go[1]);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if (role !== 'assistant') bindPlan();
+
     if (Views.classes && Views.classes.bindDashboard) Views.classes.bindDashboard(el);
     if (Views.hwvideo && Views.hwvideo.fillToday) Views.hwvideo.fillToday(el.querySelector('#dash-hw'));
 
     // 이벤트 — 다시 그릴 때마다 새로 생기는 틀(root)에 걸어 연결이 쌓이지 않게 합니다
-    var root = el.querySelector('.stack');
     Brief.bind(root, function () { render(el); });
     Pads.bind(root);
     UI.on(root, '[data-mark]', 'click', function (e, btn) {
@@ -442,63 +483,68 @@ Views.dashboard = (function () {
     // 오늘 결석 · 사유 기입
     Views.attendance.bindAbsent(el, function () { return U.ymd(); }, function () { render(el); });
 
-    function addTask() {
-      var input = el.querySelector('#task-text');
-      var text = input.value.trim();
-      if (!text) return;
-      Store.addTask(text, el.querySelector('#task-bucket').value, el.querySelector('#task-due').value);
-      input.value = '';
-      render(el);
-    }
-    el.querySelector('#task-add').addEventListener('click', addTask);
-    el.querySelector('#task-text').addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') addTask();
-    });
-
-    UI.on(root, '[data-task]', 'change', function (e, cb) {
-      Store.updateTask(cb.getAttribute('data-task'), { done: cb.checked });
-      render(el);
-    });
-    UI.on(root, '[data-task-del]', 'click', function (e, btn) {
-      Store.deleteTask(btn.getAttribute('data-task-del'));
-      render(el);
-    });
-
-    // 캘린더 네비게이션
-    var currentMonth = month;
-    var currentYear = year;
-
-    el.querySelector('#prev-month').addEventListener('click', function() {
-      currentMonth--;
-      if (currentMonth < 0) {
-        currentMonth = 11;
-        currentYear--;
+    /** 달력과 업무 메모 (알바 보기에는 없는 부분) */
+    function bindPlan() {
+      renderUpcomingTasks();
+      renderSelectedTasks(today);
+      function addTask() {
+        var input = el.querySelector('#task-text');
+        var text = input.value.trim();
+        if (!text) return;
+        Store.addTask(text, el.querySelector('#task-bucket').value, el.querySelector('#task-due').value);
+        input.value = '';
+        render(el);
       }
-      el.querySelector('#cal-month').textContent = currentYear + '년 ' + (currentMonth + 1) + '월';
-      el.querySelector('#full-calendar').innerHTML = buildCalendar(currentYear, currentMonth, today);
-    });
-
-    el.querySelector('#next-month').addEventListener('click', function() {
-      currentMonth++;
-      if (currentMonth > 11) {
-        currentMonth = 0;
-        currentYear++;
-      }
-      el.querySelector('#cal-month').textContent = currentYear + '년 ' + (currentMonth + 1) + '월';
-      el.querySelector('#full-calendar').innerHTML = buildCalendar(currentYear, currentMonth, today);
-    });
-
-    function addCalendarEvents() {
-      UI.on(root, '[data-date]', 'click', function(e, cell) {
-        var date = cell.getAttribute('data-date');
-        document.querySelectorAll('[data-date]').forEach(function(c) {
-          c.classList.remove('selected');
-        });
-        cell.classList.add('selected');
-        renderSelectedTasks(date);
+      el.querySelector('#task-add').addEventListener('click', addTask);
+      el.querySelector('#task-text').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') addTask();
       });
+
+      UI.on(root, '[data-task]', 'change', function (e, cb) {
+        Store.updateTask(cb.getAttribute('data-task'), { done: cb.checked });
+        render(el);
+      });
+      UI.on(root, '[data-task-del]', 'click', function (e, btn) {
+        Store.deleteTask(btn.getAttribute('data-task-del'));
+        render(el);
+      });
+
+      // 캘린더 네비게이션
+      var currentMonth = month;
+      var currentYear = year;
+
+      el.querySelector('#prev-month').addEventListener('click', function() {
+        currentMonth--;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        }
+        el.querySelector('#cal-month').textContent = currentYear + '년 ' + (currentMonth + 1) + '월';
+        el.querySelector('#full-calendar').innerHTML = buildCalendar(currentYear, currentMonth, today);
+      });
+
+      el.querySelector('#next-month').addEventListener('click', function() {
+        currentMonth++;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
+        el.querySelector('#cal-month').textContent = currentYear + '년 ' + (currentMonth + 1) + '월';
+        el.querySelector('#full-calendar').innerHTML = buildCalendar(currentYear, currentMonth, today);
+      });
+
+      function addCalendarEvents() {
+        UI.on(root, '[data-date]', 'click', function(e, cell) {
+          var date = cell.getAttribute('data-date');
+          document.querySelectorAll('[data-date]').forEach(function(c) {
+            c.classList.remove('selected');
+          });
+          cell.classList.add('selected');
+          renderSelectedTasks(date);
+        });
+      }
+      addCalendarEvents();
     }
-    addCalendarEvents();
 
     /**
      * 달력에서 고른 날짜의 일정을 오른쪽 칸에 정리합니다.
@@ -591,5 +637,5 @@ Views.dashboard = (function () {
     }
   }
 
-  return { title: title, sub: sub, render: render };
+  return { title: title, sub: sub, render: render, resetTab: function () { tab = 'today'; } };
 })();

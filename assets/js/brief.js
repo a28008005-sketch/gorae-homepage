@@ -58,7 +58,7 @@ var Brief = (function () {
   }
 
   function careList() {
-    return Store.students({ active: true }).map(function (s) {
+    return Store.students({ active: true }).filter(Shell.mine).map(function (s) {
       var sig = signals(s);
       return { s: s, sig: sig, w: sig.reduce(function (a, x) { return a + x.w; }, 0) };
     }).filter(function (x) { return x.sig.length; })
@@ -230,11 +230,18 @@ var Brief = (function () {
     });
   }
 
-  /** 오늘 출석한 학생 — 피드백을 썼는지 한눈에 */
-  function feedbackCard() {
-    var list = Store.attendanceOn(U.ymd()).filter(function (r) { return r.status === '출석' && Store.student(r.studentId); })
+  function feedbackList() {
+    return Store.attendanceOn(U.ymd()).filter(function (r) {
+        var s = Store.student(r.studentId);
+        return r.status === '출석' && s && Shell.mine(s);
+      })
       .map(function (r) { return { s: Store.student(r.studentId), done: !!r.feedbackAt }; })
       .sort(function (a, b) { return (a.done ? 1 : 0) - (b.done ? 1 : 0) || U.byName(a.s, b.s); });
+  }
+
+  /** 오늘 출석한 학생 — 피드백을 썼는지 한눈에 */
+  function feedbackCard() {
+    var list = feedbackList();
     var done = list.filter(function (x) { return x.done; }).length;
     return '<div class="card" id="fb-card"><div class="card-h"><h2>오늘 학부모 피드백</h2>' +
         (list.length ? '<span class="tag ' + (done === list.length ? 'ok' : 'blue') + '">' + done + '/' + list.length + '명</span>' : '') +
@@ -260,9 +267,10 @@ var Brief = (function () {
     var now = new Date(), cur = monthRate(U.ym(now));
     var old = monthRate(U.ym(new Date(now.getFullYear(), now.getMonth() - 1, 1)));
     var diff = Math.round((cur.rate - old.rate) * 10) / 10;
-    return '<div class="stat"><div class="lbl">' + Icon.svg('stats', 13) + ' 이번 달 출석률</div>' +
+    return '<a class="stat kpi" href="#/stats"><div class="lbl"><i>' + Icon.svg('stats', 16) + '</i>이번 달 출석률</div>' +
       '<div class="val">' + (cur.n ? cur.rate + '<small>%</small>' : '-') + '</div>' +
-      (cur.n && old.n ? '<div class="sub">지난달 ' + old.rate + '% · ' + (diff > 0 ? '▲ ' + diff : diff < 0 ? '▼ ' + Math.abs(diff) : '변화 없음') + (diff ? '%p' : '') + '</div>' : '') + '</div>';
+      (cur.n ? '<div class="kpi-bar"><span style="width:' + cur.rate + '%"></span></div>' : '') +
+      (cur.n && old.n ? '<div class="sub">지난달 ' + old.rate + '% · ' + (diff > 0 ? '▲ ' + diff : diff < 0 ? '▼ ' + Math.abs(diff) : '변화 없음') + (diff ? '%p' : '') + '</div>' : '<div class="sub">' + (cur.n ? '지난달 기록 없음' : '이번 달 출결 기록 없음') + '</div>') + '</a>';
   }
 
   /** root 는 대시보드를 그릴 때마다 새로 생기는 틀이라 연결이 쌓이지 않습니다 */
@@ -273,6 +281,7 @@ var Brief = (function () {
     UI.on(root, '[data-care-fold]', 'click', function () { setCareOpen(!careOpen()); redraw(); });
     UI.on(root, '[data-care-all]', 'click', function () { careAll = !careAll; redraw(); });
     var q = root.querySelector('#brief-q'), box = root.querySelector('#brief-hits');
+    if (!q) return;   // 알바 보기에는 학생 찾기 칸이 없습니다
     q.addEventListener('input', function () {
       var list = hits(q.value);
       box.innerHTML = !q.value.trim() ? '' : list.length
@@ -288,6 +297,6 @@ var Brief = (function () {
     });
   }
 
-  return { searchCard: searchCard, careCard: careCard, feedbackCard: feedbackCard, rateStat: rateStat, bind: bind,
+  return { searchCard: searchCard, careCard: careCard, feedbackCard: feedbackCard, feedbackList: feedbackList, rateStat: rateStat, bind: bind,
     openBrief: openBrief, openFeedback: openFeedback, compose: compose, signals: signals, careList: careList };
 })();

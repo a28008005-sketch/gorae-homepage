@@ -25,6 +25,7 @@ importer.js      단어학습앱 데이터 파싱 (VocabImport)
 worksheet-style.js  워크시트 인쇄 CSS 문자열 (WORKSHEET_CSS)
 worksheet.js     북리포트 워크시트 생성기 (Worksheet)
 views/*.js       화면 — 각각 { title(), sub(), render(el) } 를 Views.<이름> 에 등록
+shell.js         메뉴 묶음 탭 · 보기(원장/실장/강사/알바) · 바탕화면 설치 (Shell)
 app.js           해시 라우터 (App)
 ```
 
@@ -32,6 +33,7 @@ app.js           해시 라우터 (App)
 
 1. `assets/js/views/<이름>.js` 에 `Views.<이름> = { title, sub, render }` 등록
 2. `index.html` 의 `<script>` 목록과 좌측 메뉴(`#/<이름>`)에 추가
+   (숙제 · 학습앱 · 자료 묶음에 들어갈 화면이면 메뉴 대신 `shell.js` 의 `FAMILY` 에 추가)
 3. 라우터는 자동으로 잡습니다. 없는 경로는 대시보드로 떨어집니다.
 
 ## 데이터 다룰 때 지켜야 할 것

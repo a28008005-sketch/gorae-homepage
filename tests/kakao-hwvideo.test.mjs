@@ -40,10 +40,11 @@ await page.waitForFunction(() => /미확인/.test((document.querySelector('#dash
 const dash = await page.textContent('#dash-hw');
 ok(dash.includes('오늘 숙제 3건') && dash.includes('카톡 메시지 1건') && dash.includes('미확인 4건'), '대시보드에 오늘 들어온 숙제 요약');
 ok(dash.includes(kid) && dash.includes('이름 미등록') && dash.includes('카톡 녹음') && dash.includes('늦게 갈 것 같아요'), '대시보드에 학생·종류·메시지 표시');
+await page.click('[data-dtab="study"]');
 await page.locator('.card', { has: page.locator('#dash-hw') }).screenshot({ path: SHOT + '/kakao-dashboard.png' });
 
 // 숙제 영상 화면
-await page.click('a[data-route="hwvideo"]');
+await page.click('#nav a[data-route="homework"]'); await page.click('#subtabs a[data-route="hwvideo"]');
 await page.waitForSelector('[data-key]', { timeout: 5000 });
 const list = await page.textContent('#hw-list');
 ok(list.includes('카톡 녹음') && list.includes('카톡 사진') && list.includes('카톡 메시지'), '목록에 카톡 녹음·사진·메시지 구분');

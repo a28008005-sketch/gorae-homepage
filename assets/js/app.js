@@ -1,7 +1,7 @@
 /* ===== 라우터 · 앱 부트스트랩 ===== */
 var App = (function () {
 
-  var viewEl, titleEl, subEl, navEl;
+  var viewEl, titleEl, subEl;
   var current = '';
   var currentQuery = {};
 
@@ -46,11 +46,7 @@ var App = (function () {
     }
   }
 
-  function highlight(route) {
-    navEl.querySelectorAll('a').forEach(function (a) {
-      a.classList.toggle('active', a.getAttribute('data-route') === route);
-    });
-  }
+  function highlight(route) { Shell.mark(route); }
 
   function route() {
     var p = parseHash();
@@ -87,7 +83,7 @@ var App = (function () {
     highlight(current);
     setTitle(view.title());
     setSub(view.sub());
-    viewEl.scrollTop = 0;
+    window.scrollTo(0, 0);   // 긴 화면에서 넘어와도 맨 위부터 보이게
     view.render(viewEl);
     closeSidebar();
   }
@@ -114,7 +110,6 @@ var App = (function () {
     viewEl = document.getElementById('view');
     titleEl = document.getElementById('page-title');
     subEl = document.getElementById('page-sub');
-    navEl = document.getElementById('nav');
 
     document.getElementById('today-chip').textContent = U.human(U.ymd());
     document.getElementById('menu-toggle').addEventListener('click', openSidebar);
@@ -133,6 +128,7 @@ var App = (function () {
     }
 
     refreshBrand();
+    Shell.boot();
     window.addEventListener('hashchange', route);
     if (!location.hash) location.hash = '#/dashboard';
     route();
@@ -143,6 +139,7 @@ var App = (function () {
       // 학부모용 공개 화면(리포트 · 납부확인서)은 로그인 없이 열려야 합니다.
       if (!isPublicRoute()) AuthUI.gate();
       refreshBrand();
+      Shell.applyRole();   // 선생님 이름은 클라우드에서 받은 뒤에 확정됩니다
       rerender();
       // 태블릿이 꺼져 있던 날도 빠지지 않게, 원생관리 화면에서도 자동 하원을 채웁니다 (카톡 없음).
       if (!isPublicRoute()) {

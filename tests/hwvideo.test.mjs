@@ -31,7 +31,8 @@ ok((await page.textContent('#doneTitle')).includes(kid), '학부모 제출 완�
 // 2) 원생관리 → 숙제 영상 메뉴
 await page.goto(B + '/index.html#/dashboard');
 await page.waitForTimeout(800);
-ok(await page.isVisible('a[data-route="hwvideo"]'), '왼쪽 메뉴에 "숙제 영상" 표시');
+await page.click('#nav a[data-route="homework"]'); await page.waitForSelector('#subtabs a');   // 메뉴는 '숙제' 하나, 안에서 탭으로 나뉩니다
+ok(await page.isVisible('#subtabs a[data-route="hwvideo"]'), '숙제 메뉴 안에 "숙제 영상" 탭');
 await page.click('a[data-route="hwvideo"]');
 await page.waitForTimeout(800);
 ok((await page.textContent('#page-title')).includes('숙제 영상'), '제목 표시');
