@@ -21,6 +21,13 @@ const ok = (n, c, d) => { if (!c) bad++; console.log(c ? '  ✓ ' : '  ✗ 실�
   const row = n => p.locator('.rc-row', { hasText: n }).first();
   ok('마친 교재가 자동으로 골라짐', await row('김하나').getAttribute('data-key') === 'WE-L2V1' && await row('박두리').locator('[data-a]').count() === 3);
   ok('1680 vol.2 부터 쓰기 6 · 문법 2문항', (await row('최세나').locator('.rc-in').innerText()).replace(/\s/g, '').includes('쓰기/6문법/2'));
+  await p.evaluate(() => { Store.importGrades([{ name: '최세나', school: '초전초', exam: '1680 vol.1', registeredAt: U.ymd() + ' 09:00:00', links: [{ label: '성적표', url: 'https://englishwhale.com/x' }], areas: ['Listening', 'Reading', 'Voca', 'Writing', 'Grammar'].map(a => [a, 92, 90, 88]) }], '시험'); });
+  await p.click('[data-tab=records]'); await p.click('[data-tab=cards]');
+  ok('이번 달 본사 성적은 입력 없이 카드가 나옴', /92점/.test(await row('최세나').locator('.rc-act').innerText()));
+  await row('최세나').locator('[data-card]').click(); await p.waitForSelector('.rc');
+  await p.fill('#rc-note', '잘했어요'); await p.locator('#rc-note').blur(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  ok('본사 성적 카드에도 한마디 저장', await p.evaluate(() => { const g = Store.grades({ q: '최세나' })[0]; return g.rc.note === '잘했어요' && g.areas[0][1] === 92; }));
+  await p.selectOption('.rc-row:has-text("최세나") [data-book]', 'WE-L5V2');
   await row('김하나').locator('[data-a]').first().click();
   await p.keyboard.type('56532');                         // 듣기5 읽기6 어휘5 쓰기3 문법2 — 자동으로 다음 칸
   ok('숫자만 이어 쳐도 완성', /82점/.test(await row('김하나').locator('.rc-act').innerText()), await row('김하나').locator('.rc-act').innerText());

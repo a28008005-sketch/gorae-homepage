@@ -37,8 +37,10 @@ var ReportCard = (function () {
   function mean(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; }
 
   /* ---------- 저장 ---------- */
+  /** 시험 월 — 본사에서 가져온 성적은 등록한 달로 봅니다. 그래서 다시 입력하지 않아도 카드가 나옵니다 */
+  function monthOf(g) { return g.rc ? g.rc.m : g.areas ? String(g.registeredAt || '').slice(0, 7) : ''; }
   function find(sid, key, month) {
-    return Store.grades({ studentId: sid }).filter(function (g) { return g.rc && g.rc.m === month && keyOf(g.exam) === key; })[0] || null;
+    return Store.grades({ studentId: sid }).filter(function (g) { return monthOf(g) === month && keyOf(g.exam) === key; })[0] || null;
   }
   function areasOf(key, c, at, skipId) {
     var same = Store.grades().filter(function (g) { return g.areas && g.id !== skipId && keyOf(g.exam) === key; });
@@ -55,7 +57,7 @@ var ReportCard = (function () {
     var s = Store.student(sid), g = find(sid, key, month), areas = areasOf(key, c, at, g && g.id);
     var rec = { studentId: sid, name: s.name, school: s.school || '', grade: s.grade || '', exam: examName(key), areas: areas,
       score: areas.reduce(function (a, x) { return a + x[1]; }, 0) + '/' + areas.length * 100 + '점',
-      rc: { m: month, c: c, at: at, note: g ? g.rc.note || '' : '' } };
+      rc: { m: month, c: c, at: at, note: g && g.rc ? g.rc.note || '' : '' } };
     if (g) rec.id = g.id;
     else {
       rec.no = ''; rec.links = []; rec.memo = ''; rec.source = '리포트카드';
@@ -74,6 +76,7 @@ var ReportCard = (function () {
     return t;
   }
   function build(g, hide) {
+    var rc = g.rc || { m: monthOf(g), at: '' };
     var s = Store.student(g.studentId), key = keyOf(g.exam), ac = Store.get().academy, cu = Curriculum.get(key), n = Curriculum.indexOf(key);
     var total = mean(g.areas.map(function (x) { return x[1]; }));
     var nat = g.areas.every(function (x) { return x[3] != null; }) ? mean(g.areas.map(function (x) { return x[3]; })) : null;
@@ -91,8 +94,8 @@ var ReportCard = (function () {
     return {
       v: 1, kind: 'card', hide: hide ? 1 : 0,
       academy: { name: ac.name, campus: ac.campus, phone: ac.phone },
-      student: { name: s.name, grade: s.grade || '', school: s.school || '', teacher: Store.scheduleOf(s).teacher || '' },
-      m: g.rc.m, book: book, at: g.rc.at === '' || g.rc.at == null ? 0 : 1,
+      student: { name: s.name, grade: s.grade || '', school: s.school || g.school || '', teacher: Store.scheduleOf(s).teacher || '' },
+      m: rc.m, book: book, at: rc.at === '' || rc.at == null ? 0 : 1,
       // 점수를 숨긴 카드에는 숫자를 아예 싣지 않습니다 (별 개수만)
       areas: g.areas.map(function (x) { return hide ? [x[0], star(x[1]), null] : [x[0], x[1], x[3]]; }),
       sum: hide ? '' : g.areas.reduce(function (a, x) { return a + x[1]; }, 0) + ' / ' + g.areas.length * 100,
@@ -101,7 +104,7 @@ var ReportCard = (function () {
       focus: f ? { t: f[0], a: f[2], h: f[3] } : null,
       hist: hide || hist.length < 2 ? null : hist,
       learn: cu ? { t: cu.t, u: cu.u, x: cu.x } : null, next: nx ? { b: examName(nk), t: nx.t } : null, n: n || 0, sn: /^SN/.test(key) ? +key.slice(2) : 0, last: n === 36 ? 1 : 0,
-      note: g.rc.note || autoNote(s.name, book, up, low, total, before)
+      note: rc.note || autoNote(s.name, book, up, low, total, before)
     };
   }
 
@@ -192,7 +195,7 @@ var ReportCard = (function () {
         w.querySelector('#rc-hide').addEventListener('change', function (ev) { hide = ev.target.checked; hidePref(hide); draw(); });
         if (one) {
           ta.value = cards()[0].note;
-          ta.addEventListener('change', function () { var g = Store.gradeRecord(ids[0]); Store.saveGrade({ id: g.id, rc: Object.assign({}, g.rc, { note: ta.value.trim() }) }); draw(); });
+          ta.addEventListener('change', function () { var g = Store.gradeRecord(ids[0]); Store.saveGrade({ id: g.id, rc: Object.assign({ m: monthOf(g), c: {}, at: '' }, g.rc, { note: ta.value.trim() }) }); draw(); });
           ta.addEventListener('input', function () { var x = prev.querySelector('.rc-note p'); if (x) x.textContent = ta.value; });
           w.querySelector('#rc-copy').addEventListener('click', function () {
             U.copy(kakao(cards()[0])).then(function () { UI.toast('복사했습니다. 카톡에 붙여 넣어 주세요.'); })
@@ -209,7 +212,7 @@ var ReportCard = (function () {
   var st = { cls: '', month: U.ymd().slice(0, 7), pick: {} }, draft = {};
   function bookOf(s) {
     if (st.pick[s.id]) return st.pick[s.id];
-    var made = Store.grades({ studentId: s.id }).filter(function (g) { return g.rc && g.rc.m === st.month; })[0];
+    var made = Store.grades({ studentId: s.id }).filter(function (g) { return monthOf(g) === st.month && keyOf(g.exam); })[0];
     if (made) return keyOf(made.exam);
     var r = Store.board(s.id), b = r && Growth.target(r);
     return (b && b.key) || (r && WT.bookKey(r)) || '';
@@ -225,12 +228,12 @@ var ReportCard = (function () {
     return h + SN.map(function (k) { return '<option value="' + k + '"' + (k === key ? ' selected' : '') + '>슈퍼노바 ' + k.slice(2) + '</option>'; }).join('');
   }
   function rowHtml(s) {
-    var key = bookOf(s), g = key && find(s.id, key, st.month), d = draft[s.id + key] || (g ? { c: g.rc.c, at: g.rc.at } : { c: {}, at: '' });
+    var key = bookOf(s), g = key && find(s.id, key, st.month), d = draft[s.id + key] || (g && g.rc ? { c: g.rc.c, at: g.rc.at } : { c: {}, at: '' });
     return '<div class="rc-row' + (g ? ' done' : '') + '" data-sid="' + s.id + '" data-key="' + key + '"><div class="rc-who"><b>' + e(s.name) + '</b><select data-book aria-label="' + e(s.name) + ' 교재">' + options(key) + '</select></div>' +
       '<div class="rc-in">' + (key ? items(key).map(function (it) {
         return '<label>' + KO[it[0]] + '<span><input type="text" inputmode="numeric" maxlength="2" data-a="' + it[0] + '" data-max="' + it[1] + '" value="' + (d.c[it[0]] == null ? '' : d.c[it[0]]) + '">/' + it[1] + '</span></label>';
       }).join('') + '<label class="at">태도<span><input type="text" inputmode="numeric" maxlength="3" data-at data-max="100" value="' + (d.at == null ? '' : d.at) + '">점</span></label>' : '<span class="hint">교재를 고르면 입력칸이 나옵니다</span>') + '</div>' +
-      '<div class="rc-act">' + (g ? '<b>' + mean(g.areas.map(function (x) { return x[1]; })) + '점</b><button class="btn sm primary" data-card="' + g.id + '">카드 보기</button>' : '<span class="hint">맞은 개수 입력</span>') + '</div></div>';
+      '<div class="rc-act">' + (g ? '<b>' + mean(g.areas.map(function (x) { return x[1]; })) + '점</b>' + (g.links && g.links.length ? '<span class="hint">본사 성적</span>' : '') + '<button class="btn sm primary" data-card="' + g.id + '">카드 보기</button>' : '<span class="hint">맞은 개수 입력</span>') + '</div></div>';
   }
   function students() {
     return Store.students({ active: true }).filter(function (s) { return Shell.mine(s) && (!st.cls || s.classId === st.cls); });
