@@ -168,7 +168,8 @@ var WT = (function () {
         (rowsById[id] = rowsById[id] || {})[date] = x.slice(1);
       });
     });
-    var res = { matched: 0, rows: 0, fresh: 0, saved: 0, switched: [], missing: [], unknown: [] };
+    var items = ItemLab.prepare(p);   // 문항별 O/X (북마크로 가져올 때만)
+    var res = { items: 0, matched: 0, rows: 0, fresh: 0, saved: 0, switched: [], missing: [], unknown: [] };
     var used = {};
     var cut = ymdAgo(KEEP_DAYS);
     roster.forEach(function (st) {
@@ -215,6 +216,7 @@ var WT = (function () {
         else { r.sbank.track = 'sb'; r.sbank.level = info.level; }
       }
       res.matched++;
+      if (items && ItemLab.attach(r, s[0], items)) { res.items++; changed++; }
       // 자동 가져오기는 바뀐 학생만 저장합니다 (기기마다 같은 기록을 계속 올리지 않게)
       if (opts.quiet && !changed && sameBook && wt.days) return;
       Store.saveBoard(r);
@@ -259,11 +261,39 @@ var WT = (function () {
         }).catch(function () {}).then(function () { say('웨일튜터 기록 모으는 중… ' + (++k) + ' / ' + ds.length + '일'); });
       };
       var run = function () { var b = q.splice(0, 6); return b.length ? Promise.all(b.map(one)).then(run) : null; };
+      // 문항별 O/X — 학생마다 AI 테스트를 본 최근 교재 3권
+      var items = function (L, pay) {
+        var S = L.slice(), jobs = [], k = 0; pay.q = {}; pay.cw = {};
+        var get = function (u) { return fetch(u, { credentials: 'include' }).then(function (r) { return r.json(); }); };
+        var cw = function () {
+          var s = S.shift(); if (!s) return null;
+          return get('/api/study/classwork/' + s.student_idx).then(function (j) {
+            var bs = [], seen = {}, out = pay.cw[s.student_id] = [];
+            (j.data || []).forEach(function (x) {
+              var c = String(x.lesson_code || ''), b = c.replace(/U.*/, '');
+              if (!/\//.test(x.quiz || '') || seen[c]) return;
+              if (bs.indexOf(b) < 0) bs.push(b);
+              if (bs.indexOf(b) > 2) return;
+              seen[c] = 1; out.push([x.indate, c]); jobs.push([s, c]);
+            });
+          }).catch(function () {}).then(cw);
+        };
+        var one = function () {
+          var j = jobs.shift(); if (!j) return null;
+          return get('/api/study/aiTestResult/?member_idx=' + j[0].student_idx + '&lesson_code=' + j[1]).then(function (r) {
+            var o = pay.q[j[0].student_id] = pay.q[j[0].student_id] || {};
+            o[j[1]] = (r.data || []).map(function (x) { return [String(x.question || '').trim(), x.answer, x.ox]; });
+          }).catch(function () {}).then(function () { if (++k % 10 === 0) say('문항 기록 읽는 중… ' + k + ' / ' + (k + jobs.length)); return one(); });
+        };
+        return Promise.all([cw(), cw(), cw(), cw()]).then(function () { return Promise.all([one(), one(), one(), one()]); }).then(function () { return pay; });
+      };
       say('웨일튜터 기록 모으는 중…');
       Promise.all([run(), fetch('/api/user/campusStudentListAll2/dalnim0690?page=all', { credentials: 'include' }).then(function (r) { return r.json(); })]).then(function (v) {
         var L = v[1] && v[1].data; L = Array.isArray(L) ? L : (L && L.list) || [];
         var pay = { type: 'gorae-wt', v: 1, at: new Date().toISOString(), days: out,
           students: L.map(function (s) { return [s.student_id, s.student_name || s.name, s.current_bookcode || '', s.current_short_name || '', String(s.book_start_datetime || '').slice(0, 10)]; }) };
+        return same ? pay : items(L, pay);
+      }).then(function (pay) {
         if (same) { say('현황판으로 넘어갑니다…'); window.name = 'gorae-wt:' + JSON.stringify(pay); location.href = T + '/#/board?wt=1'; return; }
         var done = false, n = 0;
         addEventListener('message', function (e) {

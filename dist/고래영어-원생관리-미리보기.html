@@ -1279,42 +1279,70 @@ body[data-role=assistant] .dash-cls [data-teach]{display:none}
 .rc-in input{width:44px;text-align:center;padding:8px 4px;font-size:16px;font-weight:700}
 .rc-in .at{padding-left:12px;border-left:1px solid var(--line)}.rc-in .at input{width:52px}
 .rc-act{display:flex;gap:10px;align-items:center;justify-content:flex-end;min-width:140px}
-.rc{background:#fff;border:1px solid #d5e1ec;border-radius:18px;overflow:hidden;color:#1c2b38;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.rc+.rc{margin-top:24px}
-.rc header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px}
-.rc-brand{display:flex;align-items:center;gap:12px;font-size:13px;color:#4a5b6b}.rc-brand img{height:36px;width:auto}
-.rc-kind{margin:0;text-align:right;font-size:12px;font-weight:600;color:#4a5b6b}.rc-kind b{display:block;font-size:15px;color:#003C70}
-.rc-hero{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 28px;background:#003C70;color:#fff}
-.rc-hero h1{margin:0;font-size:32px;letter-spacing:-.5px;line-height:1.2}.rc-hero p{margin:4px 0 12px;font-size:14px;color:#c9dbea}
-.rc-hero strong{display:inline-block;background:#f2b705;color:#12283c;border-radius:8px;padding:5px 12px;font-size:15px}
-.rc-total{text-align:right;line-height:1}.rc-total b{font-size:68px;font-weight:800;letter-spacing:-2px}.rc-total span{font-size:20px;margin-left:4px}
-.rc-total em{display:block;margin-top:10px;font-style:normal;font-size:14px;font-weight:600;color:#ffd85a}
-.rc-body{padding:20px 28px 6px;display:grid;gap:16px}
-.rc h3{margin:0 0 6px;font-size:14px;color:#003C70}.rc-body p{margin:0;font-size:14px;line-height:1.6}
-.rc-area{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+.rc{background:#fff;color:#1c2b38;word-break:keep-all;font-size:14px;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rc+.rc{margin-top:28px}
+.rc-pg{border:1px solid #cddae6;border-top:6px solid #003C70;padding:26px 34px 16px;display:flex;flex-direction:column}
+.rc-pg+.rc-pg{margin-top:16px}
+.rc p{margin:0}
+.rc header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:14px}
+.rc-brand img{height:42px;width:auto;display:block}
+.rc-kind{text-align:right;font-size:13px;color:#4a5b6b}.rc-kind b{display:block;font:600 23px/1.25 Georgia,'Times New Roman',serif;color:#003C70}
+.rc-info{display:grid;grid-template-columns:repeat(3,1fr);margin:0;border-top:1px solid #003C70;border-bottom:1px solid #003C70}
+.rc-info div{display:grid;grid-template-columns:78px 1fr;padding:7px 0;font-size:13.5px}.rc-info div:nth-child(n+4){border-top:1px solid #dfe8f0}
+.rc-info dt{color:#4a5b6b}.rc-info dd{margin:0;font-weight:700}
+.rc-hero{display:flex;gap:24px;align-items:center;margin:18px 0 20px;padding:18px 24px;background:#003C70;color:#fff}
+.rc-hero h2{margin:0 0 6px;font-size:21px;line-height:1.4;letter-spacing:-.4px}.rc-hero p{font-size:13.5px;color:#cfdfed}.rc-hero p i{display:inline-block;width:1px;height:11px;margin:0 10px;background:#6d93b4}
+.rc-total{flex:none;min-width:112px;padding-right:22px;border-right:1px solid #40719a;text-align:center;line-height:1}.rc-total b{display:block;font:700 58px/1 Georgia,'Times New Roman',serif}.rc-total span{display:block;margin-top:8px;font:600 14px Georgia,serif;color:#ffd35c}
+.rc-body{display:grid;gap:20px;flex:1;align-content:start}
+.rc-s h3,.rc-note h3{margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid #b9cbdb;font-size:16.5px;color:#003C70}.rc-s h3 small{float:right;font:400 13px/1.9 Georgia,'Times New Roman',serif;color:#4a5b6b}
+.rc h4{margin:0 0 6px;font-size:14px;color:#003C70}
+.rc-area{display:grid;grid-template-columns:210px 1fr;gap:22px;align-items:center}
 .rc-radar{width:100%}.rc-radar text{font-size:13px;font-weight:700;fill:#29425a}
-.rc-bars{display:grid;gap:11px}.rc-bars>div{display:grid;grid-template-columns:92px 1fr 36px;gap:10px;align-items:center}
-.rc-bars span{font-size:15px;font-weight:700}.rc-bars small{display:block;font-size:11.5px;font-weight:400;color:#5b6b7a}
-.rc-bars u{position:relative;height:14px;border-radius:7px;background:#e4edf5;text-decoration:none}.rc-bars u i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:#1685c7}
-.rc-bars u s{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#29425a;border-radius:2px}
-.rc-bars>div>b{text-align:right;font-size:18px;color:#003C70}.rc-bars .rc-star{grid-column:2/4;text-align:left;font-size:22px;letter-spacing:3px;color:#e0a500}.rc-star i{color:#dbe4ec;font-style:normal}
-.rc-body .rc-key{display:flex;align-items:center;gap:6px;font-size:12px;color:#4a5b6b}.rc-key i{width:14px;height:8px;border-radius:4px;background:#1685c7}.rc-key s{width:3px;height:14px;background:#29425a;margin-left:10px}
-.rc-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rc-two>:only-child{grid-column:1/3}
-.rc-good,.rc-next{padding:14px 16px;border-radius:12px;background:#fff7dc}.rc-next{background:#eaf4fb}
-.rc-two p b{font-size:16px}
-.rc-learn ul{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}.rc-learn li{font-size:13px;padding:4px 10px;border-radius:7px;background:#eef3f7}
-.rc-cols{display:flex;gap:10px;align-items:flex-end}.rc-cols>div{flex:1;max-width:110px;text-align:center;font-size:12px;color:#4a5b6b}
-.rc-cols b{font-size:14px;color:#29425a}.rc-cols i{display:block;margin:3px auto 5px;width:34px;border-radius:6px 6px 0 0;background:#a9cbe4}.rc-cols .on i{background:#003C70}.rc-cols .on span{font-weight:700;color:#003C70}.rc-cols span{display:block}
-.rc-path{display:grid;grid-template-columns:3fr 1fr 1fr;gap:6px}.rc-path u{display:block;height:12px;border-radius:6px;background:#e4edf5;overflow:hidden}.rc-path i{display:block;height:100%;background:#f2b705;border-radius:6px}.rc-path span{display:block;margin-top:4px;font-size:12.5px;color:#4a5b6b;white-space:nowrap}.rc-path .on{font-weight:700;color:#003C70}
-.rc-total small{display:block;margin-top:10px;font-size:13px;color:#c9dbea}
-.gr-map .stage th{padding:10px 4px 4px;font-size:12.5px;font-weight:700;color:#003C70;text-align:left}
-.rc-note{padding-top:14px;border-top:2px solid #003C70}.rc-body .rc-sign{text-align:right;font-weight:700;margin-top:4px}
-.rc footer{padding:8px 28px 18px;font-size:12px;color:#4a5b6b}
+.rc-t{width:100%;border-collapse:collapse;font-size:13.5px}.rc-t th,.rc-t td{padding:7px 6px;text-align:center;border-bottom:1px solid #e3ebf2}.rc-t thead th{padding-top:0;font-size:12px;font-weight:600;color:#4a5b6b}
+.rc-t tbody th{text-align:left;font-size:14.5px;white-space:nowrap}.rc-t thead th:first-child{text-align:left}.rc-t small{display:block;font-size:11.5px;font-weight:400;color:#4a5b6b;line-height:1.3}
+.rc-t .bar{width:38%}.rc-t td b{font-size:17px;color:#003C70}.rc-t .lv{font-weight:700;white-space:nowrap}
+.rc u{display:block;position:relative;height:12px;background:#e4edf5;text-decoration:none}.rc u i,.gr u i{position:absolute;inset:0 auto 0 0;background:#1685c7}.rc u s,.gr u s{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#29425a}
+.rc-rub{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:8px!important;font-size:12px;color:#4a5b6b}.rc-rub .n{margin-left:auto}
+.rc-star{font-size:20px;letter-spacing:3px;color:#b97f00!important}.rc-star i{color:#d3dee8;font-style:normal}
+.rc-key{display:flex;align-items:center;gap:6px;font-size:12px;color:#4a5b6b}.rc-key i{width:14px;height:8px;background:#1685c7}.rc-key s{width:3px;height:14px;background:#29425a;margin-left:10px}
+.rc-ins{margin:0;padding:0;list-style:none;display:grid;gap:6px}.rc-ins li{padding-left:16px;position:relative}.rc-ins li:before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;background:#f2b705}
+.rc-ba{display:grid;grid-template-columns:1fr 28px 1fr;align-items:center;gap:12px;margin-bottom:14px}.rc-ba.one{grid-template-columns:1fr;margin:10px 0 0}
+.rc-ba>div{padding:12px 16px;background:#f0f4f8;align-self:stretch}.rc-ba>div:last-child{background:#e2f0fa}
+.rc-ba>i{width:0;height:0;margin:auto;border:12px solid transparent;border-left:16px solid #f2b705;border-right:0}
+.rc-ba em{font:700 13px Georgia,serif;color:#003C70}.rc-ba span{float:right;font-size:12.5px;color:#4a5b6b}.rc-ba b{display:block;font-size:17px}.rc-ba q{display:block;margin-top:2px;font-size:13.5px;font-weight:600;color:#0b5a94}
+.rc-cols{display:flex;gap:10px;align-items:flex-end}.rc-cols>div{flex:1;text-align:center;font-size:12px;color:#4a5b6b}
+.rc-cols b{font-size:14px;color:#29425a}.rc-cols i{display:block;margin:2px auto 4px;width:44px;background:#a9cbe4}.rc-cols .on i{background:#003C70}.rc-cols .on span{font-weight:700;color:#003C70}.rc-cols span{display:block}
+.rc footer{margin-top:14px;padding-top:8px;border-top:1px solid #dfe8f0;font-size:12px;color:#4a5b6b}.rc footer span{float:right}.rc footer small{display:block;font-size:11.5px;line-height:1.5}
+.rc-run{padding-bottom:12px;font-size:13px;color:#4a5b6b}.rc-run b{margin-right:10px;color:#003C70;font-size:15px}
+.rc-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}.rc-chips li{font-size:13px;padding:4px 10px;background:#eef3f7}
+.rc-plan{width:100%;border-collapse:collapse;font-size:13.5px}.rc-plan th,.rc-plan td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #e3ebf2}.rc-plan thead th{padding-top:0;font-size:12px;color:#4a5b6b}.rc-plan tbody th{width:24%;padding-left:0;font-size:14px;color:#003C70}.rc-plan thead th:first-child{padding-left:0}
+.rc-road{margin-bottom:18px!important}.rc-road b{color:#003C70}
+.rc-fine{margin-top:8px!important;font-size:12px;color:#4a5b6b}
+.rc-note{padding:12px 16px;background:#f0f4f8}.rc-note h3{border:0;padding:0;margin:0 0 4px;font-size:14px}
+.il-ty{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;margin-bottom:14px}.il-ty>div{display:grid;grid-template-columns:104px 1fr 42px;gap:10px;align-items:center;font-size:13.5px}.il-ty span{font-weight:600}.il-ty b{text-align:right;color:#003C70}.il-ty em{grid-column:2/4;font-style:normal;color:#7a5c00}.il-ty .rc-star{grid-column:2/4;text-align:left}.il-ty u{display:block;position:relative;height:10px;background:#e4edf5;text-decoration:none}.il-ty .rc-key{grid-column:1/-1}
+.il-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.il-two>:only-child{grid-column:1/-1}
+.il-hit,.il-miss,.il-fix{padding:12px 16px;background:#e8f4ec}.il-miss{background:#fff5d9}.il-miss.none{background:#e8f4ec}.il-fix{margin-top:14px;background:#e8f2fa}
+.il-hit h4,.il-miss h4,.il-fix h4{margin:0 0 6px;font-size:14px;color:#003C70}
+.il-two ul,.il-fix ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}.il-fix ul{grid-template-columns:repeat(3,1fr);gap:7px 16px}
+.il-two li b,.il-fix li b{display:block;font-size:14px;line-height:1.4}.il-two li span,.il-fix li span{font-size:12.5px;color:#4a5b6b}.il-miss>p{margin-top:8px;font-size:12.5px;color:#5c4a12}.il-miss.none>p{color:inherit;margin:0}
+.il-miss mark{background:#ffd75e;color:inherit;padding:0 3px}
+.il-vis{display:flex;gap:0;margin:0;padding:0;list-style:none}.il-vis li{flex:1;padding:14px 14px 0 0;border-top:3px solid #003C70;position:relative}.il-vis li:before{content:"";position:absolute;top:-8px;left:0;width:13px;height:13px;border-radius:50%;background:#f2b705;box-shadow:0 0 0 3px #fff}
+.il-vis span{font-size:12.5px;color:#4a5b6b}.il-vis b{display:block;font-size:14.5px;color:#003C70;line-height:1.4}.il-vis p{font-size:13px;line-height:1.5}
+.il-q{margin:22px 0 0;padding:26px 20px 22px;border-top:2px solid #003C70;border-bottom:2px solid #003C70;text-align:center;word-break:keep-all}
+.il-q p{margin:0;font:700 30px/1.45 'Nanum Myeongjo','Noto Serif KR',AppleMyungjo,Batang,serif;color:#003C70;text-wrap:balance}.il-q cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:#4a5b6b}
+.gr .il-ty,.gr .il-two,.gr .il-fix ul{grid-template-columns:1fr}.gr .il-q{margin:26px 0 18px}
 @media(min-width:761px) and (max-width:1200px){.rc-row{grid-template-columns:172px 1fr auto;gap:12px;padding:12px}.rc-who{grid-template-columns:52px 1fr;gap:6px}.rc-who select{padding-left:8px;font-size:12.5px}.rc-in{gap:7px;flex-wrap:nowrap}.rc-in input{width:34px}.rc-in .at{padding-left:7px}.rc-in .at input{width:42px}.rc-act{min-width:0;gap:6px;flex-direction:column;align-items:flex-end}}
 @media(max-width:760px){.rc-row{grid-template-columns:1fr;gap:10px}.rc-act{justify-content:flex-start}}
-@media(max-width:560px){.rc header,.rc-hero{padding-left:18px;padding-right:18px}.rc-body{padding:18px 18px 4px}.rc footer{padding:8px 18px 16px}.rc-area{grid-template-columns:1fr;gap:10px}.rc-radar{max-width:250px;margin:0 auto}.rc-two{grid-template-columns:1fr}.rc-two>:only-child{grid-column:auto}.rc-hero h1{font-size:27px}.rc-total b{font-size:52px}.rc-brand span{display:none}}
-@page rc{size:A4;margin:9mm}
-@media print{.rc{page:rc;border:0;border-radius:0;break-inside:avoid}.rc+.rc{margin-top:0;break-before:page}.rc-area{grid-template-columns:200px 1fr}.rc-two{grid-template-columns:1fr 1fr}.rc header{padding-top:4px;padding-bottom:10px}.rc-hero{padding-top:14px;padding-bottom:14px}.rc-body{padding-top:14px;gap:12px}.rc-bars{gap:6px}.rc-good,.rc-next{padding:10px 14px}.rc footer{padding-bottom:0}}
+@media screen and (max-width:640px){.rc-pg{padding:18px 16px 14px}.rc header{align-items:flex-start}.rc-brand img{height:32px}.rc-kind{font-size:12px}.rc-kind b{font-size:16px}.rc-info{grid-template-columns:1fr 1fr}.rc-info div{grid-template-columns:1fr;padding:6px 8px 6px 0}.rc-info div:nth-child(n+3){border-top:1px solid #dfe8f0}.rc-info dt{font-size:12px}
+.rc-hero{gap:16px;padding:16px;margin:14px 0 18px}.rc-hero h2{font-size:17px}.rc-hero p i{margin:0 6px}.rc-total{min-width:84px;padding-right:14px}.rc-total b{font-size:44px}.rc-total span{font-size:12.5px}
+.rc-area{grid-template-columns:1fr;gap:8px}.rc-radar{max-width:240px;margin:0 auto}.rc-rub .n{margin-left:0}.rc-ba{grid-template-columns:1fr}.rc-ba>i{border:10px solid transparent;border-top:13px solid #f2b705;border-bottom:0}.rc-cols{gap:4px}.rc-cols i{width:26px}.rc-cols>div{font-size:11px}
+.il-ty,.il-two,.il-fix ul{grid-template-columns:1fr}.il-vis{display:block;border-left:3px solid #003C70;margin-left:6px}.il-vis li{border:0;padding:0 0 16px 18px}.il-vis li:before{top:4px;left:-8px}.il-q p{font-size:24px}
+.rc-plan thead{display:none}.rc-plan tr,.rc-plan th,.rc-plan td{display:block;width:auto!important;border:0;padding:0}.rc-plan tr{padding:8px 0;border-bottom:1px solid #e3ebf2}.rc-plan td:before{content:attr(data-l) " ";font-weight:700;font-size:12.5px;color:#4a5b6b}}
+@page rc{size:A4;margin:0}
+@media print{.rc{page:rc;font-size:13px;line-height:1.48}.rc+.rc{margin-top:0}.rc-pg{box-sizing:border-box;border:0;border-top:7px solid #003C70;min-height:296mm;padding:7mm 13mm 6mm;break-after:page}.rc-pg+.rc-pg{margin-top:0}.rc:last-child .rc-pg:last-child{break-after:auto}
+.rc header{padding-bottom:10px}.rc-body{gap:13px}.rc-hero{margin:11px 0 12px;padding:11px 22px}.rc-s h3{margin-bottom:8px;padding-bottom:4px}.rc-t th,.rc-t td{padding-top:3px;padding-bottom:3px}.rc-ins{gap:3px}.rc-ba{margin-bottom:9px}.rc-ba>div{padding:9px 14px}.rc footer{margin-top:9px;padding-top:6px}
+.two .rc-body{gap:11px;zoom:.95}.il-ty{gap:5px 28px;margin-bottom:9px}.il-hit,.il-miss,.il-fix{padding:9px 14px}.il-two ul,.il-fix ul{gap:4px 16px}.il-fix{margin-top:9px}.rc-plan th,.rc-plan td{padding:5px 10px}.rc-run{padding-bottom:7px}.rc-note{padding:9px 14px}.rc-fine{margin-top:5px!important}
+.il-q{margin-top:11px;padding:13px 16px 11px}.il-q p{font-size:25px;line-height:1.4}.il-q cite{margin-top:4px}.rc footer small{font-size:10.5px}}
 
 
 .demo-strip{
@@ -1885,7 +1913,7 @@ var U = (function () {
     DAYS: DAYS, pad: pad, ymd: ymd, ym: ym, parseYmd: parseYmd, dayOf: dayOf,
     human: human, shortDate: shortDate, hhmm: hhmm, nowLocalInput: nowLocalInput,
     daysInMonth: daysInMonth, daysAgo: daysAgo, uid: uid, esc: esc, pct: pct,
-    won: won, num: num, humanMonth: humanMonth, dayDiff: dayDiff,
+    won: won, num: num, star: function (v) { return Math.max(1, Math.min(5, Math.round(v / 20))) * 20; }, humanMonth: humanMonth, dayDiff: dayDiff,
     phone: phone, byName: byName, encodeData: encodeData, decodeData: decodeData,
     download: download, toCsv: toCsv, copy: copy
   };
@@ -6069,7 +6097,8 @@ var WT = (function () {
         (rowsById[id] = rowsById[id] || {})[date] = x.slice(1);
       });
     });
-    var res = { matched: 0, rows: 0, fresh: 0, saved: 0, switched: [], missing: [], unknown: [] };
+    var items = ItemLab.prepare(p);   // 문항별 O/X (북마크로 가져올 때만)
+    var res = { items: 0, matched: 0, rows: 0, fresh: 0, saved: 0, switched: [], missing: [], unknown: [] };
     var used = {};
     var cut = ymdAgo(KEEP_DAYS);
     roster.forEach(function (st) {
@@ -6116,6 +6145,7 @@ var WT = (function () {
         else { r.sbank.track = 'sb'; r.sbank.level = info.level; }
       }
       res.matched++;
+      if (items && ItemLab.attach(r, s[0], items)) { res.items++; changed++; }
       // 자동 가져오기는 바뀐 학생만 저장합니다 (기기마다 같은 기록을 계속 올리지 않게)
       if (opts.quiet && !changed && sameBook && wt.days) return;
       Store.saveBoard(r);
@@ -6160,11 +6190,39 @@ var WT = (function () {
         }).catch(function () {}).then(function () { say('웨일튜터 기록 모으는 중… ' + (++k) + ' / ' + ds.length + '일'); });
       };
       var run = function () { var b = q.splice(0, 6); return b.length ? Promise.all(b.map(one)).then(run) : null; };
+      // 문항별 O/X — 학생마다 AI 테스트를 본 최근 교재 3권
+      var items = function (L, pay) {
+        var S = L.slice(), jobs = [], k = 0; pay.q = {}; pay.cw = {};
+        var get = function (u) { return fetch(u, { credentials: 'include' }).then(function (r) { return r.json(); }); };
+        var cw = function () {
+          var s = S.shift(); if (!s) return null;
+          return get('/api/study/classwork/' + s.student_idx).then(function (j) {
+            var bs = [], seen = {}, out = pay.cw[s.student_id] = [];
+            (j.data || []).forEach(function (x) {
+              var c = String(x.lesson_code || ''), b = c.replace(/U.*/, '');
+              if (!/\//.test(x.quiz || '') || seen[c]) return;
+              if (bs.indexOf(b) < 0) bs.push(b);
+              if (bs.indexOf(b) > 2) return;
+              seen[c] = 1; out.push([x.indate, c]); jobs.push([s, c]);
+            });
+          }).catch(function () {}).then(cw);
+        };
+        var one = function () {
+          var j = jobs.shift(); if (!j) return null;
+          return get('/api/study/aiTestResult/?member_idx=' + j[0].student_idx + '&lesson_code=' + j[1]).then(function (r) {
+            var o = pay.q[j[0].student_id] = pay.q[j[0].student_id] || {};
+            o[j[1]] = (r.data || []).map(function (x) { return [String(x.question || '').trim(), x.answer, x.ox]; });
+          }).catch(function () {}).then(function () { if (++k % 10 === 0) say('문항 기록 읽는 중… ' + k + ' / ' + (k + jobs.length)); return one(); });
+        };
+        return Promise.all([cw(), cw(), cw(), cw()]).then(function () { return Promise.all([one(), one(), one(), one()]); }).then(function () { return pay; });
+      };
       say('웨일튜터 기록 모으는 중…');
       Promise.all([run(), fetch('/api/user/campusStudentListAll2/dalnim0690?page=all', { credentials: 'include' }).then(function (r) { return r.json(); })]).then(function (v) {
         var L = v[1] && v[1].data; L = Array.isArray(L) ? L : (L && L.list) || [];
         var pay = { type: 'gorae-wt', v: 1, at: new Date().toISOString(), days: out,
           students: L.map(function (s) { return [s.student_id, s.student_name || s.name, s.current_bookcode || '', s.current_short_name || '', String(s.book_start_datetime || '').slice(0, 10)]; }) };
+        return same ? pay : items(L, pay);
+      }).then(function (pay) {
         if (same) { say('현황판으로 넘어갑니다…'); window.name = 'gorae-wt:' + JSON.stringify(pay); location.href = T + '/#/board?wt=1'; return; }
         var done = false, n = 0;
         addEventListener('message', function (e) {
@@ -6269,6 +6327,269 @@ var Curriculum = (function () {
   function place(key) { var n = indexOf(key); return n ? { n: n, total: TOTAL } : null; }
   function level(key) { var n = indexOf(key); return n ? ROAD[Math.ceil(n / 6) - 1] : null; }
   return { level: level, ROAD: ROAD, AFTER: AFTER, ORDER: ORDER, TOTAL: TOTAL, get: get, indexOf: indexOf, next: next, sentences: sentences, place: place };
+})();
+
+</script>
+<script>
+/* ===== 문항 분석 · 성장 비전 · 마무리 명언 (2026-12-29 추가) =====
+ * 웨일튜터 AI 테스트는 한 회 10문항(위클리 20문항), 문항마다 [우리말 문제, 아이가 말한 영어, O/X] 가 남습니다.
+ * 북마크 「고래 현황판으로 보내기」가 최근 교재 3권의 문항을 함께 가져오면 교재별 요약만 남겨 둡니다.
+ *
+ * 꼭 알아둘 것
+ *   1. 아이가 말한 것을 음성으로 채점합니다. 마이크가 잘못 들은 오답이 섞입니다 (flame → lamb).
+ *      그래서 한 번 틀린 문항은 약점으로 보지 않고, 같은 문항을 두 번 이상 틀렸거나
+ *      문장이 거의 맞았는데 한두 단어가 빠진 것만 씁니다. 아이가 말한 원문은 선생님 화면에만 보입니다.
+ *   2. ox 가 비어 있으면 틀린 것이 아니라 거기까지 풀지 않은 문항입니다. 정답률에서 뺍니다.
+ *   3. 정답 영어는 본사 자료에 없어, 정답으로 채점된 학생들의 말 가운데 두 번 이상 나온 것을 씁니다. 없으면 우리말만 적습니다.
+ *
+ *   r.qa = { at, books: { 'WE-L3V4': { f, t, n: 회차, ty: { word: [맞음, 푼 수], say, ask, neg }, hit, fix, miss: [[우리말, 영어, 빠뜨린 말, 틀린 횟수, 아이가 말한 것]], er: { art: 3 } } } }
+ */
+var ItemLab = (function () {
+  var e = U.esc;
+  var TYPE = { word: '단어 말하기', say: '문장으로 말하기', ask: '질문 만들기', neg: '부정문 만들기' };
+  var ERR = {
+    art: ['a · an · the 붙이기', 'a, an, the를 빼지 않고 명사와 한 덩어리로 말하는 연습을 합니다.', '물건을 볼 때 "a cup, an apple"처럼 두 단어로 말해 보게 해 주세요.'],
+    be: ['is · are · was 넣기', '주어에 맞는 be동사를 골라 문장을 완성하는 카드를 풉니다.', '"She is…, They are…"로 가족을 한 문장씩 소개해 보게 해 주세요.'],
+    prep: ['in · on · at 같은 전치사', '그림을 보며 위치와 시간을 나타내는 말을 골라 넣습니다.', '"컵이 어디 있지?" 하고 영어로 물어봐 주세요.'],
+    aux: ['do · does · did · can으로 묻기', '평서문을 의문문과 부정문으로 바꾸는 연습을 반복합니다.', '하루에 하나씩 "Do you like…?"로 서로 질문해 보세요.'],
+    s: ['단어 끝의 -s', '여러 개일 때와 he · she가 주어일 때 붙는 -s를 소리로 구분합니다.', '물건을 셀 때 끝소리 s까지 또렷하게 말하도록 도와주세요.'],
+    ord: ['단어의 순서', '의미 덩어리 카드를 순서대로 놓고 문장을 다시 말합니다.', '한 문장을 천천히 끊어 읽고, 이어서 한 번에 말해 보게 해 주세요.']
+  };
+  var SETS = { art: 'a an the', be: 'is are am was were', prep: 'in on at to from with for of under behind by next between about before after', aux: 'do does did can will should must may could would' };
+  Object.keys(SETS).forEach(function (k) { var o = {}; SETS[k].split(' ').forEach(function (w) { o[w] = 1; }); SETS[k] = o; });
+
+  function typeOf(q) {
+    if (/\?$/.test(q)) return 'ask';
+    if (!/[.!]$/.test(q)) return 'word';
+    return /않|없|못|아니(다|에요|야|예요)|아닙/.test(q) ? 'neg' : 'say';
+  }
+  /** 음성 인식이 같은 말을 두 번 적은 것을 한 번으로 */
+  function squash(a) {
+    var w = String(a || '').toLowerCase().trim().split(/\s+/), L, i;
+    for (L = Math.floor(w.length / 2); L >= 1; L--) for (i = 0; i + 2 * L <= w.length; i++) {
+      if (w.slice(i, i + L).join(' ') === w.slice(i + L, i + 2 * L).join(' ')) { w.splice(i, L); i = -1; }
+    }
+    return w.join(' ');
+  }
+  function words(s) {
+    return String(s || '').toLowerCase().replace(/n't\b/g, ' not').replace(/\bcan not\b/g, 'can not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will')
+      .replace(/\b(it|he|she|that|what|who|where|there|how|when)'s\b/g, '$1 is').replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
+  }
+  var PROPER = {};
+  'Sunday Monday Tuesday Wednesday Thursday Friday Saturday January February March April June July August September October November December Korea Korean Korean English China Chinese Japan Japanese America American Canada Canadian France French Paris London England Spain Italy Brazil Australia India Mexico Egypt Seoul Beijing Christmas Halloween Ella David Kelly Jane Danny Julie Jenny Anne'
+    .split(' ').forEach(function (w) { PROPER[w.toLowerCase()] = w; });
+  function pretty(en, ko) {
+    var ty = typeOf(ko), s = en.split(' ').map(function (w) {
+      var m = /^([a-z]+)(s?'?s?)$/.exec(w), b = w.replace(/('s|s)$/, '');
+      return w === 'i' || /^i'/.test(w) ? 'I' + w.slice(1) : PROPER[w] || (m && PROPER[b] ? PROPER[b] + w.slice(b.length) : w);
+    }).join(' ');
+    if (ty === 'word') return s;
+    return s.charAt(0).toUpperCase() + s.slice(1) + (ty === 'ask' ? '?' : /!$/.test(ko) ? '!' : '.');
+  }
+  /** 정답 영어 — 모든 학생의 정답에서 가장 많이 나온 말. 두 번 이상 나온 것만 */
+  function answerKey(q) {
+    var c = {}, out = {};
+    Object.keys(q).forEach(function (id) { Object.keys(q[id]).forEach(function (code) { q[id][code].forEach(function (x) {
+      if (+x[2] !== 1 || x[2] === null || !x[1]) return;
+      var a = squash(x[1]), o = c[x[0]] = c[x[0]] || {}; o[a] = (o[a] || 0) + 1;
+    }); }); });
+    Object.keys(c).forEach(function (k) {
+      var best = Object.keys(c[k]).sort(function (a, b) { return c[k][b] - c[k][a] || a.length - b.length; })[0];
+      if (c[k][best] >= 2 && !(typeOf(k) !== 'word' && best.split(' ').length < 2)) out[k] = best;
+    });
+    return out;
+  }
+  /** 정답과 아이의 말을 견줘 빠뜨린 것 찾기. 절반도 안 맞으면 인식 오류로 보고 null */
+  function compare(key, said) {
+    var T = words(key), S = words(squash(said)), rest = S.slice(), miss = [], hit = 0;
+    if (T.length < 3) return null;
+    T.forEach(function (w) { var i = rest.indexOf(w); if (i >= 0) { rest.splice(i, 1); hit++; } else miss.push(w); });
+    if (hit / T.length < .6 || S.length > T.length + 3) return null;
+    if (!miss.length) return T.join(' ') === S.join(' ') ? null : { er: 'ord', miss: [] };
+    var er = '';
+    miss.forEach(function (w) {
+      var s = rest.some(function (x) { return x + 's' === w || w + 's' === x || x + 'es' === w; });
+      er = er || (s ? 's' : SETS.art[w] ? 'art' : SETS.aux[w] ? 'aux' : SETS.be[w] ? 'be' : SETS.prep[w] ? 'prep' : '');
+    });
+    return miss.length <= 2 ? { er: er, miss: miss } : null;
+  }
+
+  /** 한 학생 · 한 교재. rows = { 코드: [[문제, 답, ox]] }, dates = { 코드: 날짜 } */
+  function digest(rows, key, dates) {
+    var ty = { word: [0, 0], say: [0, 0], ask: [0, 0], neg: [0, 0] }, seen = {}, er = {}, f = '', t = '', n = 0;
+    Object.keys(rows).sort(function (a, b) { return (dates[a] || a) < (dates[b] || b) ? -1 : 1; }).forEach(function (code) {
+      var d = dates[code] || '', used = 0;
+      rows[code].forEach(function (x) {
+        if (x[2] === null || x[2] === undefined || !x[0]) return;
+        var ok = +x[2] === 1, k = typeOf(x[0]), o = seen[x[0]] = seen[x[0]] || { q: x[0], k: k, r: [], said: '', c: null };
+        used = 1; ty[k][1]++; if (ok) ty[k][0]++;
+        o.r.push(ok ? 1 : 0);
+        if (!ok) {
+          o.said = squash(x[1]);
+          var c = key[x[0]] && compare(key[x[0]], x[1]);
+          if (c) { o.c = c; if (c.er) er[c.er] = (er[c.er] || 0) + 1; }
+        }
+      });
+      if (used) { n++; if (d && (!f || d < f)) f = d; if (d > t) t = d; }
+    });
+    var all = Object.keys(seen).map(function (k) { return seen[k]; });
+    var bad = function (o) { return o.r.filter(function (v) { return !v; }).length; }, last = function (o) { return o.r[o.r.length - 1]; };
+    // 길고 어려운 문장이 먼저 오도록 (질문 · 부정문 우대)
+    var hard = function (o) { return (o.k === 'word' ? 0 : 10) + (key[o.q] || '').length / 4 + (o.k === 'ask' || o.k === 'neg' ? 4 : 0); };
+    var by = function (a, b) { return hard(b) - hard(a); };
+    var row = function (o) { return [o.q, key[o.q] ? pretty(key[o.q], o.q) : '', o.c ? o.c.miss.join(' ') : '', bad(o), o.said]; };
+    var hit = all.filter(function (o) { return !bad(o) && key[o.q] && (o.r.length > 1 || o.k !== 'word'); })
+      .sort(function (a, b) { return (b.r.length > 1) - (a.r.length > 1) || by(a, b); });
+    var fix = all.filter(function (o) { return !o.r[0] && last(o) && key[o.q]; }).sort(by);
+    var miss = all.filter(function (o) { return !last(o) && (bad(o) > 1 || (o.c && o.k !== 'word')); })
+      .sort(function (a, b) { return bad(b) - bad(a) || !!b.c - !!a.c || by(a, b); });
+    return { f: f, t: t, n: n, ty: ty, er: er, hit: hit.slice(0, 6).map(row), fix: fix.slice(0, 6).map(row), miss: miss.slice(0, 8).map(row), c: [hit.length, fix.length, miss.length] };
+  }
+
+  /* ---------- 가져오기 (WT.importPayload 가 부릅니다) ---------- */
+  function prepare(p) { return p.q ? { key: answerKey(p.q), q: p.q, cw: p.cw || {}, at: p.at } : null; }
+  function attach(r, id, pre) {
+    var q = pre && pre.q[id]; if (!q) return false;
+    var by = {}, dates = {};
+    (pre.cw[id] || []).forEach(function (x) { if (!dates[x[1]] || x[0] > dates[x[1]]) dates[x[1]] = x[0]; });
+    Object.keys(q).forEach(function (code) { var c = WT.parseCode(code); if (c) (by[c.book] = by[c.book] || {})[code] = q[code]; });
+    var qa = r.qa || { books: {} }, was = JSON.stringify(qa.books);
+    qa.books = qa.books || {};
+    Object.keys(by).forEach(function (k) { var d = digest(by[k], pre.key, dates); if (d.n >= 2) qa.books[k] = d; });
+    if (JSON.stringify(qa.books) === was) return false;
+    qa.at = pre.at; r.qa = qa;
+    return true;
+  }
+
+  /* ---------- 리포트에 실을 것 ---------- */
+  function rate(v) { return v && v[1] >= 6 ? Math.round(v[0] / v[1] * 100) : null; }
+  /** 같은 레벨 학생들의 유형별 정답률 (음성 인식 오류는 모두에게 섞이므로 서로 견줄 때 뜻이 있습니다) */
+  function peer(level) {
+    var s = {};
+    Store.students({ active: true }).map(function (s) { return Store.board(s.id) || {}; }).forEach(function (r) { Object.keys((r.qa || {}).books || {}).forEach(function (k) {
+      if (k.slice(0, 5) !== level) return;
+      Object.keys(TYPE).forEach(function (t) { var v = rate(r.qa.books[k].ty[t]); if (v != null) (s[t] = s[t] || []).push(v); });
+    }); });
+    var out = {};
+    Object.keys(s).forEach(function (t) { if (s[t].length >= 4) out[t] = Math.round(s[t].reduce(function (a, b) { return a + b; }, 0) / s[t].length); });
+    return out;
+  }
+  /** 학부모 리포트용 — 아이가 말한 원문은 싣지 않습니다. hide 면 숫자 대신 별 */
+  function pick(sid, key, hide) {
+    var r = Store.board(sid), b = r && r.qa && r.qa.books && r.qa.books[key];
+    if (!b) return null;
+    var pe = peer(key.slice(0, 5)), er = Object.keys(b.er).sort(function (x, y) { return b.er[y] - b.er[x]; }).filter(function (k) { return b.er[k] >= 2; }).slice(0, 2);
+    var short = function (x) { return x[2] ? [x[0], x[1], x[2]] : [x[0], x[1]]; };
+    return { n: b.n, ty: Object.keys(TYPE).map(function (t) { var v = rate(b.ty[t]); var ok = pe[t] == null ? v >= 70 : v >= pe[t] || v >= 85;
+        // 평균에 못 미치는 유형은 숫자 대신 '연습 중' — 낮은 숫자는 링크에도 싣지 않습니다
+        return v == null ? null : !ok ? [t, 0, null] : hide ? [t, U.star(v), null] : [t, v, pe[t] == null ? null : pe[t]]; }).filter(Boolean),
+      hit: b.hit.slice(0, 4).map(function (x) { return [x[0], x[1]]; }), fix: b.fix.slice(0, 3).map(function (x) { return [x[0], x[1]]; }), miss: b.miss.slice(0, 4).map(short), er: er };
+  }
+  function mark(x) {
+    if (!x[2] || !x[1]) return e(x[1]);
+    var miss = {}; x[2].split(' ').forEach(function (w) { miss[w] = 1; });
+    return x[1].split(' ').map(function (w) { var c = words(w); return c.some(function (y) { return miss[y]; }) ? '<mark>' + e(w) + '</mark>' : e(w); }).join(' ');
+  }
+  function list(a) { return '<ul>' + a.map(function (x) { return '<li>' + (x[1] ? '<b>' + mark(x) + '</b><span>' + e(x[0]) + '</span>' : '<b>' + e(x[0]) + '</b>') + '</li>'; }).join('') + '</ul>'; }
+  function stars(v) { var n = v / 20; return '<b class="rc-star">' + '★★★★★'.slice(0, n) + '<i>' + '★★★★★'.slice(n) + '</i></b>'; }
+  function html(q, hide) {
+    var peers = q.ty.some(function (x) { return x[2] != null; });
+    return (q.ty.length ? '<div class="il-ty">' + q.ty.map(function (x) {
+        return '<div><span>' + TYPE[x[0]] + '</span>' + (!x[1] ? '<em>연습 중</em>' : hide ? stars(x[1]) : '<u><i style="width:' + (+x[1]) + '%"></i>' + (x[2] != null ? '<s style="left:' + (+x[2]) + '%"></s>' : '') + '</u><b>' + (+x[1]) + '%</b>') + '</div>';
+      }).join('') + (peers ? '<p class="rc-key"><i></i>정답률<s></s>학원 같은 레벨 평균</p>' : '') + '</div>' : '') +
+      '<div class="il-two">' +
+        (q.hit.length ? '<div class="il-hit"><h4>강점 · 자신 있게 맞히는 문항</h4>' + list(q.hit) + '</div>' : '') +
+        (q.miss.length ? '<div class="il-miss"><h4>자주 실수하는 문항</h4>' + list(q.miss) + (q.miss.some(function (x) { return x[2]; }) ? '<p>표시한 단어를 빠뜨리기 쉽습니다.</p>' : '') + '</div>' :
+          '<div class="il-miss none"><h4>자주 실수하는 문항</h4><p>되풀이해서 틀린 문항이 없습니다. 틀린 문제를 바로 자기 것으로 만드는 힘이 좋습니다.</p></div>') + '</div>' +
+      (q.fix.length ? '<div class="il-fix"><h4>처음엔 틀렸지만 다시 만나 해낸 문항</h4>' + list(q.fix) + '</div>' : '');
+  }
+  /** 선생님용 — 아이가 실제로 말한 것까지 */
+  function teacher(r) {
+    var bs = (r && r.qa && r.qa.books) || {}, ks = Object.keys(bs).sort(function (a, b) { return bs[a].t < bs[b].t ? 1 : -1; });
+    if (!ks.length) return '<div class="bd-sec"><h4>문항 분석</h4><p class="hint">아직 문항 기록이 없습니다. [학습 현황판]의 웨일튜터 가져오기에서 북마크를 새로 저장한 뒤 한 번 눌러 주세요.</p></div>';
+    var b = bs[ks[0]];
+    return '<div class="bd-sec"><h4>문항 분석 · ' + e((WT.bookInfo(ks[0]) || {}).name || '') + ' (' + b.n + '회)</h4>' +
+      (b.miss.length ? '<div class="table-wrap"><table class="tbl" style="min-width:auto"><thead><tr><th>자주 실수하는 문항</th><th>정답</th><th>인식된 말</th><th>횟수</th></tr></thead><tbody>' + b.miss.map(function (x) {
+        return '<tr><td>' + e(x[0]) + '</td><td>' + mark(x) + '</td><td class="hint">' + e(x[4]) + '</td><td>' + x[3] + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="hint">되풀이해서 틀린 문항이 없습니다.</p>') +
+      '<p class="hint">아이가 말한 영어를 음성으로 채점한 기록입니다. "인식된 말"이 엉뚱하면 실력이 아니라 발음이나 마이크 문제일 수 있습니다.</p></div>';
+  }
+
+  /* ---------- 비전 ---------- */
+  var CAN = ['처음 보는 영어 단어도 스스로 소리 내어 읽기', '자기소개와 하루 일과를 짧은 문장으로 말하기', '일상에서 묻고 답하는 대화를 스스로 이어 가기',
+    '중1 문법으로 문장을 만들고 궁금한 것을 영어로 묻기', '과거 · 현재 · 미래를 구분해 자기 이야기를 들려주기', '중3 문법까지 갖추고 긴 문장의 구조를 읽어 내기'];
+  function addMonth(m, n) { var a = String(m).split('-'), t = +a[0] * 12 + +a[1] - 1 + n; return Math.floor(t / 12) + '년 ' + (t % 12 + 1) + '월'; }
+  /** 다음 교재 → 이번 레벨 → 베이직 완성 → 그다음. 한 달 한 권 기준 예상 */
+  function vision(n, sn, m) {
+    if (sn) return sn < 4 ? [['다음 달', '슈퍼노바 ' + (sn + 1), '중3 심화 문법과 독해를 이어 갑니다'], ['슈퍼노바 완성', addMonth(m, 4 - sn) + ' 무렵', '중등 영어를 스스로 정리하는 실력']] : [['지금', '슈퍼노바 완성', '고래영어 마지막 과정을 마쳤습니다'], ['다음', '고등 영어 준비', '지금의 독해와 문법을 고등 과정으로 넓힙니다']];
+    if (!n) return [];
+    var lv = Math.ceil(n / 6), end = lv * 6, out = [], nk = Curriculum.ORDER[n];
+    if (n < 36) out.push(['다음 달', (WT.bookInfo(nk) || {}).name, Curriculum.get(nk).t]);
+    var L = end - n >= 2 ? lv : lv + 1;           // 곧 끝나는 레벨이면 그다음 레벨을 보여 줍니다
+    if (L <= 5) out.push([addMonth(m, L * 6 - n) + ' 무렵', (L === 1 ? '파닉스' : Curriculum.ROAD[L - 1].name) + ' 레벨 완성', CAN[L - 1]]);
+    if (n < 36) out.push([addMonth(m, 36 - n) + ' 무렵', '베이직 과정 36권 완성', CAN[5]]);
+    out.push([n < 36 ? '그다음' : '다음 달', 'W-MATRIX · 슈퍼노바', '중등 심화 독해와 문법으로 이어 가기']);
+    return out;
+  }
+  function visionHtml(v) {
+    return '<ol class="il-vis">' + v.map(function (x) { return '<li><span>' + e(x[0]) + '</span><b>' + e(x[1]) + '</b><p>' + e(x[2]) + '</p></li>'; }).join('') + '</ol>';
+  }
+
+  /* ---------- 마무리 글귀 ----------
+   * 출처가 분명한 고전 · 저작권이 끝난 글 · 속담만 씁니다. 우리말 번역은 직접 옮겼습니다.
+   * 링크에는 번호만 실리므로 순서를 바꾸거나 지우지 말고, 뒤에만 더해 주세요. */
+  var QUOTES = [
+    ['당신은 활이요, 아이는 그 활에서 날아가는 살아 있는 화살입니다.', '칼릴 지브란, 『예언자』'],
+    ['마음은 채워야 할 그릇이 아니라 불을 붙여야 할 장작입니다.', '플루타르코스, 『도덕론』'],
+    ['아는 것은 좋아하는 것만 못하고, 좋아하는 것은 즐기는 것만 못하다.', '공자, 『논어』'],
+    ['반걸음이 쌓이지 않으면 천 리에 이를 수 없다.', '순자, 『순자』 권학편'],
+    ['어린이는 어른보다 한 시대 더 새로운 사람입니다.', '방정환'],
+    ['교육의 비밀은 아이를 존중하는 데 있다.', '랠프 월도 에머슨, 「교육」'],
+    ['싹을 억지로 뽑아 올린다고 빨리 자라지 않는다.', '맹자, 『맹자』'],
+    ['자, 우리 아이들과 함께 살아갑시다.', '프리드리히 프뢰벨'],
+    ['제비 한 마리가 왔다고 봄이 온 것은 아니다.', '아리스토텔레스, 『니코마코스 윤리학』'],
+    ['큰 그릇은 늦게 이루어진다.', '노자, 『도덕경』'],
+    ['위대한 일은 힘이 아니라 끈기로 이루어진다.', '새뮤얼 존슨, 『라셀라스』'],
+    ['어린이를 내려다보지 마시고 올려다보아 주십시오.', '1923년 어린이날 선전문'],
+    ['떨어지는 물방울이 돌을 뚫는다.', '오비디우스, 『흑해에서 보낸 편지』'],
+    ['자연은 아이가 어른이 되기 전에 아이이기를 바란다.', '장 자크 루소, 『에밀』'],
+    ['남이 한 번에 해내면 나는 백 번을 한다.', '『중용』'],
+    ['황금 한 상자를 물려주는 것이 책 한 권을 가르치는 것만 못하다.', '『명심보감』 훈자편'],
+    ['그들은 할 수 있다고 믿기에 할 수 있다.', '베르길리우스, 『아이네이스』'],
+    ['교육은 삶을 준비하는 일이 아니라 삶 그 자체다.', '존 듀이, 「나의 교육 신조」'],
+    ['천 리 길도 발밑의 한 걸음에서 시작된다.', '노자, 『도덕경』'],
+    ['배우고 때때로 익히면 이 또한 기쁘지 아니한가.', '공자, 『논어』'],
+    ['우리는 해 보면서 배운다.', '아리스토텔레스, 『니코마코스 윤리학』'],
+    ['옥은 다듬지 않으면 그릇이 되지 못한다.', '『예기』 학기편'],
+    ['쪽에서 나온 푸른빛이 쪽보다 더 푸르다.', '순자, 『순자』 권학편'],
+    ['공든 탑은 무너지지 않는다.', '우리 속담'],
+    ['가르치고 배우면서 우리는 함께 자란다.', '『예기』 학기편'],
+    ['사람은 가르치면서 배운다.', '세네카, 『도덕 서한』'],
+    ['옛것을 익혀 새것을 안다.', '공자, 『논어』'],
+    ['일곱 번 넘어져도 여덟 번 일어난다.', '동양 속담'],
+    ['그칠 줄 모르고 새기면 쇠와 돌에도 무늬를 새길 수 있다.', '순자, 『순자』 권학편'],
+    ['흙 한 삼태기를 더 부어 산이 높아졌다면, 나아간 것은 바로 나다.', '공자, 『논어』'],
+    ['아름드리나무도 털끝 같은 싹에서 자란다.', '노자, 『도덕경』'],
+    ['쉬지 않고 걷는 둔한 말이 열흘이면 준마를 따라간다.', '순자, 『순자』 권학편'],
+    ['당신의 아이는 당신의 아이가 아닙니다. 스스로를 그리워하는 생명의 아들딸입니다.', '칼릴 지브란, 『예언자』'],
+    ['가랑비에 옷 젖듯, 날마다의 배움이 아이를 적신다.', '우리 속담에서']
+  ];
+  /** 이 학생에게 아직 안 쓴 글귀. 같은 달 다른 학생과도 되도록 겹치지 않게 시작점을 다르게 */
+  function nextQuote(sid, used) {
+    var h = 0, i; for (i = 0; i < sid.length; i++) h = (h * 31 + sid.charCodeAt(i)) % 9973;
+    var left = QUOTES.map(function (_, k) { return k; }).filter(function (k) { return used.indexOf(k) < 0; });
+    if (!left.length) left = QUOTES.map(function (_, k) { return k; }).filter(function (k) { return k !== used[used.length - 1]; });
+    return left[h % left.length];
+  }
+  function quoteHtml(i) {
+    if (!document.getElementById('il-font')) {   // 마무리 글귀용 명조체 (못 받아도 기기 글꼴로 나옵니다)
+      var l = document.createElement('link'); l.id = 'il-font'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700&display=swap'; document.head.appendChild(l);
+    }
+    var q = QUOTES[+i] || QUOTES[0];
+    return '<blockquote class="il-q"><p>' + e(q[0]) + '</p><cite>' + e(q[1]) + '</cite></blockquote>';
+  }
+  return { prepare: prepare, attach: attach, digest: digest, answerKey: answerKey, compare: compare, pick: pick, html: html, teacher: teacher, stars: stars, ERR: ERR, TYPE: TYPE,
+    vision: vision, visionHtml: visionHtml, CAN: CAN, QUOTES: QUOTES, nextQuote: nextQuote, quoteHtml: quoteHtml };
 })();
 
 </script>
@@ -6574,6 +6895,7 @@ var Growth = (function () {
             (d.x.low && (k === 'ai' || k === 'wk') ? ' 특히 Unit ' + d.x.low + '(' + (Curriculum.get(d.key) || { u: [] }).u[d.x.low - 1] + ') 내용을 먼저 다시 살펴보겠습니다.' : ''),
           a: FOCUS[k][2], h: FOCUS[k][3] };
       })).slice(0, 2),
+      qa: ItemLab.pick(sid, d.key, true), q: quoteOf(sid, d.key),
       n: d.x.took, mt: !!d.test, note: String(note || '').trim(), issuedAt: U.ymd() };
   }
 
@@ -6602,6 +6924,18 @@ var Growth = (function () {
   }
 
   /* ---------- 분석표 화면 (학부모 · 미리보기 공용) ---------- */
+  /** 교재마다 다른 마무리 글귀 — 리포트카드에 쓴 것과도 겹치지 않게 */
+  function quoteOf(sid, key) {
+    var r = Store.board(sid), old = r.reports && r.reports[key];
+    if (old && old.q != null) return old.q;
+    return ItemLab.nextQuote(sid, usedQuotes(sid));
+  }
+  function usedQuotes(sid) {
+    var r = Store.board(sid) || {}, out = [];
+    Object.keys(r.reports || {}).forEach(function (k) { if (r.reports[k].q != null) out.push(r.reports[k].q); });
+    Store.grades({ studentId: sid }).forEach(function (g) { if (g.rc && g.rc.q != null) out.push(g.rc.q); });
+    return out;
+  }
   function html(p) {
     var e = U.esc;
     return '<article class="gr">' +
@@ -6613,6 +6947,7 @@ var Growth = (function () {
       (p.learn && p.learn.u.length ? learnHtml(p.mid ? '지금까지 배운 내용' : '이번 교재에서 배운 내용', p.learn) : '') +
       (p.good.length ? '<section><h2>이번 교재에서 돋보인 점</h2>' + p.good.map(function (g) {
         return '<div class="gr-good"><b>' + e(g.t) + '</b><p>' + e(g.d) + '</p></div>'; }).join('') + '</section>' : '') +
+      (p.qa ? '<section><h2>문항으로 본 우리 아이</h2>' + ItemLab.html(p.qa, true) + '</section>' : '') +
       (p.grew.length ? '<section><h2>지난 교재' + (p.prev ? '(' + e(p.prev) + ')' : '') + '보다 자란 부분</h2><div class="gr-up">' + p.grew.map(function (t) {
         return '<span>' + Icon.svg('stats', 15) + e(t) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.follow.length ? '<section><h2>지난번에 챙기기로 한 부분</h2>' + p.follow.map(function (f) {
@@ -6623,6 +6958,7 @@ var Growth = (function () {
       (p.road && p.road.length > 1 ? '<section><h2>고래영어와 함께 쌓아 온 기록</h2><p class="gr-lead">지금까지 교재 ' + p.road.length + '권' + (p.sen ? ', 패턴 문장 ' + (+p.sen) + '개' : '') + '를 공부했습니다.</p>' +
         '<div class="gr-been">' + p.road.map(function (x) { return '<span' + (p.place && x[0] === p.place.n ? ' class="now"' : '') + '>' + e(x[1]) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.note ? '<section><h2>선생님 한마디</h2><p class="gr-note">' + e(p.note) + '</p></section>' : '') +
+      (p.q != null ? ItemLab.quoteHtml(p.q) : '') +
       '<footer>웨일튜터에서 직접 푼 테스트 ' + (+p.n || 0) + '회' + (p.mt ? '와 먼슬리테스트' : '') + '를 바탕으로 분석했습니다. 돋보인 점은 ' + (p.mt ? '전국 평균, ' : '') + '학원 평균과 아이의 학습 흐름을 함께 보고 골랐습니다.<br>' +
         e(p.academy.name) + ' ' + e(p.academy.campus || '') + (p.academy.phone ? ' · ' + e(p.academy.phone) : '') + ' · ' + e(p.issuedAt) + '</footer></div></article>';
   }
@@ -6645,7 +6981,7 @@ var Growth = (function () {
     var r = Store.board(sid), d = diagnose(sid, key);
     archive(r);
     r.reports = r.reports || {};
-    r.reports[d.key] = { at: U.ymd(), a: d.x.a, f: d.focus };
+    r.reports[d.key] = { at: U.ymd(), a: d.x.a, f: d.focus, q: quoteOf(sid, d.key) };
     Store.saveBoard(r);
   }
   function open(sid, key, after) {
@@ -6716,7 +7052,7 @@ var Growth = (function () {
           var rp = (r.reports || {})[x.key];
           return '<tr><td class="nm">' + U.esc((WT.bookInfo(x.key) || {}).name) + '</td><td>' + U.esc((x.f ? x.f.slice(2).replace(/-/g, '.') : '') + ' ~ ' + (x.t ? x.t.slice(2).replace(/-/g, '.') : '')) + '</td><td>' + U.esc(Curriculum.get(x.key).u.join(', ')) + '</td><td>' + (rp ? U.esc(U.shortDate(rp.at)) : '-') + '</td></tr>';
         }).join('') + '</tbody></table></div></div>' : '') +
-      testTable(s.id) +
+      testTable(s.id) + ItemLab.teacher(r) +
       '<div class="bd-sec"><h4>교재별 변화</h4><div class="table-wrap"><table class="tbl" style="min-width:auto"><thead><tr><th>영역</th>' +
         cols.map(function (c) { return '<th>' + U.esc(c.i.name) + '<br><small>' + c.b.rows.length + '회차</small></th>'; }).join('') + '<th>학원 평균</th></tr></thead><tbody>' +
         AREAS.map(function (k) {
@@ -6742,7 +7078,7 @@ var Growth = (function () {
   }
 
   return { books: books, analyze: analyze, diagnose: diagnose, build: build, html: html, renderPublic: renderPublic, linkFor: linkFor,
-    archive: archive, journey: journey, pastList: pastList, target: target, TFOCUS: TFOCUS,
+    archive: archive, journey: journey, pastList: pastList, target: target, TFOCUS: TFOCUS, usedQuotes: usedQuotes,
     open: open, button: button, ready: ready, readyList: readyList, tab: tab };
 })();
 
@@ -6808,6 +7144,7 @@ var ReportCard = (function () {
     var rec = { studentId: sid, name: s.name, school: s.school || '', grade: s.grade || '', exam: examName(key), areas: areas,
       score: areas.reduce(function (a, x) { return a + x[1]; }, 0) + '/' + areas.length * 100 + '점',
       rc: { m: month, c: c, at: at, note: g && g.rc ? g.rc.note || '' : '' } };
+    if (g && g.rc && g.rc.q != null) rec.rc.q = g.rc.q;
     if (g) rec.id = g.id;
     else {
       rec.no = ''; rec.links = []; rec.memo = ''; rec.source = '리포트카드';
@@ -6817,7 +7154,10 @@ var ReportCard = (function () {
     return find(sid, key, month);
   }
 
-  /* ---------- 카드 내용 ---------- */
+  /* ---------- 리포트 내용 ----------
+   * 링크가 길어지지 않게 바뀌는 값만 싣고, 정해진 문구는 화면에서 코드로 다시 만듭니다. */
+  var GRADE = [[95, 'Mastery', '완성'], [85, 'Proficient', '충실'], [70, 'Developing', '성장 중'], [0, 'Emerging', '기초 다지기']];
+  function grade(v) { return GRADE.filter(function (g) { return v >= g[0]; })[0]; }
   function autoNote(name, book, up, low, total, before) {
     var t = name + ' 학생이 ' + book + ' 교재를 마치고 먼슬리테스트를 보았습니다. ';
     t += up.length ? KO[up[0]] + (up[1] ? (up[0] === 'Grammar' ? '과 ' : '와 ') + KO[up[1]] : '') + ' 영역에서 특히 좋은 모습을 보여 주었습니다. ' : '끝까지 집중해서 풀어낸 모습을 칭찬해 주세요. ';
@@ -6825,9 +7165,10 @@ var ReportCard = (function () {
     t += low.length ? KO[low[0]] + ' 영역은 수업에서 한 번 더 챙기며 다음 교재로 이어 가겠습니다.' : '지금의 좋은 흐름을 다음 교재에서도 이어 가겠습니다.';
     return t;
   }
+  function bookName(g) { return String(g.exam).replace(' Final Test', ''); }
   function build(g, hide) {
     var rc = g.rc || { m: monthOf(g), at: '' };
-    var s = Store.student(g.studentId), key = keyOf(g.exam), ac = Store.get().academy, cu = Curriculum.get(key), n = Curriculum.indexOf(key);
+    var s = Store.student(g.studentId), key = keyOf(g.exam), ac = Store.get().academy, n = Curriculum.indexOf(key), r = Store.board(g.studentId);
     var total = mean(g.areas.map(function (x) { return x[1]; }));
     var nat = g.areas.every(function (x) { return x[3] != null; }) ? mean(g.areas.map(function (x) { return x[3]; })) : null;
     var rank = g.areas.slice().sort(function (a, b) { return (b[1] - (b[3] || 0)) - (a[1] - (a[3] || 0)); });
@@ -6836,26 +7177,65 @@ var ReportCard = (function () {
     // 지난 먼슬리 — 같은 교재는 최근 것 하나만, 이번 시험까지 최대 6번
     var seen = {}, hist = Store.grades({ studentId: g.studentId }).filter(function (x) {
       var k = keyOf(x.exam); if (!x.areas || !k || seen[k] || x.registeredAt > g.registeredAt) return false; seen[k] = 1; return true;
-    }).slice(0, 6).reverse().map(function (x) { return [x.exam.replace(' Final Test', ''), mean(x.areas.map(function (y) { return y[1]; }))]; });
-    var before = hist.length > 1 ? hist[hist.length - 2][1] : null, book = g.exam.replace(' Final Test', '');
-    var nk = n && n < 36 ? Curriculum.ORDER[n] : '', nx = Curriculum.get(nk);
-    var f = Growth.TFOCUS[low[0]];
-    var star = function (v) { return Math.max(1, Math.min(5, Math.round(v / 20))) * 20; };
+    }).map(function (x) { return [bookName(x), mean(x.areas.map(function (y) { return y[1]; })), monthOf(x), keyOf(x.exam)]; }).reverse();
+    var before = hist.length > 1 ? hist[hist.length - 2][1] : null;
+    // 처음 만난 교재 — 이력에서 가장 먼저 공부한 것
+    var road = r ? Growth.journey(r).filter(function (x) { return !n || Curriculum.indexOf(x.key) < n; }) : [];
+    var first = road.filter(function (x) { return x.f || x.t; }).sort(function (a, b) { return (a.f || a.t) < (b.f || b.t) ? -1 : 1; })[0] || null;
+    var pk = hide ? U.star : function (v) { return v; };
     return {
-      v: 1, kind: 'card', hide: hide ? 1 : 0,
+      v: 2, kind: 'card', hide: hide ? 1 : 0,
       academy: { name: ac.name, campus: ac.campus, phone: ac.phone },
       student: { name: s.name, grade: s.grade || '', school: s.school || g.school || '', teacher: Store.scheduleOf(s).teacher || '' },
-      m: rc.m, book: book, at: rc.at === '' || rc.at == null ? 0 : 1,
+      m: rc.m, k: key, book: bookName(g), at: rc.at === '' || rc.at == null ? 0 : 1, iss: U.ymd(),
       // 점수를 숨긴 카드에는 숫자를 아예 싣지 않습니다 (별 개수만)
-      areas: g.areas.map(function (x) { return hide ? [x[0], star(x[1]), null] : [x[0], x[1], x[3]]; }),
-      sum: hide ? '' : g.areas.reduce(function (a, x) { return a + x[1]; }, 0) + ' / ' + g.areas.length * 100,
-      total: hide ? null : total, over: !hide && nat != null && total > nat ? total - nat : 0,
-      up: up.slice(0, 3), all: up.length === g.areas.length && nat != null,
-      focus: f ? { t: f[0], a: f[2], h: f[3] } : null,
-      hist: hide || hist.length < 2 ? null : hist,
-      learn: cu ? { t: cu.t, u: cu.u, x: cu.x } : null, next: nx ? { b: examName(nk), t: nx.t } : null, n: n || 0, sn: /^SN/.test(key) ? +key.slice(2) : 0, last: n === 36 ? 1 : 0,
-      note: rc.note || autoNote(s.name, book, up, low, total, before)
+      areas: g.areas.map(function (x) { return [x[0], pk(x[1]), hide ? null : x[3]]; }),
+      total: hide ? null : total, sum: hide ? '' : g.areas.reduce(function (a, x) { return a + x[1]; }, 0) + ' / ' + g.areas.length * 100,
+      over: !hide && nat != null && total > nat ? total - nat : 0,
+      up: up.slice(0, 3), all: up.length === g.areas.length && nat != null, low: low.slice(0, 1),
+      hist: hide || hist.length < 2 ? null : hist.slice(-6).map(function (x) { return [x[0], x[1]]; }),
+      b: first ? { k: first.key, m: (first.f || first.t).slice(0, 7), n: road.length + 1 } : null,
+      qa: ItemLab.pick(g.studentId, key, hide),
+      q: rc.q != null ? rc.q : ItemLab.nextQuote(g.studentId, Growth.usedQuotes(g.studentId)),
+      note: rc.note || autoNote(s.name, bookName(g), up, low, total, before)
     };
+  }
+
+  /* ---------- 해석 문장 ---------- */
+  /** 언어 교육에서 나누는 이해(듣기 · 읽기)와 표현(쓰기 · 문법)의 균형으로 읽습니다 */
+  function insight(p) {
+    var v = {}, out = []; p.areas.forEach(function (x) { v[x[0]] = x[1]; });
+    var name = p.student.name + ' 학생';
+    if (v.Writing != null || v.Grammar != null) {
+      var inn = (v.Listening + v.Reading) / 2, ex = v.Writing != null ? (v.Writing + v.Grammar) / 2 : v.Grammar;
+      if (inn - ex >= 6) out.push('듣고 읽어 이해하는 힘이 쓰고 만드는 힘보다 앞서 있습니다. 언어를 배울 때 이해가 먼저 자라고 표현이 뒤따르는 것은 자연스러운 순서입니다. 이해한 문장을 직접 말하고 써 보는 기회를 늘릴 때입니다.');
+      else if (ex - inn >= 6) out.push('문장을 정확하게 만드는 힘이 특히 단단합니다. 여기에 듣기와 읽기의 양을 더하면 아는 규칙이 실제로 쓰는 영어로 넓어집니다.');
+      else out.push('이해하는 힘(듣기 · 읽기)과 표현하는 힘(쓰기 · 문법)이 고르게 자라고 있습니다. 한쪽으로 치우치지 않은 균형은 다음 레벨로 넘어갈 때 가장 든든한 바탕이 됩니다.');
+    } else if (v.Listening - v.Reading >= 6) out.push('소리를 듣고 구별하는 힘이 먼저 자라 있습니다. 귀로 아는 소리를 글자와 연결하는 연습을 더하면 스스로 읽는 단어가 빠르게 늘어납니다.');
+    else if (v.Reading - v.Listening >= 6) out.push('글자를 보고 읽어 내는 힘이 좋습니다. 눈으로 아는 단어를 소리로도 알아듣도록 음원을 듣고 따라 말하는 시간을 더하겠습니다.');
+    else out.push('소리와 글자를 연결하는 힘이 고르게 자라고 있습니다. 파닉스에서 가장 중요한 바탕이 잘 놓이고 있습니다.');
+    if (v.Voca != null && v.Voca >= 95) out.push('어휘가 탄탄해 새로운 문장을 만나도 뜻을 붙잡을 단서가 많습니다.');
+    if (p.qa) {
+      var t = {}; p.qa.ty.forEach(function (x) { t[x[0]] = x; });
+      var best = p.qa.ty.slice().sort(function (a, b) { return (b[1] - (b[2] || 0)) - (a[1] - (a[2] || 0)); })[0];
+      if (best && best[1] && (best[2] == null ? best[1] >= 80 : best[1] >= best[2])) out.push('날마다 본 AI 테스트에서는 <b>' + ItemLab.TYPE[best[0]] + '</b>에 특히 강했습니다.');
+      if (p.qa.er[0]) out.push('문장의 큰 틀은 갖췄고, <b>' + ItemLab.ERR[p.qa.er[0]][0] + '</b> 같은 마지막 정확성을 다듬는 단계입니다.');
+      if (p.qa.fix.length >= 2) out.push('처음에 틀린 문제를 위클리에서 다시 맞힌 기록이 있습니다. 실수를 배움으로 바꾸는 태도가 보입니다.');
+    }
+    return { name: name, list: out.slice(0, 4) };
+  }
+  function title(p) {
+    if (p.all) return '모든 영역에서 전국 평균 이상의 성취를 보였습니다.';
+    var u = p.up.map(function (k) { return KO[k]; }).filter(Boolean);
+    return u.length ? u.join(' · ') + ' 영역의 성취가 돋보입니다.' : '한 단계 올라서기 위한 기초를 다지고 있습니다.';
+  }
+  function plan(p) {
+    var f = Growth.TFOCUS[p.low && p.low[0]], er = p.qa && ItemLab.ERR[p.qa.er[0]], out = [];
+    if (f) out.push([f[0], f[2], f[3]]);
+    if (er) out.push([er[0], er[1], er[2]]);
+    if (out.length < 2 && p.qa && p.qa.miss.length) out.push(['실수한 문항 다시 만나기', '이 리포트에 적힌 문항을 다음 교재 첫 주에 다시 풀어 확인합니다.', '리포트의 문장을 아이와 함께 한 번씩 소리 내어 읽어 주세요.']);
+    if (!out.length) out.push(['지금 실력을 더 높이기', '배운 문장에서 단어를 바꿔 새 문장을 만들고 말해 보게 합니다.', '오늘 배운 문장을 가족에게 영어로 들려 달라고 해 주세요.']);
+    return out.slice(0, 2);
   }
 
   /* ---------- 그림 ---------- */
@@ -6873,45 +7253,59 @@ var ReportCard = (function () {
     }).join('');
     return '<svg class="rc-radar" viewBox="0 0 240 ' + (N === 3 ? 174 : 200) + '" role="img" aria-label="영역별 모양">' + out + '</svg>';
   }
+  function sec(en, ko, body) { return '<section class="rc-s"><h3>' + ko + '<small>' + en + '</small></h3>' + body + '</section>'; }
+  function areaHtml(a, hide) {
+    var nat = !hide && a.every(function (x) { return x[2] != null; });
+    return '<div class="rc-area">' + radar(a) + '<table class="rc-t"><thead><tr><th>영역</th>' + (hide ? '<th>성취</th>' : '<th class="bar">점수</th><th></th>' + (nat ? '<th>전국</th>' : '') + '<th>성취 수준</th>') + '</tr></thead><tbody>' + a.map(function (x) {
+      return '<tr><th scope="row">' + KO[x[0]] + '<small>' + e(x[0] === 'Voca' ? 'Vocabulary' : x[0]) + '</small></th>' + (hide ? '<td>' + ItemLab.stars(x[1]) + '</td>'
+        : '<td class="bar"><u><i style="width:' + (+x[1]) + '%"></i>' + (nat ? '<s style="left:' + (+x[2]) + '%"></s>' : '') + '</u></td><td><b>' + (+x[1]) + '</b></td>' + (nat ? '<td>' + (+x[2]) + '</td>' : '') + '<td class="lv">' + grade(x[1])[2] + '<small>' + grade(x[1])[1] + '</small></td>') + '</tr>';
+    }).join('') + '</tbody></table></div>' +
+      (hide ? '' : '<p class="rc-rub">' + GRADE.map(function (g, i) { return '<span><b>' + g[2] + '</b> ' + (i === 0 ? '95점 이상' : i === 3 ? '70점 미만' : g[0] + '~' + (GRADE[i - 1][0] - 1) + '점') + '</span>'; }).join('') + (nat ? '<span class="n">세로선은 전국 고래영어 평균</span>' : '') + '</p>');
+  }
   function histHtml(h) {
-    return '<section class="rc-hist"><h3>지금까지의 먼슬리</h3><div class="rc-cols">' + h.map(function (x, i) {
-      // 60점을 바닥으로 두면 낮아 보이는 폭이 과장되므로 0점부터 그립니다
-      return '<div' + (i === h.length - 1 ? ' class="on"' : '') + '><b>' + x[1] + '</b><i style="height:' + Math.round(x[1] * .56) + 'px"></i><span>' + e(x[0]) + '</span></div>';
-    }).join('') + '</div></section>';
+    return '<div class="rc-cols">' + h.map(function (x, i) {
+      // 0점부터 그립니다. 바닥을 올리면 작은 차이가 크게 보입니다
+      return '<div' + (i === h.length - 1 ? ' class="on"' : '') + '><b>' + (+x[1]) + '</b><i style="height:' + Math.round(x[1] * .44) + 'px"></i><span>' + e(x[0]) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function month(m) { var a = String(m || '').split('-'); return a[0] + '년 ' + (+a[1] || '') + '월'; }
+  function side(tag, m, k, book) {
+    var c = Curriculum.get(k);
+    return '<div><em>' + tag + '</em><span>' + month(m) + '</span><b>' + e(book) + '</b><p>' + (c ? e(c.t) : '중3 심화 과정') + '</p>' + (c && c.x[0] ? '<q lang="en">' + e(c.x[c.x.length - 1]) + '</q>' : '') + '</div>';
+  }
+  function growthHtml(p) {
+    var h = p.b && p.b.k !== p.k ? '<div class="rc-ba">' + side('BEFORE', p.b.m, p.b.k, (WT.bookInfo(p.b.k) || {}).name) + '<i aria-hidden="true"></i>' + side('AFTER', p.m, p.k, p.book) + '</div>' : '';
+    if (p.hist) h += '<h4>먼슬리테스트 변화</h4>' + histHtml(p.hist);
+    if (!h) { var c = Curriculum.get(p.k); h = '<p>고래영어 첫 리포트입니다. 다음 달부터 이 자리에서 이번 기록과 비교해 드립니다.</p>' + (c ? '<div class="rc-ba one">' + side('START', p.m, p.k, p.book) + '</div>' : ''); }
+    return h;
   }
   /** 전체 과정은 베이직(36권) → W-MATRIX → 슈퍼노바입니다 */
-  function roadHtml(p) {
-    var n = +p.n || 0, sn = +p.sn || 0;
+  function roadHtml(n, sn) {
     if (!n && !sn) return '';
-    return '<section class="rc-road"><h3>' + (sn ? '마지막 과정 슈퍼노바 ' + sn + '권을 마쳤어요' : '베이직 과정 36권 중 ' + n + '번째 교재를 마쳤어요') + '</h3><div class="rc-path">' +
-      '<div><u><i style="width:' + (sn ? 100 : (n / 36 * 100).toFixed(1)) + '%"></i></u><span' + (n ? ' class="on"' : '') + '>베이직 36권</span></div>' +
-      '<div><u><i style="width:' + (sn ? 100 : 0) + '%"></i></u><span>W-MATRIX</span></div>' +
-      '<div><u><i style="width:' + sn / 4 * 100 + '%"></i></u><span' + (sn ? ' class="on"' : '') + '>슈퍼노바</span></div></div></section>';
+    return '<p class="rc-road"><b>' + (sn ? '마지막 과정 슈퍼노바 ' + sn + '권을 마쳤습니다.' : '베이직 과정 36권 중 ' + n + '번째 교재를 마쳤습니다.') + '</b> 전체 과정은 베이직, W-MATRIX, 슈퍼노바로 이어집니다.</p>';
   }
   function html(p) {
-    var m = String(p.m || '').split('-'), hide = !!p.hide, a = p.areas.filter(function (x) { return KO[x[0]]; });
-    var hasNat = !hide && a.every(function (x) { return x[2] != null; });
-    var good = p.all ? a.length + '개 영역 모두 전국 평균 이상' : p.up.length ? p.up.map(function (k) { return KO[k]; }).filter(Boolean).join(' · ') : '';
-    return '<article class="rc">' +
-      '<header><div class="rc-brand"><img src="assets/img/whale-english-logo.png" alt="고래영어"><span>' + e([p.academy.name, p.academy.campus].filter(Boolean).join(' ')) + '</span></div>' +
-        '<p class="rc-kind">MONTHLY REPORT CARD<b>' + e(m[0]) + '년 ' + (+m[1] || '') + '월</b></p></header>' +
-      '<div class="rc-hero"><div><h1>' + e(p.student.name) + '</h1><p>' + e([p.student.school, p.student.grade].filter(Boolean).join(' ')) + '</p><strong>' + e(p.book) + '</strong></div>' +
-        (hide ? '' : '<div class="rc-total"><b>' + (+p.total) + '</b><span>점</span>' + (p.sum ? '<small>총점 ' + e(p.sum) + '</small>' : '') + (p.over ? '<em>전국 평균보다 +' + (+p.over) + '</em>' : '') + '</div>') + '</div>' +
-      '<div class="rc-body">' +
-      '<section class="rc-area">' + radar(a) + '<div class="rc-bars">' + a.map(function (x) {
-          return '<div><span>' + KO[x[0]] + '<small>' + e(x[0]) + '</small></span>' + (hide
-            ? '<b class="rc-star">' + '★★★★★'.slice(0, x[1] / 20) + '<i>' + '★★★★★'.slice(x[1] / 20) + '</i></b>'
-            : '<u><i style="width:' + (+x[1]) + '%"></i>' + (x[2] != null ? '<s style="left:' + (+x[2]) + '%"></s>' : '') + '</u><b>' + (+x[1]) + '</b>') + '</div>';
-        }).join('') + (hasNat ? '<p class="rc-key"><i></i>우리 아이<s></s>전국 고래영어 평균</p>' : '') + '</div></section>' +
-      '<div class="rc-two">' + (good ? '<section class="rc-good"><h3>이번에 돋보인 영역</h3><p><b>' + e(good) + '</b></p><p>' + (p.all ? '배운 내용을 고르게 자기 실력으로 만들었습니다.' : hasNat ? '전국 고래영어 학생들의 평균 이상으로 해낸 영역입니다.' : '이번 시험에서 가장 자신 있게 풀어낸 영역입니다.') + '</p></section>' : '') +
-        '<section class="rc-next"><h3>' + (p.focus ? '다음에 함께 챙길 부분' : '다음 목표') + '</h3>' + (p.focus
-          ? '<p><b>' + e(p.focus.t) + '</b></p><p>학원에서 ' + e(p.focus.a) + '</p><p>집에서는 ' + e(p.focus.h) + '</p>'
-          : '<p><b>' + (p.next ? e(p.next.b) + ' 도전' : p.last ? 'W-MATRIX 도전' : '지금 실력 이어 가기') + '</b></p>' + (p.next ? '<p>' + e(p.next.t) + '</p>' : p.last ? '<p>베이직 과정을 모두 마쳤습니다. 다음은 W-MATRIX입니다.</p>' : '')) + '</section></div>' +
-      '<div class="rc-two">' + (p.learn ? '<section class="rc-learn"><h3>이번 교재에서 배운 내용</h3><p><b>' + e(p.learn.t) + '</b></p><ul>' + p.learn.u.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul></section>' : '') +
-      (p.hist ? histHtml(p.hist) : '') + '</div>' +
-      roadHtml(p) +
-      '<section class="rc-note"><h3>선생님 한마디</h3><p>' + e(p.note).replace(/\n/g, '<br>') + '</p>' + (p.student.teacher ? '<p class="rc-sign">' + e(p.student.teacher) + ' 선생님</p>' : '') + '</section>' +
-      '</div><footer>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + e([p.academy.name, p.academy.phone].filter(Boolean).join(' · ')) + '</footer></article>';
+    var hide = !!p.hide, a = p.areas.filter(function (x) { return KO[x[0]]; }), k = p.k || keyOf(p.book);
+    p.k = k; p.low = p.low || [];
+    var n = Curriculum.indexOf(k), sn = /^SN/.test(k) ? +k.slice(2) : 0, c = Curriculum.get(k), g = hide ? null : grade(p.total), ins = insight(p);
+    var top = '<header><div class="rc-brand"><img src="assets/img/whale-english-logo.png" alt="고래영어"></div><p class="rc-kind"><b lang="en">Academic Achievement Report</b>월간 학업 성취도 분석 리포트</p></header>';
+    var info = [['학생', p.student.name], ['학교 · 학년', [p.student.school, p.student.grade].filter(Boolean).join(' ') || '-'], ['평가 교재', p.book], ['평가 월', month(p.m)], ['담당', p.student.teacher ? p.student.teacher + ' 선생님' : '-'], ['발급', (p.iss || '').replace(/-/g, '.') || '-']];
+    var foot = '<footer>' + e([p.academy.name, p.academy.campus].filter(Boolean).join(' ')) + (p.academy.phone ? ' · ' + e(p.academy.phone) : '');
+    return '<article class="rc"><div class="rc-pg">' + top +
+      '<dl class="rc-info">' + info.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + e(x[1]) + '</dd></div>'; }).join('') + '</dl>' +
+      '<div class="rc-hero">' + (hide ? '' : '<div class="rc-total"><b>' + (+p.total) + '</b><span lang="en">' + g[1] + '</span></div>') +
+        '<div><h2>' + e(title(p)) + '</h2><p>' + [hide ? '' : '총점 ' + e(p.sum), p.over ? '전국 평균보다 ' + (+p.over) + '점 높음' : '', c ? e(c.t) : ''].filter(Boolean).join('<i></i>') + '</p></div></div>' +
+      '<div class="rc-body">' + sec('Domain Analysis', '영역별 성취도', areaHtml(a, hide)) +
+      sec('Academic Insight', '학습 해석', '<ul class="rc-ins">' + ins.list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>') +
+      sec('Before &amp; After', '성장 비교', growthHtml(p)) + '</div>' + foot + '<span>1 / 2</span></footer></div>' +
+      '<div class="rc-pg two"><div class="rc-run"><b>' + e(p.student.name) + '</b>' + e(p.book) + ' · ' + month(p.m) + '</div><div class="rc-body">' +
+      sec('Item Analysis', '문항 분석', p.qa ? ItemLab.html(p.qa, hide) : c ? '<p>이번 교재에서 배운 내용입니다.</p><ul class="rc-chips">' + c.u.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : '<p>이 교재는 문항별 기록이 없습니다.</p>') +
+      sec('Learning Plan', '다음 한 달 학습 계획', '<table class="rc-plan"><thead><tr><th>함께 키울 부분</th><th>학원에서</th><th>가정에서</th></tr></thead><tbody>' + plan(p).map(function (x) {
+        return '<tr><th scope="row">' + e(x[0]) + '</th><td data-l="학원에서">' + e(x[1]) + '</td><td data-l="가정에서">' + e(x[2]) + '</td></tr>'; }).join('') + '</tbody></table>') +
+      sec('Vision', '앞으로의 길', roadHtml(n, sn) + ItemLab.visionHtml(ItemLab.vision(n, sn, p.m)) + '<p class="rc-fine">시기는 한 달에 한 권을 기준으로 한 예상이며, 아이의 속도에 맞춰 조정합니다.</p>') +
+      '<section class="rc-note"><h3>선생님 한마디</h3><p>' + e(p.note).replace(/\n/g, '<br>') + '</p></section></div>' +
+      ItemLab.quoteHtml(p.q || 0) + foot + '<span>2 / 2</span>' +
+      '<small>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + (p.qa ? '문항 분석은 웨일튜터 AI 말하기 테스트 ' + (+p.qa.n) + '회에서 아이가 답한 문항을 기준으로 했고, 음성 인식 오류를 줄이려고 되풀이된 실수만 골랐습니다.' : '') + '</small></footer></div></article>';
   }
   function renderPublic(el, p) {
     document.title = p.student.name + ' ' + p.book + ' 리포트카드 · ' + p.academy.name;
@@ -6926,7 +7320,16 @@ var ReportCard = (function () {
   function kakao(p) {
     return '안녕하세요, ' + [p.academy.name, p.academy.campus].filter(Boolean).join(' ') + '입니다.\n' + p.student.name + ' 학생의 ' + p.book + ' 먼슬리 리포트카드를 보내드립니다.\n\n' + Growth.linkFor(p);
   }
+  /** 글귀를 한 번 정하면 그 달 리포트에 붙여 둡니다. 다음 달에는 안 쓴 글귀가 나옵니다 */
+  function fixQuote(id, step) {
+    var g = Store.gradeRecord(id); if (g.rc && g.rc.q != null && !step) return;
+    var used = Growth.usedQuotes(g.studentId);
+    var rc = Object.assign({ m: monthOf(g), c: {}, at: '', note: '' }, g.rc);
+    rc.q = ItemLab.nextQuote(g.studentId, used);
+    Store.saveGrade({ id: g.id, rc: rc });
+  }
   function open(ids, after) {
+    ids.forEach(function (id) { fixQuote(id); });
     var one = ids.length === 1, hide = hidePref();
     var cards = function () { return ids.map(function (id) { return build(Store.gradeRecord(id), hide); }); };
     UI.modal({
@@ -6934,7 +7337,7 @@ var ReportCard = (function () {
       body: '<label class="chk no-print" style="display:inline-flex;gap:7px;align-items:center;margin-bottom:12px"><input type="checkbox" id="rc-hide"' + (hide ? ' checked' : '') + '> 점수 대신 별로 보여 주기</label>' +
         '<div id="gr-prev"></div>' +
         (one ? '<label class="fld no-print" style="margin-top:16px">선생님 한마디 (고치면 바로 저장됩니다)<textarea id="rc-note" rows="3"></textarea></label>' : ''),
-      footer: '<button class="btn" id="rc-print">인쇄 / PDF' + (one ? '' : ' (한 명당 1장)') + '</button>' + (one ? '<a class="btn" id="rc-view" target="_blank" rel="noopener">학부모 화면 보기</a><button class="btn primary" id="rc-copy">카톡으로 보낼 글 복사</button>' : ''),
+      footer: '' + (one ? '<button class="btn" id="rc-q">다른 글귀로</button>' : '') + '<button class="btn" id="rc-print">인쇄 / PDF' + (one ? '' : ' (한 명당 2쪽)') + '</button>' + (one ? '<a class="btn" id="rc-view" target="_blank" rel="noopener">학부모 화면 보기</a><button class="btn primary" id="rc-copy">카톡으로 보낼 글 복사</button>' : ''),
       onMount: function (w) {
         var prev = w.querySelector('#gr-prev'), ta = w.querySelector('#rc-note');
         function draw() {
@@ -6944,6 +7347,7 @@ var ReportCard = (function () {
         draw();
         w.querySelector('#rc-hide').addEventListener('change', function (ev) { hide = ev.target.checked; hidePref(hide); draw(); });
         if (one) {
+          w.querySelector('#rc-q').addEventListener('click', function () { fixQuote(ids[0], 1); draw(); UI.toast('마무리 글귀를 바꿨습니다.'); });
           ta.value = cards()[0].note;
           ta.addEventListener('change', function () { var g = Store.gradeRecord(ids[0]); Store.saveGrade({ id: g.id, rc: Object.assign({ m: monthOf(g), c: {}, at: '' }, g.rc, { note: ta.value.trim() }) }); draw(); });
           ta.addEventListener('input', function () { var x = prev.querySelector('.rc-note p'); if (x) x.textContent = ta.value; });
@@ -10383,7 +10787,7 @@ Views.board = (function () {
         '<ol>' +
           '<li><b>처음 한 번만</b> — 아래 고래 버튼을 브라우저 <b>북마크바로 끌어다 놓으세요.</b> (북마크바가 안 보이면 Ctrl + Shift + B)</li>' +
           '<li>웨일튜터 관리자(whale.cloubot.com)에 로그인합니다.</li>' +
-          '<li>북마크바의 <b>「고래 현황판으로 보내기」</b>를 누르면 이 현황판이 새 창으로 열리고 자동으로 저장됩니다. 1분 정도 걸립니다.</li>' +
+          '<li>북마크바의 <b>「고래 현황판으로 보내기」</b>를 누르면 이 현황판이 새 창으로 열리고 자동으로 저장됩니다. 1~2분 정도 걸립니다. <b>2026년 12월 29일 전에 저장한 북마크</b>는 문항별 O/X를 읽지 못하니 지우고 다시 저장해 주세요.</li>' +
         '</ol>' +
         '<div class="bd-bmrow"><a class="btn primary bd-bm" href="' + WT.bookmarkletHref() + '" draggable="true" data-bm>🐳 고래 현황판으로 보내기</a>' +
           '<span class="hint">← 이 버튼을 북마크바로 끌어다 놓기</span></div>' +
@@ -10481,7 +10885,7 @@ Views.board = (function () {
       if (location.hash.indexOf('#/board') !== 0) location.hash = '#/board';
       else refresh();
       UI.modal({ title: '웨일튜터 기록을 가져왔습니다', body:
-        '<p>학생 <b>' + res.matched + '명</b> · 수업 기록 <b>' + res.rows + '건</b>을 현황판에 붙였습니다.</p>' +
+        '<p>학생 <b>' + res.matched + '명</b> · 수업 기록 <b>' + res.rows + '건</b>을 현황판에 붙였습니다.' + (res.items ? ' 문항별 O/X도 <b>' + res.items + '명</b> 갱신했습니다.' : '') + '</p>' +
         (res.switched.length ? '<p><b>교재가 바뀐 학생</b> (이전 교재는 히스토리로 옮김)<br>' + res.switched.map(esc).join('<br>') + '</p>' : '') +
         (res.missing.length ? '<p class="hint">웨일튜터에서 찾지 못한 학생: ' + res.missing.map(esc).join(', ') + ' — 「웨일 프로그램」 탭에 웨일튜터 아이디를 넣어 주세요.</p>' : '') +
         (res.unknown.length ? '<p class="hint">현황판 등록생 명단에 없는 웨일튜터 학생: ' + res.unknown.map(esc).join(', ') + '</p>' : ''),

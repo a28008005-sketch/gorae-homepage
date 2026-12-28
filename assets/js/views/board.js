@@ -882,7 +882,7 @@ Views.board = (function () {
         '<ol>' +
           '<li><b>처음 한 번만</b> — 아래 고래 버튼을 브라우저 <b>북마크바로 끌어다 놓으세요.</b> (북마크바가 안 보이면 Ctrl + Shift + B)</li>' +
           '<li>웨일튜터 관리자(whale.cloubot.com)에 로그인합니다.</li>' +
-          '<li>북마크바의 <b>「고래 현황판으로 보내기」</b>를 누르면 이 현황판이 새 창으로 열리고 자동으로 저장됩니다. 1분 정도 걸립니다.</li>' +
+          '<li>북마크바의 <b>「고래 현황판으로 보내기」</b>를 누르면 이 현황판이 새 창으로 열리고 자동으로 저장됩니다. 1~2분 정도 걸립니다. <b>2026년 12월 29일 전에 저장한 북마크</b>는 문항별 O/X를 읽지 못하니 지우고 다시 저장해 주세요.</li>' +
         '</ol>' +
         '<div class="bd-bmrow"><a class="btn primary bd-bm" href="' + WT.bookmarkletHref() + '" draggable="true" data-bm>🐳 고래 현황판으로 보내기</a>' +
           '<span class="hint">← 이 버튼을 북마크바로 끌어다 놓기</span></div>' +
@@ -980,7 +980,7 @@ Views.board = (function () {
       if (location.hash.indexOf('#/board') !== 0) location.hash = '#/board';
       else refresh();
       UI.modal({ title: '웨일튜터 기록을 가져왔습니다', body:
-        '<p>학생 <b>' + res.matched + '명</b> · 수업 기록 <b>' + res.rows + '건</b>을 현황판에 붙였습니다.</p>' +
+        '<p>학생 <b>' + res.matched + '명</b> · 수업 기록 <b>' + res.rows + '건</b>을 현황판에 붙였습니다.' + (res.items ? ' 문항별 O/X도 <b>' + res.items + '명</b> 갱신했습니다.' : '') + '</p>' +
         (res.switched.length ? '<p><b>교재가 바뀐 학생</b> (이전 교재는 히스토리로 옮김)<br>' + res.switched.map(esc).join('<br>') + '</p>' : '') +
         (res.missing.length ? '<p class="hint">웨일튜터에서 찾지 못한 학생: ' + res.missing.map(esc).join(', ') + ' — 「웨일 프로그램」 탭에 웨일튜터 아이디를 넣어 주세요.</p>' : '') +
         (res.unknown.length ? '<p class="hint">현황판 등록생 명단에 없는 웨일튜터 학생: ' + res.unknown.map(esc).join(', ') + '</p>' : ''),

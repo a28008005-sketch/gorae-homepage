@@ -175,7 +175,7 @@ var U = (function () {
     DAYS: DAYS, pad: pad, ymd: ymd, ym: ym, parseYmd: parseYmd, dayOf: dayOf,
     human: human, shortDate: shortDate, hhmm: hhmm, nowLocalInput: nowLocalInput,
     daysInMonth: daysInMonth, daysAgo: daysAgo, uid: uid, esc: esc, pct: pct,
-    won: won, num: num, humanMonth: humanMonth, dayDiff: dayDiff,
+    won: won, num: num, star: function (v) { return Math.max(1, Math.min(5, Math.round(v / 20))) * 20; }, humanMonth: humanMonth, dayDiff: dayDiff,
     phone: phone, byName: byName, encodeData: encodeData, decodeData: decodeData,
     download: download, toCsv: toCsv, copy: copy
   };

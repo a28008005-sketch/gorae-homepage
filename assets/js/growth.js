@@ -299,6 +299,7 @@ var Growth = (function () {
             (d.x.low && (k === 'ai' || k === 'wk') ? ' 특히 Unit ' + d.x.low + '(' + (Curriculum.get(d.key) || { u: [] }).u[d.x.low - 1] + ') 내용을 먼저 다시 살펴보겠습니다.' : ''),
           a: FOCUS[k][2], h: FOCUS[k][3] };
       })).slice(0, 2),
+      qa: ItemLab.pick(sid, d.key, true), q: quoteOf(sid, d.key),
       n: d.x.took, mt: !!d.test, note: String(note || '').trim(), issuedAt: U.ymd() };
   }
 
@@ -327,6 +328,18 @@ var Growth = (function () {
   }
 
   /* ---------- 분석표 화면 (학부모 · 미리보기 공용) ---------- */
+  /** 교재마다 다른 마무리 글귀 — 리포트카드에 쓴 것과도 겹치지 않게 */
+  function quoteOf(sid, key) {
+    var r = Store.board(sid), old = r.reports && r.reports[key];
+    if (old && old.q != null) return old.q;
+    return ItemLab.nextQuote(sid, usedQuotes(sid));
+  }
+  function usedQuotes(sid) {
+    var r = Store.board(sid) || {}, out = [];
+    Object.keys(r.reports || {}).forEach(function (k) { if (r.reports[k].q != null) out.push(r.reports[k].q); });
+    Store.grades({ studentId: sid }).forEach(function (g) { if (g.rc && g.rc.q != null) out.push(g.rc.q); });
+    return out;
+  }
   function html(p) {
     var e = U.esc;
     return '<article class="gr">' +
@@ -338,6 +351,7 @@ var Growth = (function () {
       (p.learn && p.learn.u.length ? learnHtml(p.mid ? '지금까지 배운 내용' : '이번 교재에서 배운 내용', p.learn) : '') +
       (p.good.length ? '<section><h2>이번 교재에서 돋보인 점</h2>' + p.good.map(function (g) {
         return '<div class="gr-good"><b>' + e(g.t) + '</b><p>' + e(g.d) + '</p></div>'; }).join('') + '</section>' : '') +
+      (p.qa ? '<section><h2>문항으로 본 우리 아이</h2>' + ItemLab.html(p.qa, true) + '</section>' : '') +
       (p.grew.length ? '<section><h2>지난 교재' + (p.prev ? '(' + e(p.prev) + ')' : '') + '보다 자란 부분</h2><div class="gr-up">' + p.grew.map(function (t) {
         return '<span>' + Icon.svg('stats', 15) + e(t) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.follow.length ? '<section><h2>지난번에 챙기기로 한 부분</h2>' + p.follow.map(function (f) {
@@ -348,6 +362,7 @@ var Growth = (function () {
       (p.road && p.road.length > 1 ? '<section><h2>고래영어와 함께 쌓아 온 기록</h2><p class="gr-lead">지금까지 교재 ' + p.road.length + '권' + (p.sen ? ', 패턴 문장 ' + (+p.sen) + '개' : '') + '를 공부했습니다.</p>' +
         '<div class="gr-been">' + p.road.map(function (x) { return '<span' + (p.place && x[0] === p.place.n ? ' class="now"' : '') + '>' + e(x[1]) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.note ? '<section><h2>선생님 한마디</h2><p class="gr-note">' + e(p.note) + '</p></section>' : '') +
+      (p.q != null ? ItemLab.quoteHtml(p.q) : '') +
       '<footer>웨일튜터에서 직접 푼 테스트 ' + (+p.n || 0) + '회' + (p.mt ? '와 먼슬리테스트' : '') + '를 바탕으로 분석했습니다. 돋보인 점은 ' + (p.mt ? '전국 평균, ' : '') + '학원 평균과 아이의 학습 흐름을 함께 보고 골랐습니다.<br>' +
         e(p.academy.name) + ' ' + e(p.academy.campus || '') + (p.academy.phone ? ' · ' + e(p.academy.phone) : '') + ' · ' + e(p.issuedAt) + '</footer></div></article>';
   }
@@ -370,7 +385,7 @@ var Growth = (function () {
     var r = Store.board(sid), d = diagnose(sid, key);
     archive(r);
     r.reports = r.reports || {};
-    r.reports[d.key] = { at: U.ymd(), a: d.x.a, f: d.focus };
+    r.reports[d.key] = { at: U.ymd(), a: d.x.a, f: d.focus, q: quoteOf(sid, d.key) };
     Store.saveBoard(r);
   }
   function open(sid, key, after) {
@@ -441,7 +456,7 @@ var Growth = (function () {
           var rp = (r.reports || {})[x.key];
           return '<tr><td class="nm">' + U.esc((WT.bookInfo(x.key) || {}).name) + '</td><td>' + U.esc((x.f ? x.f.slice(2).replace(/-/g, '.') : '') + ' ~ ' + (x.t ? x.t.slice(2).replace(/-/g, '.') : '')) + '</td><td>' + U.esc(Curriculum.get(x.key).u.join(', ')) + '</td><td>' + (rp ? U.esc(U.shortDate(rp.at)) : '-') + '</td></tr>';
         }).join('') + '</tbody></table></div></div>' : '') +
-      testTable(s.id) +
+      testTable(s.id) + ItemLab.teacher(r) +
       '<div class="bd-sec"><h4>교재별 변화</h4><div class="table-wrap"><table class="tbl" style="min-width:auto"><thead><tr><th>영역</th>' +
         cols.map(function (c) { return '<th>' + U.esc(c.i.name) + '<br><small>' + c.b.rows.length + '회차</small></th>'; }).join('') + '<th>학원 평균</th></tr></thead><tbody>' +
         AREAS.map(function (k) {
@@ -467,6 +482,6 @@ var Growth = (function () {
   }
 
   return { books: books, analyze: analyze, diagnose: diagnose, build: build, html: html, renderPublic: renderPublic, linkFor: linkFor,
-    archive: archive, journey: journey, pastList: pastList, target: target, TFOCUS: TFOCUS,
+    archive: archive, journey: journey, pastList: pastList, target: target, TFOCUS: TFOCUS, usedQuotes: usedQuotes,
     open: open, button: button, ready: ready, readyList: readyList, tab: tab };
 })();
