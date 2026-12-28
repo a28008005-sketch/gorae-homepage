@@ -46,7 +46,7 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
 
   r = await B('진행이');
   ok('배운 내용 · 다음 교재 내용', r.learn.u.length === 4 && /감정 표현/.test(r.learn.u.join()) && r.next.b === '520 vol.2' && /물건값/.test(r.next.u.join()));
-  ok('초등 3년 과정에서의 위치', r.place.n === 13 && r.place.total === 36 && r.place.year === 2, JSON.stringify(r.place));
+  ok('36권 중 위치', r.place.n === 13 && r.place.total === 36, JSON.stringify(r.place));
   r = await B('성장이'); ok('지금까지 공부한 교재 누적', r.road.length === 2 && r.sen === 96, JSON.stringify([r.road, r.sen]));
   const cur = await p.evaluate(() => [Curriculum.ORDER.length, Curriculum.ORDER.reduce((a, k) => a + Curriculum.sentences(k), 0), Curriculum.ORDER.every(k => Curriculum.get(k).u.length === 4 && WT.bookInfo(k))]);
   ok('교재 36권 · 문장 1,680개', cur.join() === '36,1680,true', cur.join());
@@ -73,6 +73,9 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   await q.goto(url); await q.waitForTimeout(700);
   ok('학부모 화면: 메뉴 없이 분석표만', await q.isVisible('.gr') && !(await q.isVisible('.sidebar')) && (await q.textContent('.gr-note')).includes('<b>커졌어요</b>'));
   ok('휴대폰 가로 넘침 없음', await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const road = await q.locator('.gr-map tbody tr').allTextContents();
+  ok('레벨 로드맵 8단계 · 지금 위치 한 곳', road.length === 8 && road.filter(x => /지금 여기/.test(x)).length === 1 && /^520지금 여기.*초등 완성/.test(road[2]) && await q.locator('.gr-sq i.now').count() === 1, road.join(' | '));
+  ok('휴대폰에서 로드맵 표가 칸을 안 넘음', await q.evaluate(() => { const a = document.querySelector('.gr-map').getBoundingClientRect(), b = document.querySelector('.gr-road').getBoundingClientRect(); return a.right <= b.right - 8; }));
   if (SHOT) await q.screenshot({ path: SHOT + '/gr-phone.png', fullPage: true });
   await q.pdf({ path: '/tmp/gr.pdf', format: 'A4', margin: { top: '10mm', bottom: '10mm', left: '10mm', right: '10mm' } });
   await p.keyboard.press('Escape');

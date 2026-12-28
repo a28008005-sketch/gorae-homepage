@@ -1,7 +1,14 @@
 /* ===== 본사 교재 36권 학습 내용 (2026-12-29 추가) =====
  * 센텐스뱅크 1,680문장과 파닉스카드(dailytest/cards)의 권 · 유닛별 실제 내용을 학부모님이 읽기 쉽게 요약한 것입니다.
  * u: 유닛 1~4 주제 · x: 그 교재에 실제로 나오는 문장(파닉스는 단어) · s: 패턴 문장 수
- * 초등 3년 과정 = 파닉스 6권 + 240 · 520 · 860 · 1240 · 1680 각 6권 = 36권 (한 권 21회차, 약 한 달) */
+ * 여섯 레벨 × 6권 = 36권. 한 권이 21회차(약 한 달)라 36권이면 약 3년이고, 끝나면 중3 문법까지 배웁니다.
+ *
+ * ROAD: 학교 교과 구분은 본사 교재 소개(englishwhale.com/bbsnew/introduction_text.php)의 표를 따릅니다.
+ *   파닉스 · 240 · 520 초등영어 완성 / 860 중1 문법 / 1240 중2 문법 / 1680 · 슈퍼노바 중3 문법  (W-MATRIX 는 그 표에 없습니다)
+ * us: 레벨에서 배우는 문법 · 파닉스 항목이 미국 공통 교육과정(CCSS) 어느 학년에 나오는지 견준 참고값입니다. 읽기 수준이 아닙니다.
+ *   파닉스  RF.K.3 · RF.1.3(이중자음 · 장모음)        240  L.K.1(의문사 · 복수 · 전치사) · L.1.1(this/that · 소유)
+ *   520   L.1.1(현재 · 과거 · 미래) · L.2.1(불규칙 복수)  860  L.1.1(대명사 · 소유 · 전치사) · L.2.1(불규칙 복수)
+ *   1240  L.2.1(불규칙 과거 · 형용사/부사) · L.4.1(진행 · 조동사)   1680  L.3.1(비교급 · 접속사) ~ L.5.1(완료) */
 var Curriculum = (function () {
   var PER = { 1: 40, 2: 48, 3: 56, 4: 64, 5: 72 };   // 권마다 배우는 패턴 문장 수 (240 · 288 · 336 · 384 · 432)
   var BOOKS = {
@@ -42,13 +49,21 @@ var Curriculum = (function () {
     'WE-L5V5': { u: ['동명사', 'to부정사로 하고 싶은 일 말하기', 'to부정사로 꾸며 말하기', 'to부정사로 목적 말하기'], x: ['She enjoys reading fairy tales.', 'I got up early to see the sunrise.'] },
     'WE-L5V6': { u: ['현재완료로 경험 말하기', '현재완료로 완료와 계속 말하기', '가 본 곳 묻고 답하기', '수동태'], x: ['I have already read the book.', 'Portuguese is spoken in Brazil.'] }
   };
+  var ROAD = [
+    { name: '파닉스', from: 1, kr: '초등', us: 'K~1학년' },
+    { name: '240', from: 7, kr: '초등', us: 'K~1학년' },
+    { name: '520', from: 13, kr: '초등 완성', us: '1~2학년' },
+    { name: '860', from: 19, kr: '중1 문법', us: '1~2학년' },
+    { name: '1240', from: 25, kr: '중2 문법', us: '2~4학년' },
+    { name: '1680', from: 31, kr: '중3 문법', us: '3~5학년' }
+  ];
+  var AFTER = [{ name: 'W-MATRIX', vols: '1.1 ~ 1.5', kr: '중등 심화' }, { name: '슈퍼노바', vols: '1 ~ 4권', kr: '중3 심화' }];
   var ORDER = Object.keys(BOOKS), TOTAL = ORDER.length;
 
   function get(key) { return BOOKS[key] || null; }
   function indexOf(key) { return ORDER.indexOf(key) + 1; }                     // 1~36, 없으면 0
   function next(key) { var i = ORDER.indexOf(key); return i >= 0 ? ORDER[i + 1] || '' : ''; }
   function sentences(key) { var m = /^WE-L(\d)V/.exec(key || ''); return m ? PER[+m[1]] || 0 : 0; }
-  /** 초등 3년 과정에서의 위치 */
-  function place(key) { var n = indexOf(key); return n ? { n: n, total: TOTAL, year: Math.ceil(n / 12) } : null; }
-  return { ORDER: ORDER, TOTAL: TOTAL, get: get, indexOf: indexOf, next: next, sentences: sentences, place: place };
+  function place(key) { var n = indexOf(key); return n ? { n: n, total: TOTAL } : null; }
+  return { ROAD: ROAD, AFTER: AFTER, ORDER: ORDER, TOTAL: TOTAL, get: get, indexOf: indexOf, next: next, sentences: sentences, place: place };
 })();

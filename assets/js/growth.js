@@ -264,16 +264,22 @@ var Growth = (function () {
       n: d.x.took, note: String(note || '').trim(), issuedAt: U.ymd() };
   }
 
-  /** 초등 3년 → 중등 3년 로드맵. 지금 교재와 우리 학원에서 공부한 교재를 칠합니다 */
+  /** 레벨 로드맵 — 여섯 레벨 36권과 그다음 과정을 한 줄기로. 지금 교재와 우리 학원에서 공부한 교재를 칠합니다 */
   function roadHtml(p) {
-    var been = {}, i, cells = '', yr = ['1년차', '2년차', '3년차'], lv = ['파닉스', '240', '520', '860', '1240', '1680'];
+    var been = {}, n = +p.place.n, e = U.esc;
     (p.road || []).forEach(function (x) { been[x[0]] = 1; });
-    for (i = 1; i <= p.place.total; i++) cells += (i % 6 === 1 ? '<div class="gr-lv' + (Math.ceil(i / 6) === Math.ceil(p.place.n / 6) ? ' now' : '') + '"><div class="gr-sq">' : '') +
-      '<i class="' + (i === p.place.n ? 'now' : been[i] ? 'on' : '') + '"></i>' + (i % 6 === 0 ? '</div><span>' + lv[i / 6 - 1] + '</span></div>' : '');
+    var rows = Curriculum.ROAD.map(function (l) {
+      var here = n >= l.from && n < l.from + 6, sq = '';
+      for (var i = l.from; i < l.from + 6; i++) sq += '<i class="' + (i === n ? 'now' : been[i] ? 'on' : '') + '"></i>';
+      return '<tr' + (here ? ' class="here"' : '') + '><th scope="row">' + l.name + (here ? '<em>지금 여기</em>' : '') + '</th><td><div class="gr-sq">' + sq + '</div></td><td>' + l.kr + '</td><td>' + l.us + '</td></tr>';
+    }).join('') + Curriculum.AFTER.map(function (l) {
+      return '<tr class="after"><th scope="row">' + l.name + '</th><td>' + l.vols + '</td><td>' + l.kr + '</td><td>–</td></tr>';
+    }).join('');
     return '<section class="gr-road"><h2>지금 우리 아이의 위치</h2>' +
-      '<p class="gr-pos">초등 3년 과정 36권 가운데 <b>' + (+p.place.n) + '번째 교재</b>, ' + yr[p.place.year - 1] + ' 과정입니다.</p>' +
-      '<div class="gr-map" role="img" aria-label="36권 중 ' + (+p.place.n) + '번째">' + cells + '</div>' +
-      '<div class="gr-steps"><span class="now">초등 3년<small>파닉스 ~ 1680</small></span><span>중등 3년<small>W-MATRIX · 슈퍼노바</small></span><span>고등 · 수능</span></div></section>';
+      '<p class="gr-pos">전체 36권 가운데 <b>' + n + '번째 교재, ' + e(p.book) + '</b>입니다.</p>' +
+      '<table class="gr-map"><thead><tr><th>레벨</th><th>교재 6권</th><th>학교 영어</th><th>미국 교과</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="gr-goal">한 달에 한 권씩 약 3년이면 36권을 마치고, <b>중학교 3학년 문법</b>까지 배웁니다.</p>' +
+      '<p class="gr-src">학교 영어는 고래영어 본사 교재 구분입니다. 미국 교과는 문법 항목을 미국 공통 교육과정(CCSS)과 견준 참고 기준으로, 읽기 수준을 뜻하지 않습니다.</p></section>';
   }
   function learnHtml(title, L, lead) {
     var e = U.esc;
@@ -300,7 +306,7 @@ var Growth = (function () {
         return '<div class="gr-fl' + (f.up ? ' up' : '') + '"><b>' + e(f.t) + '</b><em>' + (f.up ? '좋아졌어요' : '계속 챙기는 중') + '</em><p>' + e(f.d) + '</p></div>'; }).join('') + '</section>' : '') +
       '<section><h2>' + (p.stretch ? '다음 교재에서 더 높일 부분' : '다음 교재에서 함께 키울 부분') + '</h2>' + p.focus.map(function (f) {
         return '<div class="gr-fc"><b>' + e(f.t) + '</b><p>' + e(f.d) + '</p><dl><dt>학원에서</dt><dd>' + e(f.a) + '</dd><dt>가정에서</dt><dd>' + e(f.h) + '</dd></dl></div>'; }).join('') + '</section>' +
-      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">초등 3년 과정의 마지막 교재입니다. 이제 중등 3년 과정으로 이어집니다.</p></section>' : '') +
+      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">36권의 마지막 교재입니다. 이제 W-MATRIX와 슈퍼노바로 이어집니다.</p></section>' : '') +
       (p.road && p.road.length > 1 ? '<section><h2>고래영어와 함께 쌓아 온 기록</h2><p class="gr-lead">지금까지 교재 ' + p.road.length + '권' + (p.sen ? ', 패턴 문장 ' + (+p.sen) + '개' : '') + '를 공부했습니다.</p>' +
         '<div class="gr-been">' + p.road.map(function (x) { return '<span' + (p.place && x[0] === p.place.n ? ' class="now"' : '') + '>' + e(x[1]) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.note ? '<section><h2>선생님 한마디</h2><p class="gr-note">' + e(p.note) + '</p></section>' : '') +
@@ -378,7 +384,7 @@ var Growth = (function () {
     var cols = list.map(function (b) { return { b: b, a: analyze(b).a, i: WT.bookInfo(b.key) || { name: b.key } }; });
     var cur = cols[cols.length - 1], cd = diagnose(s.id, cur.b.key);
     var pl = Curriculum.place(cur.b.key), jr = journey(r);
-    return (pl ? '<div class="bd-sec"><h4>누적 학습 이력 · 초등 3년 과정 ' + pl.n + '/' + pl.total + '권째 (' + pl.year + '년차)</h4><div class="table-wrap" style="max-height:230px;overflow:auto"><table class="tbl" style="min-width:auto"><thead><tr><th>교재</th><th>기간</th><th>배운 내용</th><th>분석표</th></tr></thead><tbody>' +
+    return (pl ? '<div class="bd-sec"><h4>누적 학습 이력 · 전체 ' + pl.total + '권 중 ' + pl.n + '번째</h4><div class="table-wrap" style="max-height:230px;overflow:auto"><table class="tbl" style="min-width:auto"><thead><tr><th>교재</th><th>기간</th><th>배운 내용</th><th>분석표</th></tr></thead><tbody>' +
         jr.slice().reverse().map(function (x) {
           var rp = (r.reports || {})[x.key];
           return '<tr><td class="nm">' + U.esc((WT.bookInfo(x.key) || {}).name) + '</td><td>' + U.esc((x.f ? x.f.slice(2).replace(/-/g, '.') : '') + ' ~ ' + (x.t ? x.t.slice(2).replace(/-/g, '.') : '')) + '</td><td>' + U.esc(Curriculum.get(x.key).u.join(', ')) + '</td><td>' + (rp ? U.esc(U.shortDate(rp.at)) : '-') + '</td></tr>';
