@@ -233,6 +233,15 @@ Views.board = (function () {
       }).join('') + '</div>';
   }
 
+  /** 교재를 끝내고 아직 분석표를 안 만든 학생 — 이름을 누르면 바로 만들어집니다 */
+  function growthHtml() {
+    var list = Growth.readyList();
+    if (!list.length) return '';
+    return '<div class="bd-orders gr-ready"><h2>' + Icon.svg('stats', 15) + ' 분석표 만들 학생</h2>' + list.map(function (s) {
+      return '<button class="btn sm" data-act="growth" data-sid="' + s.id + '"><b>' + esc(s.name) + '</b> ' + esc((WT.bookInfo(Growth.ready(s.id).key) || {}).name) + '</button>';
+    }).join('') + '</div>';
+  }
+
   function toolsHtml() {
     var cs = Store.classes();
     var curWeek = mondayOf(new Date());
@@ -285,6 +294,7 @@ Views.board = (function () {
       '<div class="row"><span class="muted">' + st.reached + '/' + WT.TOTAL + '회차 · ' + nx + '</span>' +
         (st.ai != null ? '<span class="bd-ai ' + aiClass({ kind: 'L', ai: 1, aiPct: st.ai }) + '" title="웨일튜터 AI 테스트 평균 (' + st.aiN + '회)">AI ' + st.ai + '%</span>' : '') + '</div>' +
       (c.next ? '<div class="row"><span class="next">다음 교재 ' + esc(c.next) + '</span></div>' : '') +
+      Growth.button(s.id) +
       '</div>';
   }
 
@@ -394,7 +404,7 @@ Views.board = (function () {
     viewEl = el;
     var list = visible();
     var all = roster();
-    el.innerHTML = '<div class="stack bd">' + statsHtml(all) + ordersHtml() + toolsHtml() +
+    el.innerHTML = '<div class="stack bd">' + statsHtml(all) + ordersHtml() + growthHtml() + toolsHtml() +
       (mode === 'wt' ? heatHtml(list) : tableHtml(list) + legendHtml()) +
       (all.length ? '<p class="bd-count">등록생 ' + all.length + '명 · 학생 명부 기준</p>' : '') + '</div>';
     bind(el);
@@ -445,6 +455,7 @@ Views.board = (function () {
       case 'unit': mutate(sid, function (r) { r.current.done = Math.max(0, Math.min(r.current.total, r.current.done + n)); }); break;
       case 'mode': mode = k; render(viewEl); break;
       case 'hmsort': hmSort = k; render(viewEl); break;
+      case 'growth': Growth.open(sid, k || '', function () { if (viewEl && document.body.contains(viewEl)) render(viewEl); }); break;
       case 'wtimport': openImport(); break;
       case 'wtnow': wtRefreshNow(); break;
       case 'ses': mutate(sid, function (r) {
@@ -673,9 +684,9 @@ Views.board = (function () {
     var s = Store.student(modal.sid);
     if (!box || !s) return;
     var r = rec(modal.sid);
-    var tabs = [['info', '웨일 프로그램']].concat(leveled(r) ? [['level', '레벨 21회차']] : [])
+    var tabs = [['info', '웨일 프로그램']].concat(leveled(r) ? [['level', '레벨 21회차']] : []).concat(r.wt ? [['growth', '성장 분석']] : [])
       .concat([['book', '본사 교재'], ['mat', '보유 교재'], ['hw', '개인 숙제']]);
-    var body = { info: tabInfo, level: tabLevel, book: tabBook, mat: tabMat, hw: tabHw }[modal.tab](s, r);
+    var body = { info: tabInfo, level: tabLevel, growth: Growth.tab, book: tabBook, mat: tabMat, hw: tabHw }[modal.tab](s, r);
     var mb = modal.wrap.querySelector('.modal-b'), top = mb ? mb.scrollTop : 0;
     box.innerHTML = '<p class="bd-msub">' + esc(className(s) || s.grade || '반 미지정') + ' · ' + weekLabel(week) + ' 주 기록</p>' +
       '<div class="seg bd-tabs">' + tabs.map(function (t) {

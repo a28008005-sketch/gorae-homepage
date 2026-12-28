@@ -302,6 +302,7 @@ Views.share = (function () {
         '</div></div></div>';
       return;
     }
+    if (rep.kind === 'growth') { Growth.renderPublic(el, rep); return; }   // 교재별 성장 분석표
     document.title = rep.student.name + (rep.kind === 'reading' ? ' 독서 리포트 · ' : ' 학습 리포트 · ') + rep.academy.name;
     el.innerHTML = '<div class="share-view">' + reportHtml(rep) +
       '<div class="row end no-print" style="margin-top:16px">' +

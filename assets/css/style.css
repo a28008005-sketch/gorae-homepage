@@ -1184,3 +1184,43 @@ details.help p{margin:8px 0 0;line-height:1.6}
 }
 @media print{ .subtabs{display:none !important} }
 body[data-role=assistant] .dash-cls [data-teach]{display:none}
+
+/* ===== 교재별 성장 분석표 (2026-12-29) ===== */
+.gr-btn{align-self:flex-start}
+.gr-ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.8}
+.gr{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;color:#1c2b38;word-break:keep-all}
+.gr-hd{background:#003C70;color:#fff;padding:28px 26px 24px;border-bottom:5px solid #f2b705;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.gr-ac{font-size:13px;color:#c5d6e6}
+.gr-hd h1{margin:8px 0 10px;font-size:25px;line-height:1.35;letter-spacing:-.5px}
+.gr-hd p{margin:0;font-size:13px;color:#c5d6e6}
+.gr-bd{padding:24px 26px 22px}
+.gr-head{margin:0;font-size:19px;font-weight:700;line-height:1.5;color:#003C70}
+.gr section{margin-top:26px}
+.gr h2{margin:0 0 10px;font-size:16px}
+.gr p{line-height:1.7}
+.gr-good{padding:12px 0;border-bottom:1px solid #e8edf1}
+.gr-good:last-child{border-bottom:0}
+.gr-good b,.gr-fc>b{font-size:15.5px}
+.gr-good p,.gr-fc>p,.gr-fl p{margin:4px 0 0;font-size:14.5px;color:#3f5263}
+.gr-up{display:flex;flex-wrap:wrap;gap:8px}
+.gr-up span{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:9px;background:#e6f2ec;color:#22684a;font-size:14.5px;font-weight:700}
+.gr-fl{padding:10px 0}
+.gr-fl b{font-size:15px}
+.gr-fl em{font-style:normal;margin-left:8px;font-size:13px;font-weight:700;color:#8a6226}
+.gr-fl.up em{color:#22684a}
+.gr-fc{padding:16px 18px;border-radius:12px;background:#fdf6df;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.gr-fc dl{display:grid;grid-template-columns:66px 1fr;gap:6px 10px;margin:12px 0 0;font-size:14.5px;line-height:1.65}
+.gr-fc dt{font-weight:700;color:#003C70}
+.gr-fc dd{margin:0}
+.gr-note{margin:0;font-size:15px;white-space:pre-wrap}
+.gr footer{margin-top:28px;padding-top:14px;border-top:1px solid #e8edf1;font-size:12.5px;line-height:1.7;color:#6b7b8a}
+@media print{
+  .gr{border:0}.gr section,.gr-fc,.gr-good{break-inside:avoid}
+  .gr-hd{padding:18px 22px 16px}.gr-hd h1{font-size:21px}.gr-bd{padding:16px 22px}.gr section{margin-top:16px}.gr-good{padding:7px 0}.gr-fc{padding:11px 14px}
+  .share-view{padding:0;max-width:none}
+  body.gr-printing #app-shell,body.gr-printing .toast-root,body.gr-printing .modal-h,body.gr-printing .modal-f,body.gr-printing .modal-b>:not(#gr-prev){display:none !important}
+  body.gr-printing .modal-wrap{position:static;display:block;padding:0}
+  body.gr-printing .modal,body.gr-printing .modal-b{max-width:none;max-height:none;overflow:visible;box-shadow:none;padding:0}
+}
+.bd-orders.gr-ready{border-left-color:var(--blue)}
+.bd-orders.gr-ready h2{color:var(--blue)}

@@ -71,6 +71,7 @@ Views.dashboard = (function () {
       add(Store.counsels({ pending: true }).filter(function (c) { var s = Store.student(c.studentId); return c.followUpDate <= today && s && Shell.mine(s); }).length,
         '상담 확인', '건', '#/grades?tab=counsel', true);
       add(Brief.careList().length, '챙길 학생', '명', 'today:care-card');
+      add(Growth.readyList().length, '분석표 만들기', '명', '#/board');
       add(Views.board.orderCount(), '교재 주문', '명', '#/board');
       add(Store.tasks().filter(function (t) { return !t.done && t.due && t.due <= today; }).length, '기한 된 메모', '건', 'plan:task-card', true);
     }
