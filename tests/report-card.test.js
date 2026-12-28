@@ -37,7 +37,7 @@ const ok = (n, c, d) => { if (!c) bad++; console.log(c ? '  ✓ ' : '  ✗ 실�
   ok('같은 시험은 고쳐도 한 건', await p.evaluate(() => Store.grades({ q: '김하나' }).filter(x => x.rc).length) === 1);
   await row('김하나').locator('[data-card]').click(); await p.waitForSelector('.rc');
   let t = await p.innerText('.rc');
-  ok('카드: 돋보인 영역 · 챙길 부분 · 배운 내용 · 지난 먼슬리 · 위치', /돋보인 영역/.test(t) && /문장의 규칙 다지기/.test(t) && /배운 내용/.test(t) && /지금까지의 먼슬리/.test(t) && /36권 중 13번째/.test(t));
+  ok('카드: 돋보인 영역 · 챙길 부분 · 배운 내용 · 지난 먼슬리 · 위치', /돋보인 영역/.test(t) && /문장의 규칙 다지기/.test(t) && /배운 내용/.test(t) && /지금까지의 먼슬리/.test(t) && /베이직 과정 36권 중 13번째/.test(t) && /W-MATRIX[\s\S]*슈퍼노바/.test(t) && !/전체 과정 36권/.test(t));
   ok('태도 반영을 카드에 밝힘', /시험 50%와 수업 태도 50%/.test(t));
     await p.fill('#rc-note', '발표할 때 목소리가 정말 커졌어요. '.repeat(9)); await p.locator('#rc-note').blur();   // 긴 글도 한 장에
   await p.evaluate(() => document.body.classList.add('gr-printing'));

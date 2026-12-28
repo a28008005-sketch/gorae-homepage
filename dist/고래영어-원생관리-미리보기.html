@@ -1305,9 +1305,12 @@ body[data-role=assistant] .dash-cls [data-teach]{display:none}
 .rc-learn ul{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}.rc-learn li{font-size:13px;padding:4px 10px;border-radius:7px;background:#eef3f7}
 .rc-cols{display:flex;gap:10px;align-items:flex-end}.rc-cols>div{flex:1;max-width:110px;text-align:center;font-size:12px;color:#4a5b6b}
 .rc-cols b{font-size:14px;color:#29425a}.rc-cols i{display:block;margin:3px auto 5px;width:34px;border-radius:6px 6px 0 0;background:#a9cbe4}.rc-cols .on i{background:#003C70}.rc-cols .on span{font-weight:700;color:#003C70}.rc-cols span{display:block}
-.rc-road div{height:12px;border-radius:6px;background:#e4edf5;overflow:hidden}.rc-road i{display:block;height:100%;background:#f2b705;border-radius:6px}
+.rc-path{display:grid;grid-template-columns:3fr 1fr 1fr;gap:6px}.rc-path u{display:block;height:12px;border-radius:6px;background:#e4edf5;overflow:hidden}.rc-path i{display:block;height:100%;background:#f2b705;border-radius:6px}.rc-path span{display:block;margin-top:4px;font-size:12.5px;color:#4a5b6b;white-space:nowrap}.rc-path .on{font-weight:700;color:#003C70}
+.rc-total small{display:block;margin-top:10px;font-size:13px;color:#c9dbea}
+.gr-map .stage th{padding:10px 4px 4px;font-size:12.5px;font-weight:700;color:#003C70;text-align:left}
 .rc-note{padding-top:14px;border-top:2px solid #003C70}.rc-body .rc-sign{text-align:right;font-weight:700;margin-top:4px}
 .rc footer{padding:8px 28px 18px;font-size:12px;color:#4a5b6b}
+@media(min-width:761px) and (max-width:1200px){.rc-row{grid-template-columns:172px 1fr auto;gap:12px;padding:12px}.rc-who{grid-template-columns:52px 1fr;gap:6px}.rc-who select{padding-left:8px;font-size:12.5px}.rc-in{gap:7px;flex-wrap:nowrap}.rc-in input{width:34px}.rc-in .at{padding-left:7px}.rc-in .at input{width:42px}.rc-act{min-width:0;gap:6px}}
 @media(max-width:760px){.rc-row{grid-template-columns:1fr;gap:10px}.rc-act{justify-content:flex-start}}
 @media(max-width:560px){.rc header,.rc-hero{padding-left:18px;padding-right:18px}.rc-body{padding:18px 18px 4px}.rc footer{padding:8px 18px 16px}.rc-area{grid-template-columns:1fr;gap:10px}.rc-radar{max-width:250px;margin:0 auto}.rc-two{grid-template-columns:1fr}.rc-two>:only-child{grid-column:auto}.rc-hero h1{font-size:27px}.rc-total b{font-size:52px}.rc-brand span{display:none}}
 @page rc{size:A4;margin:9mm}
@@ -6197,6 +6200,7 @@ var WT = (function () {
 /* ===== 본사 교재 36권 학습 내용 (2026-12-29 추가) =====
  * 센텐스뱅크 1,680문장과 파닉스카드(dailytest/cards)의 권 · 유닛별 실제 내용을 학부모님이 읽기 쉽게 요약한 것입니다.
  * u: 유닛 1~4 주제 · x: 그 교재에 실제로 나오는 문장(파닉스는 단어) · s: 패턴 문장 수
+ * 고래영어 전체 과정 = 베이직 과정(36권) → W-MATRIX → 슈퍼노바. 36권은 전체가 아니라 베이직 과정입니다.
  * 여섯 레벨 × 6권 = 36권. 한 권이 21회차(약 한 달)라 36권이면 약 3년이고, 끝나면 중3 문법까지 배웁니다.
  *
  * 본사 자료를 그대로 옮긴 것 (2026-12-29 확인)
@@ -6573,21 +6577,21 @@ var Growth = (function () {
       n: d.x.took, mt: !!d.test, note: String(note || '').trim(), issuedAt: U.ymd() };
   }
 
-  /** 레벨 로드맵 — 여섯 레벨 36권과 그다음 과정을 한 줄기로. 지금 교재와 우리 학원에서 공부한 교재를 칠합니다 */
+  /** 레벨 로드맵 — 베이직 과정(여섯 레벨 36권) → W-MATRIX → 슈퍼노바. 지금 교재와 우리 학원에서 공부한 교재를 칠합니다 */
   function roadHtml(p) {
     var been = {}, n = +p.place.n, e = U.esc, now = Curriculum.ROAD[Math.ceil(n / 6) - 1];
     (p.road || []).forEach(function (x) { been[x[0]] = 1; });
-    var rows = Curriculum.ROAD.map(function (l) {
+    var rows = '<tr class="stage"><th colspan="4">베이직 과정 36권</th></tr>' + Curriculum.ROAD.map(function (l) {
       var here = n >= l.from && n < l.from + 6, sq = '';
       for (var i = l.from; i < l.from + 6; i++) sq += '<i class="' + (i === n ? 'now' : been[i] ? 'on' : '') + '"></i>';
       return '<tr' + (here ? ' class="here"' : '') + '><th scope="row">' + l.name + (here ? '<em>지금 여기</em>' : '') + '</th><td><div class="gr-sq">' + sq + '</div></td><td>' + l.kr + '</td><td>' + l.us + '</td></tr>';
-    }).join('') + Curriculum.AFTER.map(function (l) {
+    }).join('') + '<tr class="stage"><th colspan="4">베이직 과정 다음</th></tr>' + Curriculum.AFTER.map(function (l) {
       return '<tr class="after"><th scope="row">' + l.name + '</th><td>' + l.vols + '</td><td>' + l.kr + '</td><td>' + l.us + '</td></tr>';
     }).join('');
     return '<section class="gr-road"><h2>지금 우리 아이의 위치</h2>' +
-      '<p class="gr-pos">전체 36권 가운데 <b>' + n + '번째 교재, ' + e(p.book) + '</b>입니다. 미국 학년으로는 ' + now.us + ', Lexile ' + now.lex + ' 수준의 교재입니다.</p>' +
-      '<table class="gr-map"><thead><tr><th>레벨</th><th>교재 6권</th><th>학교 영어</th><th>미국 학년</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p class="gr-goal">한 달에 한 권씩 약 3년이면 36권을 마치고, <b>중학교 3학년 문법</b>까지 배웁니다.</p>' +
+      '<p class="gr-pos">베이직 과정 36권 가운데 <b>' + n + '번째 교재, ' + e(p.book) + '</b>입니다. 미국 학년으로는 ' + now.us + ', Lexile ' + now.lex + ' 수준의 교재입니다.</p>' +
+      '<table class="gr-map"><thead><tr><th>레벨</th><th>교재</th><th>학교 영어</th><th>미국 학년</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="gr-goal">한 달에 한 권씩 약 3년이면 베이직 과정 36권을 마치며 <b>중학교 3학년 문법</b>까지 배우고, W-MATRIX와 슈퍼노바로 이어집니다.</p>' +
       '<p class="gr-src">고래영어 본사 교재 소개와 커리큘럼 가이드(2024) 기준입니다. Lexile은 미국에서 쓰는 영어 읽기 지수입니다.</p></section>';
   }
   function learnHtml(title, L, lead) {
@@ -6615,7 +6619,7 @@ var Growth = (function () {
         return '<div class="gr-fl' + (f.up ? ' up' : '') + '"><b>' + e(f.t) + '</b><em>' + (f.up ? '좋아졌어요' : '계속 챙기는 중') + '</em><p>' + e(f.d) + '</p></div>'; }).join('') + '</section>' : '') +
       '<section><h2>' + (p.stretch ? '다음 교재에서 더 높일 부분' : '다음 교재에서 함께 키울 부분') + '</h2>' + p.focus.map(function (f) {
         return '<div class="gr-fc"><b>' + e(f.t) + '</b><p>' + e(f.d) + '</p><dl><dt>학원에서</dt><dd>' + e(f.a) + '</dd><dt>가정에서</dt><dd>' + e(f.h) + '</dd></dl></div>'; }).join('') + '</section>' +
-      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">36권의 마지막 교재입니다. 이제 W-MATRIX와 슈퍼노바로 이어집니다.</p></section>' : '') +
+      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">베이직 과정의 마지막 교재입니다. 다음은 W-MATRIX, 그다음은 슈퍼노바입니다.</p></section>' : '') +
       (p.road && p.road.length > 1 ? '<section><h2>고래영어와 함께 쌓아 온 기록</h2><p class="gr-lead">지금까지 교재 ' + p.road.length + '권' + (p.sen ? ', 패턴 문장 ' + (+p.sen) + '개' : '') + '를 공부했습니다.</p>' +
         '<div class="gr-been">' + p.road.map(function (x) { return '<span' + (p.place && x[0] === p.place.n ? ' class="now"' : '') + '>' + e(x[1]) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.note ? '<section><h2>선생님 한마디</h2><p class="gr-note">' + e(p.note) + '</p></section>' : '') +
@@ -6707,7 +6711,7 @@ var Growth = (function () {
     var cols = list.map(function (b) { return { b: b, a: analyze(b).a, i: WT.bookInfo(b.key) || { name: b.key } }; });
     var cur = cols[cols.length - 1], cd = diagnose(s.id, cur.b.key);
     var pl = Curriculum.place(cur.b.key), jr = journey(r);
-    return (pl ? '<div class="bd-sec"><h4>누적 학습 이력 · 전체 ' + pl.total + '권 중 ' + pl.n + '번째</h4><div class="table-wrap" style="max-height:230px;overflow:auto"><table class="tbl" style="min-width:auto"><thead><tr><th>교재</th><th>기간</th><th>배운 내용</th><th>분석표</th></tr></thead><tbody>' +
+    return (pl ? '<div class="bd-sec"><h4>누적 학습 이력 · 베이직 ' + pl.total + '권 중 ' + pl.n + '번째</h4><div class="table-wrap" style="max-height:230px;overflow:auto"><table class="tbl" style="min-width:auto"><thead><tr><th>교재</th><th>기간</th><th>배운 내용</th><th>분석표</th></tr></thead><tbody>' +
         jr.slice().reverse().map(function (x) {
           var rp = (r.reports || {})[x.key];
           return '<tr><td class="nm">' + U.esc((WT.bookInfo(x.key) || {}).name) + '</td><td>' + U.esc((x.f ? x.f.slice(2).replace(/-/g, '.') : '') + ' ~ ' + (x.t ? x.t.slice(2).replace(/-/g, '.') : '')) + '</td><td>' + U.esc(Curriculum.get(x.key).u.join(', ')) + '</td><td>' + (rp ? U.esc(U.shortDate(rp.at)) : '-') + '</td></tr>';
@@ -6841,11 +6845,12 @@ var ReportCard = (function () {
       m: g.rc.m, book: book, at: g.rc.at === '' || g.rc.at == null ? 0 : 1,
       // 점수를 숨긴 카드에는 숫자를 아예 싣지 않습니다 (별 개수만)
       areas: g.areas.map(function (x) { return hide ? [x[0], star(x[1]), null] : [x[0], x[1], x[3]]; }),
+      sum: hide ? '' : g.areas.reduce(function (a, x) { return a + x[1]; }, 0) + ' / ' + g.areas.length * 100,
       total: hide ? null : total, over: !hide && nat != null && total > nat ? total - nat : 0,
       up: up.slice(0, 3), all: up.length === g.areas.length && nat != null,
       focus: f ? { t: f[0], a: f[2], h: f[3] } : null,
       hist: hide || hist.length < 2 ? null : hist,
-      learn: cu ? { t: cu.t, u: cu.u, x: cu.x } : null, next: nx ? { b: examName(nk), t: nx.t } : null, n: n || 0,
+      learn: cu ? { t: cu.t, u: cu.u, x: cu.x } : null, next: nx ? { b: examName(nk), t: nx.t } : null, n: n || 0, sn: /^SN/.test(key) ? +key.slice(2) : 0, last: n === 36 ? 1 : 0,
       note: g.rc.note || autoNote(s.name, book, up, low, total, before)
     };
   }
@@ -6871,6 +6876,15 @@ var ReportCard = (function () {
       return '<div' + (i === h.length - 1 ? ' class="on"' : '') + '><b>' + x[1] + '</b><i style="height:' + Math.round(x[1] * .56) + 'px"></i><span>' + e(x[0]) + '</span></div>';
     }).join('') + '</div></section>';
   }
+  /** 전체 과정은 베이직(36권) → W-MATRIX → 슈퍼노바입니다 */
+  function roadHtml(p) {
+    var n = +p.n || 0, sn = +p.sn || 0;
+    if (!n && !sn) return '';
+    return '<section class="rc-road"><h3>' + (sn ? '마지막 과정 슈퍼노바 ' + sn + '권을 마쳤어요' : '베이직 과정 36권 중 ' + n + '번째 교재를 마쳤어요') + '</h3><div class="rc-path">' +
+      '<div><u><i style="width:' + (sn ? 100 : (n / 36 * 100).toFixed(1)) + '%"></i></u><span' + (n ? ' class="on"' : '') + '>베이직 36권</span></div>' +
+      '<div><u><i style="width:' + (sn ? 100 : 0) + '%"></i></u><span>W-MATRIX</span></div>' +
+      '<div><u><i style="width:' + sn / 4 * 100 + '%"></i></u><span' + (sn ? ' class="on"' : '') + '>슈퍼노바</span></div></div></section>';
+  }
   function html(p) {
     var m = String(p.m || '').split('-'), hide = !!p.hide, a = p.areas.filter(function (x) { return KO[x[0]]; });
     var hasNat = !hide && a.every(function (x) { return x[2] != null; });
@@ -6879,7 +6893,7 @@ var ReportCard = (function () {
       '<header><div class="rc-brand"><img src="assets/img/whale-english-logo.png" alt="고래영어"><span>' + e([p.academy.name, p.academy.campus].filter(Boolean).join(' ')) + '</span></div>' +
         '<p class="rc-kind">MONTHLY REPORT CARD<b>' + e(m[0]) + '년 ' + (+m[1] || '') + '월</b></p></header>' +
       '<div class="rc-hero"><div><h1>' + e(p.student.name) + '</h1><p>' + e([p.student.school, p.student.grade].filter(Boolean).join(' ')) + '</p><strong>' + e(p.book) + '</strong></div>' +
-        (hide ? '' : '<div class="rc-total"><b>' + (+p.total) + '</b><span>점</span>' + (p.over ? '<em>전국 평균보다 +' + (+p.over) + '</em>' : '') + '</div>') + '</div>' +
+        (hide ? '' : '<div class="rc-total"><b>' + (+p.total) + '</b><span>점</span>' + (p.sum ? '<small>총점 ' + e(p.sum) + '</small>' : '') + (p.over ? '<em>전국 평균보다 +' + (+p.over) + '</em>' : '') + '</div>') + '</div>' +
       '<div class="rc-body">' +
       '<section class="rc-area">' + radar(a) + '<div class="rc-bars">' + a.map(function (x) {
           return '<div><span>' + KO[x[0]] + '<small>' + e(x[0]) + '</small></span>' + (hide
@@ -6889,10 +6903,10 @@ var ReportCard = (function () {
       '<div class="rc-two">' + (good ? '<section class="rc-good"><h3>이번에 돋보인 영역</h3><p><b>' + e(good) + '</b></p><p>' + (p.all ? '배운 내용을 고르게 자기 실력으로 만들었습니다.' : hasNat ? '전국 고래영어 학생들의 평균 이상으로 해낸 영역입니다.' : '이번 시험에서 가장 자신 있게 풀어낸 영역입니다.') + '</p></section>' : '') +
         '<section class="rc-next"><h3>' + (p.focus ? '다음에 함께 챙길 부분' : '다음 목표') + '</h3>' + (p.focus
           ? '<p><b>' + e(p.focus.t) + '</b></p><p>학원에서 ' + e(p.focus.a) + '</p><p>집에서는 ' + e(p.focus.h) + '</p>'
-          : '<p><b>' + (p.next ? e(p.next.b) + ' 도전' : '지금 실력 이어 가기') + '</b></p>' + (p.next ? '<p>' + e(p.next.t) + '</p>' : '')) + '</section></div>' +
+          : '<p><b>' + (p.next ? e(p.next.b) + ' 도전' : p.last ? 'W-MATRIX 도전' : '지금 실력 이어 가기') + '</b></p>' + (p.next ? '<p>' + e(p.next.t) + '</p>' : p.last ? '<p>베이직 과정을 모두 마쳤습니다. 다음은 W-MATRIX입니다.</p>' : '')) + '</section></div>' +
       '<div class="rc-two">' + (p.learn ? '<section class="rc-learn"><h3>이번 교재에서 배운 내용</h3><p><b>' + e(p.learn.t) + '</b></p><ul>' + p.learn.u.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul></section>' : '') +
       (p.hist ? histHtml(p.hist) : '') + '</div>' +
-      (p.n ? '<section class="rc-road"><h3>고래영어 전체 과정 36권 중 ' + (+p.n) + '번째 교재를 마쳤어요</h3><div><i style="width:' + (p.n / 36 * 100).toFixed(1) + '%"></i></div></section>' : '') +
+      roadHtml(p) +
       '<section class="rc-note"><h3>선생님 한마디</h3><p>' + e(p.note).replace(/\n/g, '<br>') + '</p>' + (p.student.teacher ? '<p class="rc-sign">' + e(p.student.teacher) + ' 선생님</p>' : '') + '</section>' +
       '</div><footer>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + e([p.academy.name, p.academy.phone].filter(Boolean).join(' · ')) + '</footer></article>';
   }

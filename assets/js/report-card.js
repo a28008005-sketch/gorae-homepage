@@ -95,11 +95,12 @@ var ReportCard = (function () {
       m: g.rc.m, book: book, at: g.rc.at === '' || g.rc.at == null ? 0 : 1,
       // 점수를 숨긴 카드에는 숫자를 아예 싣지 않습니다 (별 개수만)
       areas: g.areas.map(function (x) { return hide ? [x[0], star(x[1]), null] : [x[0], x[1], x[3]]; }),
+      sum: hide ? '' : g.areas.reduce(function (a, x) { return a + x[1]; }, 0) + ' / ' + g.areas.length * 100,
       total: hide ? null : total, over: !hide && nat != null && total > nat ? total - nat : 0,
       up: up.slice(0, 3), all: up.length === g.areas.length && nat != null,
       focus: f ? { t: f[0], a: f[2], h: f[3] } : null,
       hist: hide || hist.length < 2 ? null : hist,
-      learn: cu ? { t: cu.t, u: cu.u, x: cu.x } : null, next: nx ? { b: examName(nk), t: nx.t } : null, n: n || 0,
+      learn: cu ? { t: cu.t, u: cu.u, x: cu.x } : null, next: nx ? { b: examName(nk), t: nx.t } : null, n: n || 0, sn: /^SN/.test(key) ? +key.slice(2) : 0, last: n === 36 ? 1 : 0,
       note: g.rc.note || autoNote(s.name, book, up, low, total, before)
     };
   }
@@ -125,6 +126,15 @@ var ReportCard = (function () {
       return '<div' + (i === h.length - 1 ? ' class="on"' : '') + '><b>' + x[1] + '</b><i style="height:' + Math.round(x[1] * .56) + 'px"></i><span>' + e(x[0]) + '</span></div>';
     }).join('') + '</div></section>';
   }
+  /** 전체 과정은 베이직(36권) → W-MATRIX → 슈퍼노바입니다 */
+  function roadHtml(p) {
+    var n = +p.n || 0, sn = +p.sn || 0;
+    if (!n && !sn) return '';
+    return '<section class="rc-road"><h3>' + (sn ? '마지막 과정 슈퍼노바 ' + sn + '권을 마쳤어요' : '베이직 과정 36권 중 ' + n + '번째 교재를 마쳤어요') + '</h3><div class="rc-path">' +
+      '<div><u><i style="width:' + (sn ? 100 : (n / 36 * 100).toFixed(1)) + '%"></i></u><span' + (n ? ' class="on"' : '') + '>베이직 36권</span></div>' +
+      '<div><u><i style="width:' + (sn ? 100 : 0) + '%"></i></u><span>W-MATRIX</span></div>' +
+      '<div><u><i style="width:' + sn / 4 * 100 + '%"></i></u><span' + (sn ? ' class="on"' : '') + '>슈퍼노바</span></div></div></section>';
+  }
   function html(p) {
     var m = String(p.m || '').split('-'), hide = !!p.hide, a = p.areas.filter(function (x) { return KO[x[0]]; });
     var hasNat = !hide && a.every(function (x) { return x[2] != null; });
@@ -133,7 +143,7 @@ var ReportCard = (function () {
       '<header><div class="rc-brand"><img src="assets/img/whale-english-logo.png" alt="고래영어"><span>' + e([p.academy.name, p.academy.campus].filter(Boolean).join(' ')) + '</span></div>' +
         '<p class="rc-kind">MONTHLY REPORT CARD<b>' + e(m[0]) + '년 ' + (+m[1] || '') + '월</b></p></header>' +
       '<div class="rc-hero"><div><h1>' + e(p.student.name) + '</h1><p>' + e([p.student.school, p.student.grade].filter(Boolean).join(' ')) + '</p><strong>' + e(p.book) + '</strong></div>' +
-        (hide ? '' : '<div class="rc-total"><b>' + (+p.total) + '</b><span>점</span>' + (p.over ? '<em>전국 평균보다 +' + (+p.over) + '</em>' : '') + '</div>') + '</div>' +
+        (hide ? '' : '<div class="rc-total"><b>' + (+p.total) + '</b><span>점</span>' + (p.sum ? '<small>총점 ' + e(p.sum) + '</small>' : '') + (p.over ? '<em>전국 평균보다 +' + (+p.over) + '</em>' : '') + '</div>') + '</div>' +
       '<div class="rc-body">' +
       '<section class="rc-area">' + radar(a) + '<div class="rc-bars">' + a.map(function (x) {
           return '<div><span>' + KO[x[0]] + '<small>' + e(x[0]) + '</small></span>' + (hide
@@ -143,10 +153,10 @@ var ReportCard = (function () {
       '<div class="rc-two">' + (good ? '<section class="rc-good"><h3>이번에 돋보인 영역</h3><p><b>' + e(good) + '</b></p><p>' + (p.all ? '배운 내용을 고르게 자기 실력으로 만들었습니다.' : hasNat ? '전국 고래영어 학생들의 평균 이상으로 해낸 영역입니다.' : '이번 시험에서 가장 자신 있게 풀어낸 영역입니다.') + '</p></section>' : '') +
         '<section class="rc-next"><h3>' + (p.focus ? '다음에 함께 챙길 부분' : '다음 목표') + '</h3>' + (p.focus
           ? '<p><b>' + e(p.focus.t) + '</b></p><p>학원에서 ' + e(p.focus.a) + '</p><p>집에서는 ' + e(p.focus.h) + '</p>'
-          : '<p><b>' + (p.next ? e(p.next.b) + ' 도전' : '지금 실력 이어 가기') + '</b></p>' + (p.next ? '<p>' + e(p.next.t) + '</p>' : '')) + '</section></div>' +
+          : '<p><b>' + (p.next ? e(p.next.b) + ' 도전' : p.last ? 'W-MATRIX 도전' : '지금 실력 이어 가기') + '</b></p>' + (p.next ? '<p>' + e(p.next.t) + '</p>' : p.last ? '<p>베이직 과정을 모두 마쳤습니다. 다음은 W-MATRIX입니다.</p>' : '')) + '</section></div>' +
       '<div class="rc-two">' + (p.learn ? '<section class="rc-learn"><h3>이번 교재에서 배운 내용</h3><p><b>' + e(p.learn.t) + '</b></p><ul>' + p.learn.u.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul></section>' : '') +
       (p.hist ? histHtml(p.hist) : '') + '</div>' +
-      (p.n ? '<section class="rc-road"><h3>고래영어 전체 과정 36권 중 ' + (+p.n) + '번째 교재를 마쳤어요</h3><div><i style="width:' + (p.n / 36 * 100).toFixed(1) + '%"></i></div></section>' : '') +
+      roadHtml(p) +
       '<section class="rc-note"><h3>선생님 한마디</h3><p>' + e(p.note).replace(/\n/g, '<br>') + '</p>' + (p.student.teacher ? '<p class="rc-sign">' + e(p.student.teacher) + ' 선생님</p>' : '') + '</section>' +
       '</div><footer>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + e([p.academy.name, p.academy.phone].filter(Boolean).join(' · ')) + '</footer></article>';
   }

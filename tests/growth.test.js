@@ -89,7 +89,7 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   await q.goto(url); await q.waitForTimeout(700);
   ok('학부모 화면: 메뉴 없이 분석표만', await q.isVisible('.gr') && !(await q.isVisible('.sidebar')) && (await q.textContent('.gr-note')).includes('<b>커졌어요</b>'));
   ok('휴대폰 가로 넘침 없음', await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  const road = await q.locator('.gr-map tbody tr').allTextContents();
+  const road = await q.locator('.gr-map tbody tr:not(.stage)').allTextContents();
   ok('레벨 로드맵 8단계 · 지금 위치 한 곳', road.length === 8 && road.filter(x => /지금 여기/.test(x)).length === 1 && /^520지금 여기.*초등 완성1학년 후반/.test(road[2]) && await q.locator('.gr-sq i.now').count() === 1, road.join(' | '));
   ok('휴대폰에서 로드맵 표가 칸을 안 넘음', await q.evaluate(() => { const a = document.querySelector('.gr-map').getBoundingClientRect(), b = document.querySelector('.gr-road').getBoundingClientRect(); return a.right <= b.right - 8; }));
   if (SHOT) await q.screenshot({ path: SHOT + '/gr-phone.png', fullPage: true });
