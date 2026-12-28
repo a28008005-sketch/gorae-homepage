@@ -108,3 +108,8 @@ node tests/sw-update.test.js          # 열어 둔 탭 새로고침·새 탭·�
 
 > `classes-attitude.test.js` 의 영자신문 2건(워크시트 개수·레벨 거르기)은 2026-09-28 버전부터 실패합니다.
 > 테스트가 기대하는 개수와 목록이 어긋난 것으로, 화면 동작 문제는 아닙니다.
+
+```bash
+node tests/report-card.test.js    # 먼슬리 리포트카드 · 점수 계산 · 별 모드 · 인쇄 장수
+node tests/smart-report.test.js   # 스마트리포트 북마크 (가짜 본사 화면으로 끝까지)
+```

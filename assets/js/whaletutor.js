@@ -47,7 +47,7 @@ var WT = (function () {
   }
   function bookFromTitle(t) {
     t = String(t || '');
-    var m = /phonics\s*(\d)/i.exec(t);
+    var m = /phonics\s*(?:vol\.?\s*)?(\d)/i.exec(t);   // 'Phonics 3' · 본사 성적표의 'Phonics vol.3'
     if (m) return 'WE-L0V' + m[1];
     m = /^\s*(\d{3,4})\s*vol\.?\s*(\d)/i.exec(t);
     if (m) for (var k in LEVELS) if (LEVELS[k] === m[1]) return 'WE-L' + k + 'V' + m[2];

@@ -1262,6 +1262,13 @@ var Store = (function () {
     return narrowed.length === 1 ? narrowed[0] : null;
   }
 
+  /** 성적표의 영역별 점수 [[영역, 내 점수, 학원평균, 전국평균]] — 숫자가 아닌 값이 섞이면 버립니다 */
+  function gradeAreas(list) {
+    if (!Array.isArray(list) || !list.length || list.length > 8) return null;
+    var out = list.map(function (x) { return [String(x[0]).slice(0, 20), +x[1], +x[2], +x[3]]; });
+    return out.every(function (x) { return x.slice(1).every(function (v) { return v >= 0 && v <= 100; }); }) ? out : null;
+  }
+
   /**
    * 여러 줄을 한 번에 넣습니다.
    * @return {{added:number, updated:number, unchanged:number, unlinked:number}}
@@ -1284,14 +1291,16 @@ var Store = (function () {
         links: (r.links || []).filter(function (l) { return l && l.url; })
                  .map(function (l) { return { label: String(l.label || '링크').trim(), url: String(l.url) }; })
       };
+      var areas = gradeAreas(r.areas), score = areas ? U.num(areas.reduce(function (a, x) { return a + x[1]; }, 0)) + '/' + areas.length * 100 + '점' : '';
       var local = byKey[gradeKey(row)];
       if (local) {
         // 본사 쪽 값만 맞춥니다. 선생님이 적은 점수·메모·연결된 학생은 건드리지 않습니다.
-        var before = JSON.stringify([local.no, local.school, local.grade, local.links]);
+        var before = JSON.stringify([local.no, local.school, local.grade, local.links, local.areas, local.score]);
+        if (areas) { local.areas = areas; if (!local.score) local.score = score; }
         local.no = row.no; local.school = row.school; local.grade = row.grade;
         if (row.links.length) local.links = row.links;
         if (!local.studentId) { var m0 = matchGradeStudent(row); if (m0) local.studentId = m0.id; }
-        if (before === JSON.stringify([local.no, local.school, local.grade, local.links])) { res.unchanged++; return; }
+        if (before === JSON.stringify([local.no, local.school, local.grade, local.links, local.areas, local.score])) { res.unchanged++; return; }
         stamp(local);
         changed.push({ kind: 'grade', id: local.id });
         res.updated++;
@@ -1299,7 +1308,8 @@ var Store = (function () {
         var m = matchGradeStudent(row);
         row.id = U.uid('grd');
         row.studentId = m ? m.id : '';
-        row.score = '';
+        row.score = score;
+        if (areas) row.areas = areas;
         row.memo = '';
         row.source = source || '';
         row.importedAt = now;

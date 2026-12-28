@@ -57,9 +57,25 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   });
   ok('날짜 기록이 지워져도 교재 이력은 남음', kept.join() === '20,2', kept.join());
 
+  /* 먼슬리테스트 */
+  await p.evaluate(() => Store.importGrades([
+    { name: '잘함이', exam: '520 vol.2', registeredAt: U.ymd() + ' 10:00:00', areas: [['Listening', 100, 90, 90], ['Reading', 100, 90, 90], ['Voca', 98, 89, 92], ['Writing', 98, 89, 82], ['Grammar', 98, 89, 82]] },
+    { name: '진행이', exam: '520 vol.1', registeredAt: U.ymd() + ' 10:00:00', areas: [['Listening', 95, 90, 90], ['Reading', 92, 90, 90], ['Voca', 60, 89, 92], ['Writing', 80, 89, 82], ['Grammar', 90, 89, 82]] },
+    { name: '진행이', exam: 'Phonics vol.6', registeredAt: '2026-08-01 10:00:00', areas: [['Listening', 95, 90, 90], ['Reading', 92, 90, 90], ['Voca', 'x', 89, 92]] },
+    { name: '적음이', exam: '520 vol.2', registeredAt: U.ymd() + ' 11:00:00', areas: [['Listening', 95, 90, 90], ['Reading', 92, 90, 90], ['Voca', 95, 89, 92], ['Writing', 90, 89, 82], ['Grammar', 90, 89, 82]] }
+  ], '시험'));
+  r = await B('잘함이'); ok('전 영역 전국 평균 이상 → 맨 앞에', /5개 영역 모두 전국 평균 이상/.test(r.good[0].t), r.good[0].t);
+  r = await B('진행이'); ok('낮은 영역(어휘)이 첫 번째 보강', /단어/.test(r.focus[0].t) && r.focus.length <= 2 && !r.stretch && /듣기, 읽기, 문법/.test(r.good[0].t), JSON.stringify([r.focus.map(f => f.t), r.good[0].t]));
+  ok('조금 낮은 영역(쓰기 -2)은 약점이라 하지 않음', !r.focus.some(f => /써 보기/.test(f.t)));
+  ok('먼슬리만 본 교재도 이력에 쌓임', r.road.some(x => x[1] === 'Whale Phonics 6'), JSON.stringify(r.road));
+  ok('점수 칸이 이상하면 영역은 버림', await p.evaluate(() => !Store.grades({ q: 'Phonics vol.6' })[0].areas));
+  ok('AI 기록이 적어도 먼슬리가 있으면 만듦', /모두 전국 평균/.test((await B('적음이')).good[0].t));
+  ok('총점 자동 입력', await p.evaluate(() => Store.grades({ q: '잘함이' })[0].score) === '494/500점');
+  ok('공식 교재 주제', (await B('진행이')).learn.t === '기초 표현을 응용하고 넓히는 실용 문장');
+
   /* 한 번 누르기 */
   await p.goto(BASE + '#/dashboard'); await p.waitForTimeout(500);
-  ok('대시보드에 분석표 만들기 숫자', /분석표 만들기 5명/.test(await p.textContent('#todo-card')), await p.textContent('#todo-card'));
+  ok('대시보드에 분석표 만들기 숫자', /분석표 만들기 6명/.test(await p.textContent('#todo-card')), await p.textContent('#todo-card'));
   await p.goto(BASE + '#/board'); await p.waitForTimeout(500);
   if (SHOT) await p.screenshot({ path: SHOT + '/gr-board.png' });
   await p.locator('.gr-ready button', { hasText: '복습이' }).click(); await p.waitForTimeout(200);
@@ -74,7 +90,7 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   ok('학부모 화면: 메뉴 없이 분석표만', await q.isVisible('.gr') && !(await q.isVisible('.sidebar')) && (await q.textContent('.gr-note')).includes('<b>커졌어요</b>'));
   ok('휴대폰 가로 넘침 없음', await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   const road = await q.locator('.gr-map tbody tr').allTextContents();
-  ok('레벨 로드맵 8단계 · 지금 위치 한 곳', road.length === 8 && road.filter(x => /지금 여기/.test(x)).length === 1 && /^520지금 여기.*초등 완성/.test(road[2]) && await q.locator('.gr-sq i.now').count() === 1, road.join(' | '));
+  ok('레벨 로드맵 8단계 · 지금 위치 한 곳', road.length === 8 && road.filter(x => /지금 여기/.test(x)).length === 1 && /^520지금 여기.*초등 완성1학년 후반/.test(road[2]) && await q.locator('.gr-sq i.now').count() === 1, road.join(' | '));
   ok('휴대폰에서 로드맵 표가 칸을 안 넘음', await q.evaluate(() => { const a = document.querySelector('.gr-map').getBoundingClientRect(), b = document.querySelector('.gr-road').getBoundingClientRect(); return a.right <= b.right - 8; }));
   if (SHOT) await q.screenshot({ path: SHOT + '/gr-phone.png', fullPage: true });
   await q.pdf({ path: '/tmp/gr.pdf', format: 'A4', margin: { top: '10mm', bottom: '10mm', left: '10mm', right: '10mm' } });

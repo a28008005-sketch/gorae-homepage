@@ -1,0 +1,68 @@
+/* 먼슬리 리포트카드 — 맞은 개수만 넣어 카드 완성 · 점수 계산 · 별 모드에 점수가 새지 않는지 · 인쇄 장수 */
+const { chromium } = require('./playwright');
+const BASE = 'http://127.0.0.1:8899/index.html', SHOT = process.env.SHOT_DIR;
+let bad = 0;
+const ok = (n, c, d) => { if (!c) bad++; console.log(c ? '  ✓ ' : '  ✗ 실패 ', n, d ? '— ' + d : ''); };
+(async () => {
+  const b = await chromium.launch(), c = await b.newContext({ viewport: { width: 1366, height: 1000 }, permissions: ['clipboard-read', 'clipboard-write'], serviceWorkers: 'block' });
+  await c.addInitScript(() => { window.GORAE_LOCAL_ONLY = true; });
+  const p = await c.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message));
+  await p.goto(BASE + '#/settings'); await p.waitForTimeout(500);
+  await p.evaluate(() => {
+    ['김하나', '박두리', '최세나'].forEach((name, i) => {
+      Store.saveStudent({ name, status: '등록생', grade: (i + 2) + '학년', school: '초전초등학교', days: Store.WEEKDAYS });
+      const sid = Store.students().find(s => s.name === name).id, book = ['WE-L2V1', 'WE-L0V3', 'WE-L5V2'][i], days = {};
+      for (let k = 1; k <= 20; k++) { const u = Math.ceil(k / 5), d = k - (u - 1) * 5; days[U.daysAgo(24 - k)] = [`${book}U${u}D${d}`, k % 10 ? 9 : -1, k % 10 ? 10 : 0, 90, 1, 100, 100, '15:00']; }
+      Store.saveBoard({ studentId: sid, tutorId: name, current: { title: WT.bookInfo(book).name, total: 21 }, wt: { id: name, book, start: '', at: '', days } });
+    });
+    Store.importGrades([['240 vol.4', 88], ['240 vol.5', 91], ['240 vol.6', 90]].map(([exam, v], i) => ({ name: '김하나', exam, registeredAt: `2026-0${i + 7}-20 10:00:00`, areas: ['Listening', 'Reading', 'Voca', 'Writing', 'Grammar'].map(a => [a, v, 90, 88]) })), '시험');
+  });
+  await p.goto(BASE + '#/grades?tab=cards'); await p.waitForSelector('.rc-row');
+  const row = n => p.locator('.rc-row', { hasText: n }).first();
+  ok('마친 교재가 자동으로 골라짐', await row('김하나').getAttribute('data-key') === 'WE-L2V1' && await row('박두리').locator('[data-a]').count() === 3);
+  ok('1680 vol.2 부터 쓰기 6 · 문법 2문항', (await row('최세나').locator('.rc-in').innerText()).replace(/\s/g, '').includes('쓰기/6문법/2'));
+  await row('김하나').locator('[data-a]').first().click();
+  await p.keyboard.type('56532');                         // 듣기5 읽기6 어휘5 쓰기3 문법2 — 자동으로 다음 칸
+  ok('숫자만 이어 쳐도 완성', /82점/.test(await row('김하나').locator('.rc-act').innerText()), await row('김하나').locator('.rc-act').innerText());
+  await row('박두리').locator('[data-a]').first().click();
+  await p.keyboard.type('109'); await p.keyboard.type('5');  // 듣기10 → 읽기9 → 어휘5
+  ok('두 자리(10개)도 이어 침', /97점/.test(await row('박두리').locator('.rc-act').innerText()), await row('박두리').locator('.rc-act').innerText());
+  await row('최세나').locator('[data-a]').first().fill('9');
+  ok('문항 수보다 크면 막음', await row('최세나').locator('[data-a]').first().inputValue() === '');
+  let g = await p.evaluate(() => Store.grades({ q: '김하나' })[0]);
+  ok('영역 점수 · 전국 평균 · 총점', g.areas.map(x => x[1]).join() === '100,100,83,75,50' && g.areas.map(x => x[3]).join() === '90,87,90,81,86' && g.score === '408/500점', JSON.stringify(g.areas) + g.score);
+  await p.click('#rc-at');
+  g = await p.evaluate(() => Store.grades({ q: '김하나' })[0]);
+  ok('태도 자동 채우기 → 시험 50 + 태도 50', g.rc.at === 90 && g.areas[4][1] === 70, g.rc.at + ' ' + g.areas[4][1]);
+  ok('같은 시험은 고쳐도 한 건', await p.evaluate(() => Store.grades({ q: '김하나' }).filter(x => x.rc).length) === 1);
+  await row('김하나').locator('[data-card]').click(); await p.waitForSelector('.rc');
+  let t = await p.innerText('.rc');
+  ok('카드: 돋보인 영역 · 챙길 부분 · 배운 내용 · 지난 먼슬리 · 위치', /돋보인 영역/.test(t) && /문장의 규칙 다지기/.test(t) && /배운 내용/.test(t) && /지금까지의 먼슬리/.test(t) && /36권 중 13번째/.test(t));
+  ok('태도 반영을 카드에 밝힘', /시험 50%와 수업 태도 50%/.test(t));
+    await p.fill('#rc-note', '발표할 때 목소리가 정말 커졌어요. '.repeat(9)); await p.locator('#rc-note').blur();   // 긴 글도 한 장에
+  await p.evaluate(() => document.body.classList.add('gr-printing'));
+  const one = (await p.pdf({ preferCSSPageSize: true, printBackground: true })).toString('latin1').match(/\/Type\s*\/Page[^s]/g).length;
+  ok('한마디가 길어도 A4 한 장', one === 1, one + '장');
+  await p.evaluate(() => document.body.classList.remove('gr-printing'));
+  await p.fill('#rc-note', '발표할 때 목소리가 정말 커졌어요.'); await p.locator('#rc-note').blur();
+  ok('한마디 저장', await p.evaluate(() => Store.grades({ q: '김하나' })[0].rc.note) === '발표할 때 목소리가 정말 커졌어요.');
+  await p.click('#rc-copy'); await p.waitForTimeout(200);
+  const msg = await p.evaluate(() => navigator.clipboard.readText()), d = u => JSON.parse(Buffer.from(u.split('d=')[1], 'base64url').toString());
+  ok('카톡 글에 링크', /리포트카드를 보내드립니다/.test(msg));
+  const q = await c.newPage(); q.on('pageerror', e => errs.push(e.message)); await q.setViewportSize({ width: 390, height: 844 });
+  await q.goto(BASE + '#/report?d=' + msg.split('d=')[1]); await q.waitForSelector('.rc');
+  ok('학부모 화면 · 휴대폰 안 넘침', !(await q.isVisible('.sidebar')) && await q.evaluate(() => document.documentElement.scrollWidth <= innerWidth && [...document.querySelectorAll('.rc *')].every(x => x.getBoundingClientRect().right <= innerWidth + 1)));
+  if (SHOT) await q.screenshot({ path: SHOT + '/rc-phone.png', fullPage: true });
+  await p.check('#rc-hide'); await p.click('#rc-copy'); await p.waitForTimeout(200);
+  const h = d(await p.evaluate(() => navigator.clipboard.readText()));
+  ok('별 모드 링크에는 점수가 없음', h.total === null && h.hist === null && !h.over && h.areas.every(x => x[1] % 20 === 0 && x[2] === null) && (await p.locator('.rc-star').count()) === 5, JSON.stringify(h.areas));
+  await p.uncheck('#rc-hide'); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+  if (SHOT) await p.screenshot({ path: SHOT + '/rc-list.png' });
+  await p.click('#rc-all'); await p.waitForSelector('.modal .rc');
+  await p.evaluate(() => document.body.classList.add('gr-printing'));
+  const pdf = await p.pdf({ path: SHOT ? SHOT + '/rc.pdf' : undefined, preferCSSPageSize: true, printBackground: true });
+  const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length, n = await p.locator('.modal .rc').count();
+  ok('인쇄는 한 명당 A4 한 장', pages === n && n === 2, n + '명 ' + pages + '장');
+  ok('스크립트 오류 없음', !errs.length, errs.join(' / '));
+  await b.close(); console.log(bad ? '실패 ' + bad + '건' : '모두 통과'); process.exit(bad ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(1); });

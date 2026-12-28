@@ -1232,7 +1232,7 @@ body[data-role=assistant] .dash-cls [data-teach]{display:none}
   .share-view{padding:0;max-width:none}
   body.gr-printing #app-shell,body.gr-printing .toast-root,body.gr-printing .modal-h,body.gr-printing .modal-f,body.gr-printing .modal-b>:not(#gr-prev){display:none !important}
   body.gr-printing .modal-wrap{position:static;display:block;padding:0}
-  body.gr-printing .modal,body.gr-printing .modal-b{max-width:none;max-height:none;overflow:visible;box-shadow:none;padding:0}
+  body.gr-printing .modal,body.gr-printing .modal-b{max-width:none;max-height:none;overflow:visible;box-shadow:none;border:0;padding:0}
 }
 .bd-orders.gr-ready{border-left-color:var(--blue)}
 .bd-orders.gr-ready h2{color:var(--blue)}
@@ -1266,7 +1266,52 @@ body[data-role=assistant] .dash-cls [data-teach]{display:none}
 .gr-been span{padding:4px 10px;border-radius:7px;background:#eef2f5;font-size:13px}
 .gr-been .now{background:#003C70;color:#fff;font-weight:700}
 @media print{.gr-ln{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.gr-road{padding:12px 14px}}
-@media(max-width:480px){.gr-road{padding:16px 12px}.gr-map{font-size:13px}.gr-map th,.gr-map td{padding:7px 4px}.gr-sq{min-width:62px}.gr-map td:last-child,.gr-map td:nth-child(3){white-space:nowrap}}
+@media(max-width:480px){.gr-road{padding:16px 12px}.gr-map{font-size:13px}.gr-map th,.gr-map td{padding:7px 4px}  .gr-map td:nth-child(3){white-space:nowrap}.gr-sq{min-width:54px}}
+
+/* ===== 먼슬리 리포트카드 ===== */
+.rc-list{display:grid;gap:8px;margin-top:12px}
+.rc-row{display:grid;grid-template-columns:210px 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.rc-row.done{border-color:#9cc8e6;background:#f7fbfe}
+.rc-who{display:grid;grid-template-columns:64px 1fr;gap:8px;align-items:center}
+.rc-in{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.rc-in label{font-size:12px;color:#5b6b7a;display:grid;gap:3px}
+.rc-in label span{display:flex;align-items:center;gap:4px;font-size:12.5px;white-space:nowrap}
+.rc-in input{width:44px;text-align:center;padding:8px 4px;font-size:16px;font-weight:700}
+.rc-in .at{padding-left:12px;border-left:1px solid var(--line)}.rc-in .at input{width:52px}
+.rc-act{display:flex;gap:10px;align-items:center;justify-content:flex-end;min-width:140px}
+.rc{background:#fff;border:1px solid #d5e1ec;border-radius:18px;overflow:hidden;color:#1c2b38;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rc+.rc{margin-top:24px}
+.rc header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 28px}
+.rc-brand{display:flex;align-items:center;gap:12px;font-size:13px;color:#4a5b6b}.rc-brand img{height:36px;width:auto}
+.rc-kind{margin:0;text-align:right;font-size:12px;font-weight:600;color:#4a5b6b}.rc-kind b{display:block;font-size:15px;color:#003C70}
+.rc-hero{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 28px;background:#003C70;color:#fff}
+.rc-hero h1{margin:0;font-size:32px;letter-spacing:-.5px;line-height:1.2}.rc-hero p{margin:4px 0 12px;font-size:14px;color:#c9dbea}
+.rc-hero strong{display:inline-block;background:#f2b705;color:#12283c;border-radius:8px;padding:5px 12px;font-size:15px}
+.rc-total{text-align:right;line-height:1}.rc-total b{font-size:68px;font-weight:800;letter-spacing:-2px}.rc-total span{font-size:20px;margin-left:4px}
+.rc-total em{display:block;margin-top:10px;font-style:normal;font-size:14px;font-weight:600;color:#ffd85a}
+.rc-body{padding:20px 28px 6px;display:grid;gap:16px}
+.rc h3{margin:0 0 6px;font-size:14px;color:#003C70}.rc-body p{margin:0;font-size:14px;line-height:1.6}
+.rc-area{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+.rc-radar{width:100%}.rc-radar text{font-size:13px;font-weight:700;fill:#29425a}
+.rc-bars{display:grid;gap:11px}.rc-bars>div{display:grid;grid-template-columns:92px 1fr 36px;gap:10px;align-items:center}
+.rc-bars span{font-size:15px;font-weight:700}.rc-bars small{display:block;font-size:11.5px;font-weight:400;color:#5b6b7a}
+.rc-bars u{position:relative;height:14px;border-radius:7px;background:#e4edf5;text-decoration:none}.rc-bars u i{position:absolute;inset:0 auto 0 0;border-radius:7px;background:#1685c7}
+.rc-bars u s{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#29425a;border-radius:2px}
+.rc-bars>div>b{text-align:right;font-size:18px;color:#003C70}.rc-bars .rc-star{grid-column:2/4;text-align:left;font-size:22px;letter-spacing:3px;color:#e0a500}.rc-star i{color:#dbe4ec;font-style:normal}
+.rc-body .rc-key{display:flex;align-items:center;gap:6px;font-size:12px;color:#4a5b6b}.rc-key i{width:14px;height:8px;border-radius:4px;background:#1685c7}.rc-key s{width:3px;height:14px;background:#29425a;margin-left:10px}
+.rc-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rc-two>:only-child{grid-column:1/3}
+.rc-good,.rc-next{padding:14px 16px;border-radius:12px;background:#fff7dc}.rc-next{background:#eaf4fb}
+.rc-two p b{font-size:16px}
+.rc-learn ul{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}.rc-learn li{font-size:13px;padding:4px 10px;border-radius:7px;background:#eef3f7}
+.rc-cols{display:flex;gap:10px;align-items:flex-end}.rc-cols>div{flex:1;max-width:110px;text-align:center;font-size:12px;color:#4a5b6b}
+.rc-cols b{font-size:14px;color:#29425a}.rc-cols i{display:block;margin:3px auto 5px;width:34px;border-radius:6px 6px 0 0;background:#a9cbe4}.rc-cols .on i{background:#003C70}.rc-cols .on span{font-weight:700;color:#003C70}.rc-cols span{display:block}
+.rc-road div{height:12px;border-radius:6px;background:#e4edf5;overflow:hidden}.rc-road i{display:block;height:100%;background:#f2b705;border-radius:6px}
+.rc-note{padding-top:14px;border-top:2px solid #003C70}.rc-body .rc-sign{text-align:right;font-weight:700;margin-top:4px}
+.rc footer{padding:8px 28px 18px;font-size:12px;color:#4a5b6b}
+@media(max-width:760px){.rc-row{grid-template-columns:1fr;gap:10px}.rc-act{justify-content:flex-start}}
+@media(max-width:560px){.rc header,.rc-hero{padding-left:18px;padding-right:18px}.rc-body{padding:18px 18px 4px}.rc footer{padding:8px 18px 16px}.rc-area{grid-template-columns:1fr;gap:10px}.rc-radar{max-width:250px;margin:0 auto}.rc-two{grid-template-columns:1fr}.rc-two>:only-child{grid-column:auto}.rc-hero h1{font-size:27px}.rc-total b{font-size:52px}.rc-brand span{display:none}}
+@page rc{size:A4;margin:9mm}
+@media print{.rc{page:rc;border:0;border-radius:0;break-inside:avoid}.rc+.rc{margin-top:0;break-before:page}.rc-area{grid-template-columns:200px 1fr}.rc-two{grid-template-columns:1fr 1fr}.rc header{padding-top:4px;padding-bottom:10px}.rc-hero{padding-top:14px;padding-bottom:14px}.rc-body{padding-top:14px;gap:12px}.rc-bars{gap:6px}.rc-good,.rc-next{padding:10px 14px}.rc footer{padding-bottom:0}}
 
 
 .demo-strip{
@@ -3504,6 +3549,13 @@ var Store = (function () {
     return narrowed.length === 1 ? narrowed[0] : null;
   }
 
+  /** 성적표의 영역별 점수 [[영역, 내 점수, 학원평균, 전국평균]] — 숫자가 아닌 값이 섞이면 버립니다 */
+  function gradeAreas(list) {
+    if (!Array.isArray(list) || !list.length || list.length > 8) return null;
+    var out = list.map(function (x) { return [String(x[0]).slice(0, 20), +x[1], +x[2], +x[3]]; });
+    return out.every(function (x) { return x.slice(1).every(function (v) { return v >= 0 && v <= 100; }); }) ? out : null;
+  }
+
   /**
    * 여러 줄을 한 번에 넣습니다.
    * @return {{added:number, updated:number, unchanged:number, unlinked:number}}
@@ -3526,14 +3578,16 @@ var Store = (function () {
         links: (r.links || []).filter(function (l) { return l && l.url; })
                  .map(function (l) { return { label: String(l.label || '링크').trim(), url: String(l.url) }; })
       };
+      var areas = gradeAreas(r.areas), score = areas ? U.num(areas.reduce(function (a, x) { return a + x[1]; }, 0)) + '/' + areas.length * 100 + '점' : '';
       var local = byKey[gradeKey(row)];
       if (local) {
         // 본사 쪽 값만 맞춥니다. 선생님이 적은 점수·메모·연결된 학생은 건드리지 않습니다.
-        var before = JSON.stringify([local.no, local.school, local.grade, local.links]);
+        var before = JSON.stringify([local.no, local.school, local.grade, local.links, local.areas, local.score]);
+        if (areas) { local.areas = areas; if (!local.score) local.score = score; }
         local.no = row.no; local.school = row.school; local.grade = row.grade;
         if (row.links.length) local.links = row.links;
         if (!local.studentId) { var m0 = matchGradeStudent(row); if (m0) local.studentId = m0.id; }
-        if (before === JSON.stringify([local.no, local.school, local.grade, local.links])) { res.unchanged++; return; }
+        if (before === JSON.stringify([local.no, local.school, local.grade, local.links, local.areas, local.score])) { res.unchanged++; return; }
         stamp(local);
         changed.push({ kind: 'grade', id: local.id });
         res.updated++;
@@ -3541,7 +3595,8 @@ var Store = (function () {
         var m = matchGradeStudent(row);
         row.id = U.uid('grd');
         row.studentId = m ? m.id : '';
-        row.score = '';
+        row.score = score;
+        if (areas) row.areas = areas;
         row.memo = '';
         row.source = source || '';
         row.importedAt = now;
@@ -5890,7 +5945,7 @@ var WT = (function () {
   }
   function bookFromTitle(t) {
     t = String(t || '');
-    var m = /phonics\s*(\d)/i.exec(t);
+    var m = /phonics\s*(?:vol\.?\s*)?(\d)/i.exec(t);   // 'Phonics 3' · 본사 성적표의 'Phonics vol.3'
     if (m) return 'WE-L0V' + m[1];
     m = /^\s*(\d{3,4})\s*vol\.?\s*(\d)/i.exec(t);
     if (m) for (var k in LEVELS) if (LEVELS[k] === m[1]) return 'WE-L' + k + 'V' + m[2];
@@ -6144,61 +6199,63 @@ var WT = (function () {
  * u: 유닛 1~4 주제 · x: 그 교재에 실제로 나오는 문장(파닉스는 단어) · s: 패턴 문장 수
  * 여섯 레벨 × 6권 = 36권. 한 권이 21회차(약 한 달)라 36권이면 약 3년이고, 끝나면 중3 문법까지 배웁니다.
  *
- * ROAD: 학교 교과 구분은 본사 교재 소개(englishwhale.com/bbsnew/introduction_text.php)의 표를 따릅니다.
- *   파닉스 · 240 · 520 초등영어 완성 / 860 중1 문법 / 1240 중2 문법 / 1680 · 슈퍼노바 중3 문법  (W-MATRIX 는 그 표에 없습니다)
- * us: 레벨에서 배우는 문법 · 파닉스 항목이 미국 공통 교육과정(CCSS) 어느 학년에 나오는지 견준 참고값입니다. 읽기 수준이 아닙니다.
- *   파닉스  RF.K.3 · RF.1.3(이중자음 · 장모음)        240  L.K.1(의문사 · 복수 · 전치사) · L.1.1(this/that · 소유)
- *   520   L.1.1(현재 · 과거 · 미래) · L.2.1(불규칙 복수)  860  L.1.1(대명사 · 소유 · 전치사) · L.2.1(불규칙 복수)
- *   1240  L.2.1(불규칙 과거 · 형용사/부사) · L.4.1(진행 · 조동사)   1680  L.3.1(비교급 · 접속사) ~ L.5.1(완료) */
+ * 본사 자료를 그대로 옮긴 것 (2026-12-29 확인)
+ *   t   권별 주제      스마트리포트 시험설명과 「고래영어 커리큘럼 가이드 2024」
+ *   x   240 · 520 은 스마트리포트에 적힌 대표 표현, 그 밖에는 교재 속 실제 문장 · 단어
+ *   ROAD.us · lex   커리큘럼 가이드 2024 의 미국 학년 · Lexile
+ *   ROAD.kr         본사 교재 소개 표 (파닉스~520 초등영어 완성 / 860 중1 / 1240 중2 / 1680 · 슈퍼노바 중3 문법)
+ * 가이드에는 권장 한국 학년(파닉스 ~초1, 240 초2~3, 520 초3~4, 860 초4~5, 1240 초5~6, 1680 중1)도 있지만,
+ * 학년보다 늦게 시작한 아이의 부모님께 상처가 될 수 있어 학부모 화면에는 넣지 않습니다. */
 var Curriculum = (function () {
   var PER = { 1: 40, 2: 48, 3: 56, 4: 64, 5: 72 };   // 권마다 배우는 패턴 문장 수 (240 · 288 · 336 · 384 · 432)
   var BOOKS = {
-    'WE-L0V1': { u: ['알파벳 A~I 소리', '알파벳 J~L 소리와 복습', '알파벳 M~V 소리', '알파벳 W~Z 소리와 전체 복습'], x: ['apple', 'monkey', 'zebra'] },
-    'WE-L0V2': { u: ['단모음 a · e · i', '단모음 o · u', '짧은 단어 이어 읽기', '단모음 전체 복습'], x: ['hat', 'pig', 'sun'] },
-    'WE-L0V3': { u: ['단모음 다지기', '장모음 a_e · i_e', '장모음 o_e · u_e', '장모음 전체 복습'], x: ['cake', 'bike', 'rose'] },
-    'WE-L0V4': { u: ['이중자음 bl · cl · cr · fr', '이중자음 dr · tr · sm · sn · st · sw', '끝소리 nd · nt · ng · nk', 'ch · sh · th · wh 소리'], x: ['clock', 'smile', 'cherry'] },
-    'WE-L0V5': { u: ['이중모음 ee · ea · oa · ai', '이중모음 oi · oy · ou · ow', '모음+r 소리 (ar · er · ir · or)', 'ie · oo 소리와 복습'], x: ['tree', 'cloud', 'star'] },
-    'WE-L0V6': { u: ['헷갈리는 소리 구별하기', 'c · g의 두 가지 소리와 묵음', '장모음과 단모음 비교', '파닉스 전체 마무리'], x: ['city', 'giraffe', 'knee'] },
-    'WE-L1V1': { u: ['사물 이름과 자기 이름 말하기', '나이와 숫자', 'This와 That', '아니라고 말하고 되묻기'], x: ['My name is Lily.', 'This is a butterfly.'] },
-    'WE-L1V2': { u: ['색깔과 모양', '날씨와 Let\'s로 제안하기', 'These와 신체 이름', 'Those와 여러 개 말하기'], x: ['How\'s the weather?', 'Let\'s go to the park.'] },
-    'WE-L1V3': { u: ['나와 너를 소개하기', '가족 소개하기', '직업 말하기', 'We와 They로 말하기'], x: ['He\'s my grandpa.', 'She\'s a doctor.'] },
-    'WE-L1V4': { u: ['몇 개인지 세어 말하기', '장소와 출신 말하기', '좋아하는 음식', '원하는 것 말하기'], x: ['Where are you?', 'I want a sandwich.'] },
-    'WE-L1V5': { u: ['보이는 것 말하기', '할 수 있는 일과 없는 일', '지금 하고 있는 일', '요일 말하기'], x: ['I can see a dolphin.', 'She\'s reading.'] },
-    'WE-L1V6': { u: ['누구의 물건인지', '가진 것 말하기', '하루 일과', '좋아하는 과목과 활동'], x: ['Whose coat is this?', 'I get up in the morning.'] },
-    'WE-L2V1': { u: ['옷과 색깔', '사람 소개하기', '감정 표현', '물건의 위치'], x: ['Those are yellow socks.', 'Is there a ball next to the bed?'] },
-    'WE-L2V2': { u: ['아픈 곳과 놀이', '내 것 · 네 것 말하기', 'some과 any', '물건값 묻고 답하기'], x: ['My foot hurts.', 'How much is it?'] },
-    'WE-L2V3': { u: ['원하는 동물과 음식', '좋아하는 것과 싫어하는 것', '하루 일과와 시각', '주말에 하는 일'], x: ['She doesn\'t like hippos.', 'I go to school by bus.'] },
-    'WE-L2V4': { u: ['길과 건물의 위치', '직업과 일하는 곳', '비교해서 말하기', '집안일과 순서'], x: ['Where\'s the park?', 'The boy is younger.'] },
-    'WE-L2V5': { u: ['지금 하고 있는 일', '집에서 하는 활동', '요일 · 날짜 · 순서', '아플 때 묻고 조언하기'], x: ['She\'s shutting the window.', 'You should see a dentist.'] },
-    'WE-L2V6': { u: ['여러 개 중에서 고르기', '앞으로 할 일 (will)', '시각과 어제 날씨', '어제 있었던 곳 (was · were)'], x: ['Which one do you want?', 'Where was he yesterday?'] },
-    'WE-L3V1': { u: ['명사의 단수와 복수', '사람을 나타내는 be동사 문장', '직업과 장소', 'be동사로 묻고 부정하기'], x: ['I see four tomatoes.', 'Is he a dentist?'] },
-    'WE-L3V2': { u: ['소유 나타내기', 'this · these로 묻고 답하기', '시각 · 요일 · 날씨의 It', 'There is · There are'], x: ['Whose jacket is this?', 'There is a notebook in my bag.'] },
-    'WE-L3V3': { u: ['하고 싶고 좋아하는 일', '일반동사로 일상 말하기', 'don\'t와 doesn\'t', 'Do와 Does로 묻기'], x: ['He likes to go hiking.', 'Does it snow in your country?'] },
-    'WE-L3V4': { u: ['What과 When', 'Who와 Where', 'How와 Why', 'Which와 Whose'], x: ['When does she exercise?', 'Which do you prefer, meat or fish?'] },
-    'WE-L3V5': { u: ['생김새 묘사하기', '얼마나 자주 하는지', 'can과 may', 'have to · should · must'], x: ['My dad looks like a movie star.', 'May I borrow the book?'] },
-    'WE-L3V6': { u: ['시간 전치사 at · on · in', '위치 전치사', '장소와 길 설명하기', '움직임과 방향'], x: ['It is under the couch.', 'It goes from London to Paris.'] },
-    'WE-L4V1': { u: ['과거의 모습과 성격', 'be동사 과거로 묻고 답하기', '필요한 것과 수량', 'There was · There were'], x: ['She was very cheerful.', 'What was there in the park?'] },
-    'WE-L4V2': { u: ['과거에 한 일 (규칙동사)', '과거에 한 일 (불규칙동사)', '과거로 묻고 부정하기', '잘하는 일 말하기'], x: ['I danced in a contest.', 'Did she buy a dress?'] },
-    'WE-L4V3': { u: ['현재진행으로 말하기', '현재진행으로 묻고 부정하기', '늘 하는 일과 지금 하는 일', '과거진행으로 말하기'], x: ['Anne is swimming at the beach.', 'I was watching a soccer game.'] },
-    'WE-L4V4': { u: ['미래 계획 will', '미래 계획 be going to', '미래의 부정', '미래로 묻고 답하기'], x: ['I will babysit my sister.', 'I\'m not going to watch TV.'] },
-    'WE-L4V5': { u: ['생각과 느낌 말하기', '부사로 자세히 말하기', '과거의 능력 could', '규칙과 허락'], x: ['I think playing chess is boring.', 'Can I bring a dog here?'] },
-    'WE-L4V6': { u: ['감탄문', '명령문', '명령문 뒤 and · or', '부가의문문'], x: ['What a lovely boy!', 'Hurry up, and you\'ll catch the train.'] },
-    'WE-L5V1': { u: ['문장의 기본 구조', '목적어와 보어가 있는 문장', '4형식을 3형식으로 바꾸기', '지각동사'], x: ['Exercise made me healthier.', 'I heard my brother clapping.'] },
-    'WE-L5V2': { u: ['취미와 관사', 'some과 any 구별하기', 'all · every · somebody', '수와 양 나타내기'], x: ['Do you know how to play the violin?', 'There is a little pie.'] },
-    'WE-L5V3': { u: ['감각동사와 형용사', '부사로 자세히 말하기', '형용사의 비교급과 최상급', '부사의 비교급과 최상급'], x: ['It tastes bitter.', 'The sun is brighter than the moon.'] },
-    'WE-L5V4': { u: ['and · but · or로 잇기', 'because와 so', 'when과 if', 'before와 after'], x: ['It rained all day, so we played inside.', 'When I was young, I lived in London.'] },
-    'WE-L5V5': { u: ['동명사', 'to부정사로 하고 싶은 일 말하기', 'to부정사로 꾸며 말하기', 'to부정사로 목적 말하기'], x: ['She enjoys reading fairy tales.', 'I got up early to see the sunrise.'] },
-    'WE-L5V6': { u: ['현재완료로 경험 말하기', '현재완료로 완료와 계속 말하기', '가 본 곳 묻고 답하기', '수동태'], x: ['I have already read the book.', 'Portuguese is spoken in Brazil.'] }
+    'WE-L0V1': { t: '알파벳 음가 · 초등 교과 단어 20% 완성', u: ['알파벳 A~I 소리', '알파벳 J~L 소리와 복습', '알파벳 M~V 소리', '알파벳 W~Z 소리와 전체 복습'], x: ['apple', 'monkey', 'zebra'] },
+    'WE-L0V2': { t: '단모음 · 초등 교과 단어 40% 완성', u: ['단모음 a · e · i', '단모음 o · u', '짧은 단어 이어 읽기', '단모음 전체 복습'], x: ['hat', 'pig', 'sun'] },
+    'WE-L0V3': { t: '단모음과 장모음 · 초등 교과 단어 60% 완성', u: ['단모음 다지기', '장모음 a_e · i_e', '장모음 o_e · u_e', '장모음 전체 복습'], x: ['cake', 'bike', 'rose'] },
+    'WE-L0V4': { t: '이중자음 · 초등 교과 단어 80% 완성', u: ['이중자음 bl · cl · cr · fr', '이중자음 dr · tr · sm · sn · st · sw', '끝소리 nd · nt · ng · nk', 'ch · sh · th · wh 소리'], x: ['clock', 'smile', 'cherry'] },
+    'WE-L0V5': { t: '이중모음과 묵음 · 초등 교과 단어 100% 완성', u: ['이중모음 ee · ea · oa · ai', '이중모음 oi · oy · ou · ow', '모음+r 소리 (ar · er · ir · or)', 'ie · oo 소리와 복습'], x: ['tree', 'cloud', 'star'] },
+    'WE-L0V6': { t: '파닉스 전체 복습 · 초등 교과 800단어 마스터', u: ['헷갈리는 소리 구별하기', 'c · g의 두 가지 소리와 묵음', '장모음과 단모음 비교', '파닉스 전체 마무리'], x: ['city', 'giraffe', 'knee'] },
+    'WE-L1V1': { t: '학교, 생일, 농장, 가정', u: ['사물 이름과 자기 이름 말하기', '나이와 숫자', 'This와 That', '아니라고 말하고 되묻기'], x: ["It is… / It isn't…", "How old…? I'm…", "What's this? It's…"] },
+    'WE-L1V2': { t: '색깔과 모양, 야외 활동, 신체, 장난감 가게', u: ['색깔과 모양', '날씨와 Let\'s로 제안하기', 'These와 신체 이름', 'Those와 여러 개 말하기'], x: ["What shape…? It's…", "How's the weather?", "What are these?"] },
+    'WE-L1V3': { t: '친구와 감정, 가족, 직업', u: ['나와 너를 소개하기', '가족 소개하기', '직업 말하기', 'We와 They로 말하기'], x: ["What's your name?", "Who's she?", "What's her job? She is…"] },
+    'WE-L1V4': { t: '동물원, 도시, 음식', u: ['몇 개인지 세어 말하기', '장소와 출신 말하기', '좋아하는 음식', '원하는 것 말하기'], x: ["How many…? There are…", "Where are you?", "I like… / I don't like…", "What do you want?"] },
+    'WE-L1V5': { t: '감각, 공원, 지금 하는 일, 요일', u: ['보이는 것 말하기', '할 수 있는 일과 없는 일', '지금 하고 있는 일', '요일 말하기'], x: ["What can you do? I can…", "What are you doing? I'm…", "What day is it? It's Sunday."] },
+    'WE-L1V6': { t: '가진 것, 내 물건, 하루 일과, 나의 한 주', u: ['누구의 물건인지', '가진 것 말하기', '하루 일과', '좋아하는 과목과 활동'], x: ["Whose coat is this? It's Jenny's.", "What do you have? I have…", "What do you do…?"] },
+    'WE-L2V1': { t: '기초 표현을 응용하고 넓히는 실용 문장', u: ['옷과 색깔', '사람 소개하기', '감정 표현', '물건의 위치'], x: ["Who are they? They are…", "I'm not sad.", "There's a bed next to the bookshelf."] },
+    'WE-L2V2': { t: '기초 표현을 응용하고 넓히는 실용 문장', u: ['아픈 곳과 놀이', '내 것 · 네 것 말하기', 'some과 any', '물건값 묻고 답하기'], x: ["My foot hurts.", "Whose camera is this?", "I have some… I don't have any…", "How much is it?"] },
+    'WE-L2V3': { t: '기초 표현을 응용하고 넓히는 실용 문장', u: ['원하는 동물과 음식', '좋아하는 것과 싫어하는 것', '하루 일과와 시각', '주말에 하는 일'], x: ["He wants… / He doesn't want…", "When do you…?", "What do you do…?"] },
+    'WE-L2V4': { t: '기초 표현을 응용하고 넓히는 실용 문장', u: ['길과 건물의 위치', '직업과 일하는 곳', '비교해서 말하기', '집안일과 순서'], x: ["Where's the park? It's across from…", "Who works at the supermarket?", "Who's taller, Danny or Julie?"] },
+    'WE-L2V5': { t: '기초 표현을 응용하고 넓히는 실용 문장', u: ['지금 하고 있는 일', '집에서 하는 활동', '요일 · 날짜 · 순서', '아플 때 묻고 조언하기'], x: ["I'm reading. I'm not writing.", "Is Monday the second day of the week?", "What's the matter with him?"] },
+    'WE-L2V6': { t: '기초 표현을 응용하고 넓히는 실용 문장', u: ['여러 개 중에서 고르기', '앞으로 할 일 (will)', '시각과 어제 날씨', '어제 있었던 곳 (was · were)'], x: ["Which one do you want?", "What time is it? It's a quarter after three.", "Where was he yesterday?"] },
+    'WE-L3V1': { t: '현재시제 be동사', u: ['명사의 단수와 복수', '사람을 나타내는 be동사 문장', '직업과 장소', 'be동사로 묻고 부정하기'], x: ['I see four tomatoes.', 'Is he a dentist?'] },
+    'WE-L3V2': { t: '대명사', u: ['소유 나타내기', 'this · these로 묻고 답하기', '시각 · 요일 · 날씨의 It', 'There is · There are'], x: ['Whose jacket is this?', 'There is a notebook in my bag.'] },
+    'WE-L3V3': { t: '일반동사 현재시제', u: ['하고 싶고 좋아하는 일', '일반동사로 일상 말하기', 'don\'t와 doesn\'t', 'Do와 Does로 묻기'], x: ['He likes to go hiking.', 'Does it snow in your country?'] },
+    'WE-L3V4': { t: '의문사로 묻는 문장', u: ['What과 When', 'Who와 Where', 'How와 Why', 'Which와 Whose'], x: ['When does she exercise?', 'Which do you prefer, meat or fish?'] },
+    'WE-L3V5': { t: '형용사, 부사, 조동사', u: ['생김새 묘사하기', '얼마나 자주 하는지', 'can과 may', 'have to · should · must'], x: ['My dad looks like a movie star.', 'May I borrow the book?'] },
+    'WE-L3V6': { t: '전치사', u: ['시간 전치사 at · on · in', '위치 전치사', '장소와 길 설명하기', '움직임과 방향'], x: ['It is under the couch.', 'It goes from London to Paris.'] },
+    'WE-L4V1': { t: 'be동사 과거시제', u: ['과거의 모습과 성격', 'be동사 과거로 묻고 답하기', '필요한 것과 수량', 'There was · There were'], x: ['She was very cheerful.', 'What was there in the park?'] },
+    'WE-L4V2': { t: '일반동사 과거시제', u: ['과거에 한 일 (규칙동사)', '과거에 한 일 (불규칙동사)', '과거로 묻고 부정하기', '잘하는 일 말하기'], x: ['I danced in a contest.', 'Did she buy a dress?'] },
+    'WE-L4V3': { t: '현재진행과 과거진행', u: ['현재진행으로 말하기', '현재진행으로 묻고 부정하기', '늘 하는 일과 지금 하는 일', '과거진행으로 말하기'], x: ['Anne is swimming at the beach.', 'I was watching a soccer game.'] },
+    'WE-L4V4': { t: '미래시제', u: ['미래 계획 will', '미래 계획 be going to', '미래의 부정', '미래로 묻고 답하기'], x: ['I will babysit my sister.', 'I\'m not going to watch TV.'] },
+    'WE-L4V5': { t: '형용사, 부사, 조동사 2', u: ['생각과 느낌 말하기', '부사로 자세히 말하기', '과거의 능력 could', '규칙과 허락'], x: ['I think playing chess is boring.', 'Can I bring a dog here?'] },
+    'WE-L4V6': { t: '문장의 종류', u: ['감탄문', '명령문', '명령문 뒤 and · or', '부가의문문'], x: ['What a lovely boy!', 'Hurry up, and you\'ll catch the train.'] },
+    'WE-L5V1': { t: '문장의 성분', u: ['문장의 기본 구조', '목적어와 보어가 있는 문장', '4형식을 3형식으로 바꾸기', '지각동사'], x: ['Exercise made me healthier.', 'I heard my brother clapping.'] },
+    'WE-L5V2': { t: '명사와 관사', u: ['취미와 관사', 'some과 any 구별하기', 'all · every · somebody', '수와 양 나타내기'], x: ['Do you know how to play the violin?', 'There is a little pie.'] },
+    'WE-L5V3': { t: '비교', u: ['감각동사와 형용사', '부사로 자세히 말하기', '형용사의 비교급과 최상급', '부사의 비교급과 최상급'], x: ['It tastes bitter.', 'The sun is brighter than the moon.'] },
+    'WE-L5V4': { t: '접속사', u: ['and · but · or로 잇기', 'because와 so', 'when과 if', 'before와 after'], x: ['It rained all day, so we played inside.', 'When I was young, I lived in London.'] },
+    'WE-L5V5': { t: '동명사와 to부정사', u: ['동명사', 'to부정사로 하고 싶은 일 말하기', 'to부정사로 꾸며 말하기', 'to부정사로 목적 말하기'], x: ['She enjoys reading fairy tales.', 'I got up early to see the sunrise.'] },
+    'WE-L5V6': { t: '현재완료와 수동태', u: ['현재완료로 경험 말하기', '현재완료로 완료와 계속 말하기', '가 본 곳 묻고 답하기', '수동태'], x: ['I have already read the book.', 'Portuguese is spoken in Brazil.'] }
   };
   var ROAD = [
-    { name: '파닉스', from: 1, kr: '초등', us: 'K~1학년' },
-    { name: '240', from: 7, kr: '초등', us: 'K~1학년' },
-    { name: '520', from: 13, kr: '초등 완성', us: '1~2학년' },
-    { name: '860', from: 19, kr: '중1 문법', us: '1~2학년' },
-    { name: '1240', from: 25, kr: '중2 문법', us: '2~4학년' },
-    { name: '1680', from: 31, kr: '중3 문법', us: '3~5학년' }
+    { name: '파닉스', from: 1, kr: '초등', us: '유치원', lex: 'BR250' },
+    { name: '240', from: 7, kr: '초등', us: '1학년 초반', lex: '50L' },
+    { name: '520', from: 13, kr: '초등 완성', us: '1학년 후반', lex: '125L' },
+    { name: '860', from: 19, kr: '중1 문법', us: '2학년 초반', lex: '325L' },
+    { name: '1240', from: 25, kr: '중2 문법', us: '2학년', lex: '550L' },
+    { name: '1680', from: 31, kr: '중3 문법', us: '2학년 후반', lex: '625L' }
   ];
-  var AFTER = [{ name: 'W-MATRIX', vols: '1.1 ~ 1.5', kr: '중등 심화' }, { name: '슈퍼노바', vols: '1 ~ 4권', kr: '중3 심화' }];
+  // W-MATRIX 는 본사 가이드(2024)에 아직 없고, 슈퍼노바는 미국 학년 칸이 비어 있어 Lexile 을 씁니다
+  var AFTER = [{ name: 'W-MATRIX', vols: '1.1 ~ 1.5', kr: '중등 심화', us: '–' }, { name: '슈퍼노바', vols: '1 ~ 4권', kr: '중3 심화', us: 'Lexile 800~1050L' }];
   var ORDER = Object.keys(BOOKS), TOTAL = ORDER.length;
 
   function get(key) { return BOOKS[key] || null; }
@@ -6206,7 +6263,8 @@ var Curriculum = (function () {
   function next(key) { var i = ORDER.indexOf(key); return i >= 0 ? ORDER[i + 1] || '' : ''; }
   function sentences(key) { var m = /^WE-L(\d)V/.exec(key || ''); return m ? PER[+m[1]] || 0 : 0; }
   function place(key) { var n = indexOf(key); return n ? { n: n, total: TOTAL } : null; }
-  return { ROAD: ROAD, AFTER: AFTER, ORDER: ORDER, TOTAL: TOTAL, get: get, indexOf: indexOf, next: next, sentences: sentences, place: place };
+  function level(key) { var n = indexOf(key); return n ? ROAD[Math.ceil(n / 6) - 1] : null; }
+  return { level: level, ROAD: ROAD, AFTER: AFTER, ORDER: ORDER, TOTAL: TOTAL, get: get, indexOf: indexOf, next: next, sentences: sentences, place: place };
 })();
 
 </script>
@@ -6222,6 +6280,8 @@ var Curriculum = (function () {
  * 단어 · 핵심문장 점수는 거의 모두 100점이라 강약을 가려내지 못해 진단에 쓰지 않습니다.
  * 웨일튜터가 주는 것은 점수까지이고, 어떤 문항을 틀렸는지는 오지 않습니다. 그래서 문항 이야기는 쓰지 않습니다.
  *
+ * 먼슬리테스트: 본사 스마트리포트의 듣기 · 읽기 · 어휘(· 쓰기 · 문법) 점수를 전국 평균과 견줍니다 (Store.grades 의 areas).
+ *
  * 학부모용에는 점수 · 안 한 횟수를 적지 않습니다. 학원 평균 이상인 영역만 '돋보인 점'에 올리고,
  * 약한 영역은 숨기지 않되 '다음 교재에서 키울 부분'으로 바꿔 말합니다. 링크에도 점수를 담지 않습니다.
  * 선생님용 숫자는 현황판 학생 창의 [성장 분석] 탭에만 나옵니다.
@@ -6235,6 +6295,25 @@ var Growth = (function () {
   var NEED = { ai: 4, wk: 2, dt: 4, 'do': 6 };   // 이보다 기록이 적으면 그 영역은 판단하지 않습니다
   var RISE = 8;                                  // 교재 앞 · 뒤 차이는 기록 수가 적어 더 크게 벌어져야 말합니다
   var STEP = 5;                                  // 이만큼 달라져야 '나아졌다'고 봅니다
+
+  /* ---------- 먼슬리테스트 (본사 스마트리포트) ---------- */
+  var TEST = { Listening: '듣기', Reading: '읽기', Voca: '어휘', Writing: '쓰기', Grammar: '문법' };
+  var GAP = 5;   // 전국 평균보다 이만큼 낮아야 보강할 영역으로 봅니다
+  function testOf(sid, key) {
+    return Store.grades({ studentId: sid }).filter(function (g) { return g.areas && WT.bookFromTitle(g.exam) === key; })[0] || null;   // 최근 것이 먼저
+  }
+  function readTest(g) {
+    if (!g) return null;
+    var up = [], low = [];
+    g.areas.forEach(function (x) {
+      if (!TEST[x[0]]) return;
+      if (x[3] == null) return;   // 전국 평균을 모르는 교재
+      if (x[1] >= x[3]) up.push(x[0]); else if (x[3] - x[1] >= GAP) low.push(x);
+    });
+    low.sort(function (a, b) { return (b[3] - b[1]) - (a[3] - a[1]); });
+    return { g: g, up: up, low: low.map(function (x) { return x[0]; }), all: up.length === g.areas.length };
+  }
+  function names(list) { return list.map(function (k) { return TEST[k]; }).join(', '); }
 
   function mean(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; }
 
@@ -6322,6 +6401,7 @@ var Growth = (function () {
       if (c >= o.c && a) { o.c = c; o.a = a; }
     }
     (r.history || []).forEach(function (h) { put(WT.bookFromTitle(h.title), h.start, h.end, 0, null); });
+    Store.grades({ studentId: r.studentId || r.id }).forEach(function (g) { put(WT.bookFromTitle(g.exam), '', String(g.registeredAt || '').slice(0, 10), 0, null); });
     Object.keys(r.log || {}).forEach(function (k) { var x = r.log[k]; put(k, x.f, x.t, x.c, x.a); });
     books(r).forEach(function (b) { if (b.rows.length >= 2) put(b.key, b.from, b.to, b.rows.length, analyze(b).a); });
     return Object.keys(m).map(function (k) { return m[k]; }).sort(function (x, y) { return Curriculum.indexOf(x.key) - Curriculum.indexOf(y.key); });
@@ -6329,14 +6409,14 @@ var Growth = (function () {
 
   function finished(r, b) {
     var last = books(r).slice(-1)[0];
-    return (last && last.key !== b.key) || (r.wt && r.wt.done === b.key) || (WT.bookKey(r) !== b.key) ||
+    return (last && last.key !== b.key) || (r.wt && r.wt.done === b.key) || (WT.bookKey(r) !== b.key) || !!testOf(r.studentId || r.id, b.key) ||
       b.rows.some(function (x) { return x.p.n === 20; });
   }
-  function enough(b) { return AREAS.filter(function (k) { return k !== 'do' && analyze(b).a[k] != null; }).length > 0; }
+  function enough(b, sid) { return (sid && !!testOf(sid, b.key)) || AREAS.filter(function (k) { return k !== 'do' && analyze(b).a[k] != null; }).length > 0; }
 
   /** 한 번 눌렀을 때 만들 교재: 끝났는데 아직 안 만든 최근 교재 → 없으면 지금 교재(중간 분석) */
   function target(r) {
-    var list = books(r).filter(enough);
+    var list = books(r).filter(function (b) { return enough(b, r.studentId || r.id); });
     var recent = U.daysAgo(30);
     for (var i = list.length - 1; i >= 0; i--) {
       if (finished(r, list[i]) && list[i].to >= recent && !(r.reports || {})[list[i].key]) return list[i];
@@ -6357,7 +6437,7 @@ var Growth = (function () {
     Store.students({ active: true }).filter(Shell.mine).forEach(function (s) {
       var r = Store.board(s.id), now = ready(s.id);
       if (!r || !r.wt) return;
-      books(r).filter(function (b) { return enough(b) && finished(r, b) && !(r.reports || {})[b.key] && !(now && now.key === b.key); })
+      books(r).filter(function (b) { return enough(b, s.id) && finished(r, b) && !(r.reports || {})[b.key] && !(now && now.key === b.key); })
         .forEach(function (b) { out.push({ s: s, key: b.key }); });
     });
     return out;
@@ -6389,7 +6469,7 @@ var Growth = (function () {
     var at = Store.summarize(sid, b.from, b.to);
     return { sid: sid, key: key, name: info.name, phonics: !!info.phonics, b: b, x: x, base: base, prev: prev, pa: pa,
       good: good, low: low, up: up, focus: focus, stretch: !low.length, promised: promised,
-      done: finished(r, b), attend: at.total >= 8 && at.rate >= 95, saved: reps[key] || null };
+      test: readTest(testOf(sid, key)), done: finished(r, b), attend: at.total >= 8 && at.rate >= 95, saved: reps[key] || null };
   }
 
   /* ---------- 학부모용 문장 ---------- */
@@ -6409,6 +6489,14 @@ var Growth = (function () {
     'do': ['마지막 단계까지 마무리하기', '배운 것을 테스트로 확인하는 마지막 단계까지 꾸준히 이어 가면, 지금의 노력이 더 또렷한 결과로 나타납니다.',
       '하원 전에 AI 테스트까지 마쳤는지 선생님이 함께 확인합니다.', '"오늘 마지막 테스트까지 했어?" 하고 가볍게 물어봐 주세요.']
   };
+  /** 먼슬리테스트에서 전국 평균보다 낮은 영역 */
+  var TFOCUS = {
+    Listening: ['듣기에 귀를 더 열기', '소리로 들었을 때 바로 알아듣는 연습을 더하면, 읽기에서 보여 준 이해력이 듣기로도 이어집니다.', '교재 음원을 듣고 따라 말하는 시간을 늘립니다.', '차 안이나 잠들기 전에 교재 음원을 5분만 틀어 주세요.'],
+    Reading: ['읽고 이해하는 힘 기르기', '문장을 끝까지 읽고 뜻을 확인하는 습관을 들이면, 문제를 푸는 정확도가 함께 올라갑니다.', '지문을 소리 내어 읽고 내용을 우리말로 말해 보게 합니다.', '아이가 읽은 이야기를 한 문장으로 들려 달라고 해 주세요.'],
+    Voca: ['단어를 탄탄하게 쌓기', '이번 교재의 단어를 조금 더 단단히 익히면 읽기와 듣기가 한결 편해집니다.', '교재 단어를 카드로 다시 확인하고 헷갈린 단어를 모아 복습합니다.', '하루에 단어 다섯 개만 함께 말해 봐 주세요.'],
+    Writing: ['문장을 직접 써 보기', '말로는 할 수 있는 문장을 글로 옮기는 연습을 더하면 표현이 훨씬 정확해집니다.', '배운 문장을 보지 않고 써 보고, 마침표와 철자까지 함께 확인합니다.', '오늘 배운 문장 하나를 공책에 써서 보여 달라고 해 주세요.'],
+    Grammar: ['문장의 규칙 다지기', '이번에 배운 규칙을 여러 문장에 바꿔 넣어 보면, 다음 교재의 문장도 스스로 만들 수 있습니다.', '헷갈린 규칙을 예문으로 다시 설명하고 비슷한 문장을 만들어 보게 합니다.', '아이가 만든 문장을 듣고 "왜 그렇게 돼?" 하고 물어봐 주세요.']
+  };
   /** 하루하루가 잘 되는 아이에게만 어울리는 문장이라, 이해 영역도 낮으면 바꿔 씁니다 */
   function focusText(d, k) {
     if (k === 'wk' && d.good.indexOf('ai') < 0) return '배운 내용을 며칠 뒤에 다시 꺼내 보는 연습을 더하면 실력이 한층 단단해집니다.';
@@ -6425,6 +6513,11 @@ var Growth = (function () {
     if (d.attend) extra.push({ t: '성실하게 자리를 지켜요', d: '이번 교재를 공부하는 동안 결석이 거의 없었습니다. 꾸준함은 영어 실력의 가장 든든한 바탕입니다.' });
     // 가장 잘한 유닛도 학원 평균을 넘을 때만 돋보였다고 말합니다
     if (d.x.best && d.x.bestV >= d.base.ai) extra.push({ t: 'Unit ' + d.x.best + '에서 특히 돋보였어요', d: '이번 교재의 네 유닛 가운데 Unit ' + d.x.best + ' 내용을 가장 자신 있게 풀어냈습니다.' });
+    if (d.test && d.test.up.length) {
+      out.unshift(d.test.all
+        ? { t: d.test.g.areas.length + '개 영역 모두 전국 평균 이상이에요', d: '교재를 마치며 본 먼슬리테스트에서 ' + names(d.test.up) + ' 모두 전국 고래영어 학생들의 평균을 넘었습니다.' }
+        : { t: names(d.test.up) + ' 영역이 전국 평균 이상이에요', d: '교재를 마치며 본 먼슬리테스트에서 전국 고래영어 학생들의 평균을 넘은 영역입니다.' });
+    }
     var all = out.slice(0, 2).concat(extra).concat(out.slice(2)).slice(0, 3);
     if (all.length) return all;
     // 평균 이상인 영역이 아직 없는 아이 — 잘한다고 부풀리지 않고, 아이 안에서 가장 나은 영역을 짚어 줍니다
@@ -6433,6 +6526,7 @@ var Growth = (function () {
   }
 
   function headline(d) {
+    if (d.test && d.test.all) return '배운 내용을 자기 실력으로 만든 교재였습니다.';
     if (d.x.rise != null && d.x.rise >= RISE) return '교재를 해 나갈수록 힘이 붙은 시간이었습니다.';
     if (d.up.length) return '지난 교재보다 한 걸음 더 자랐습니다.';
     if (d.good.length >= 3) return (d.low.length ? '여러 영역에서' : '모든 영역에서 고르게') + ' 탄탄한 모습을 보여 주었습니다.';
@@ -6443,7 +6537,7 @@ var Growth = (function () {
   /** 링크에 담기는 내용 — 문장만 있고 점수는 없습니다 */
   function build(sid, key, note) {
     var d = diagnose(sid, key), s = Store.student(sid);
-    if (!d || !s || !enough(d.b)) return null;
+    if (!d || !s || !enough(d.b, sid)) return null;
     var ac = Store.get().academy;
     var follow = d.promised.map(function (k) {
       if (d.x.a[k] == null || !d.pa || d.pa[k] == null) return null;
@@ -6456,11 +6550,11 @@ var Growth = (function () {
     var list = books(r), at = list.map(function (b) { return b.key; }).indexOf(d.key);
     var nk = (list[at + 1] || {}).key || (d.done && WT.bookKey(r) !== d.key && Curriculum.indexOf(WT.bookKey(r)) > Curriculum.indexOf(d.key) ? WT.bookKey(r) : '') || Curriculum.next(d.key);
     var nx = Curriculum.get(nk);
-    var road = journey(r).filter(function (x) { return x.key === d.key || (x.t && x.t <= d.b.to); });
+    var road = journey(r).filter(function (x) { return x.key === d.key || Curriculum.indexOf(x.key) < Curriculum.indexOf(d.key) || (x.t && x.t <= d.b.to); });
     var sen = road.reduce(function (a, x) { return a + (x.key === d.key && !d.done ? 0 : Curriculum.sentences(x.key)); }, 0);
     return { v: 2, kind: 'growth',
-      learn: cur ? { u: cur.u.filter(function (t, i) { return done[i + 1]; }), x: cur.x, ph: d.phonics } : null,
-      next: nx ? { b: (WT.bookInfo(nk) || {}).name, u: nx.u, x: nx.x, ph: /L0V/.test(nk) } : null,
+      learn: cur ? { t: cur.t, u: cur.u.filter(function (t, i) { return done[i + 1]; }), x: cur.x, ph: d.phonics } : null,
+      next: nx ? { b: (WT.bookInfo(nk) || {}).name, t: nx.t, u: nx.u, x: nx.x, ph: /L0V/.test(nk) } : null,
       place: Curriculum.place(d.key),
       road: road.map(function (x) { return [Curriculum.indexOf(x.key), (WT.bookInfo(x.key) || {}).name]; }), sen: sen,
       academy: { name: ac.name, campus: ac.campus, phone: ac.phone, address: ac.address },
@@ -6468,37 +6562,39 @@ var Growth = (function () {
       book: d.name, mid: !d.done, period: { from: d.b.from, to: d.b.to },
       head: headline(d), good: strengths(d),
       grew: d.up.map(function (k) { return NAME[k]; }), prev: d.prev && d.up.length ? (WT.bookInfo(d.prev.key) || {}).name || '' : '',
-      follow: follow, stretch: d.stretch,
-      focus: d.focus.map(function (k, i) {
+      follow: follow, stretch: d.stretch && !(d.test && d.test.low.length),
+      // 먼슬리테스트에서 드러난 영역을 먼저, 모두 합쳐 두 가지까지만
+      focus: (d.test ? d.test.low.slice(0, 2) : []).map(function (k) { return { t: TFOCUS[k][0], d: TFOCUS[k][1], a: TFOCUS[k][2], h: TFOCUS[k][3] }; })
+        .concat((d.test && d.test.low.length && d.stretch ? [] : d.focus).map(function (k) {
         return { t: FOCUS[k][0], d: (d.stretch ? '지금도 잘하고 있습니다. ' : '') + focusText(d, k) +
             (d.x.low && (k === 'ai' || k === 'wk') ? ' 특히 Unit ' + d.x.low + '(' + (Curriculum.get(d.key) || { u: [] }).u[d.x.low - 1] + ') 내용을 먼저 다시 살펴보겠습니다.' : ''),
           a: FOCUS[k][2], h: FOCUS[k][3] };
-      }),
-      n: d.x.took, note: String(note || '').trim(), issuedAt: U.ymd() };
+      })).slice(0, 2),
+      n: d.x.took, mt: !!d.test, note: String(note || '').trim(), issuedAt: U.ymd() };
   }
 
   /** 레벨 로드맵 — 여섯 레벨 36권과 그다음 과정을 한 줄기로. 지금 교재와 우리 학원에서 공부한 교재를 칠합니다 */
   function roadHtml(p) {
-    var been = {}, n = +p.place.n, e = U.esc;
+    var been = {}, n = +p.place.n, e = U.esc, now = Curriculum.ROAD[Math.ceil(n / 6) - 1];
     (p.road || []).forEach(function (x) { been[x[0]] = 1; });
     var rows = Curriculum.ROAD.map(function (l) {
       var here = n >= l.from && n < l.from + 6, sq = '';
       for (var i = l.from; i < l.from + 6; i++) sq += '<i class="' + (i === n ? 'now' : been[i] ? 'on' : '') + '"></i>';
       return '<tr' + (here ? ' class="here"' : '') + '><th scope="row">' + l.name + (here ? '<em>지금 여기</em>' : '') + '</th><td><div class="gr-sq">' + sq + '</div></td><td>' + l.kr + '</td><td>' + l.us + '</td></tr>';
     }).join('') + Curriculum.AFTER.map(function (l) {
-      return '<tr class="after"><th scope="row">' + l.name + '</th><td>' + l.vols + '</td><td>' + l.kr + '</td><td>–</td></tr>';
+      return '<tr class="after"><th scope="row">' + l.name + '</th><td>' + l.vols + '</td><td>' + l.kr + '</td><td>' + l.us + '</td></tr>';
     }).join('');
     return '<section class="gr-road"><h2>지금 우리 아이의 위치</h2>' +
-      '<p class="gr-pos">전체 36권 가운데 <b>' + n + '번째 교재, ' + e(p.book) + '</b>입니다.</p>' +
-      '<table class="gr-map"><thead><tr><th>레벨</th><th>교재 6권</th><th>학교 영어</th><th>미국 교과</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<p class="gr-pos">전체 36권 가운데 <b>' + n + '번째 교재, ' + e(p.book) + '</b>입니다. 미국 학년으로는 ' + now.us + ', Lexile ' + now.lex + ' 수준의 교재입니다.</p>' +
+      '<table class="gr-map"><thead><tr><th>레벨</th><th>교재 6권</th><th>학교 영어</th><th>미국 학년</th></tr></thead><tbody>' + rows + '</tbody></table>' +
       '<p class="gr-goal">한 달에 한 권씩 약 3년이면 36권을 마치고, <b>중학교 3학년 문법</b>까지 배웁니다.</p>' +
-      '<p class="gr-src">학교 영어는 고래영어 본사 교재 구분입니다. 미국 교과는 문법 항목을 미국 공통 교육과정(CCSS)과 견준 참고 기준이며(K는 유치원), 읽기 수준을 뜻하지 않습니다.</p></section>';
+      '<p class="gr-src">고래영어 본사 교재 소개와 커리큘럼 가이드(2024) 기준입니다. Lexile은 미국에서 쓰는 영어 읽기 지수입니다.</p></section>';
   }
   function learnHtml(title, L, lead) {
     var e = U.esc;
-    return '<section><h2>' + e(title) + '</h2>' + (lead ? '<p class="gr-lead">' + e(lead) + '</p>' : '') +
+    return '<section><h2>' + e(title) + '</h2>' + (lead || L.t ? '<p class="gr-lead">' + (lead ? '<b>' + e(lead) + '</b>' + (L.t ? ' · ' : '') : '') + e(L.t || '') + '</p>' : '') +
       '<ul class="gr-ln">' + L.u.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ul>' +
-      '<p class="gr-ex"><b>' + (L.ph ? '교재 속 단어' : '교재 속 문장') + '</b> ' + L.x.map(function (t) { return '<span lang="en">' + e(t) + '</span>'; }).join(' ') + '</p></section>';
+      '<p class="gr-ex"><b>' + (L.ph ? '대표 단어' : '대표 표현') + '</b> ' + L.x.map(function (t) { return '<span lang="en">' + e(t) + '</span>'; }).join(' ') + '</p></section>';
   }
 
   /* ---------- 분석표 화면 (학부모 · 미리보기 공용) ---------- */
@@ -6523,7 +6619,7 @@ var Growth = (function () {
       (p.road && p.road.length > 1 ? '<section><h2>고래영어와 함께 쌓아 온 기록</h2><p class="gr-lead">지금까지 교재 ' + p.road.length + '권' + (p.sen ? ', 패턴 문장 ' + (+p.sen) + '개' : '') + '를 공부했습니다.</p>' +
         '<div class="gr-been">' + p.road.map(function (x) { return '<span' + (p.place && x[0] === p.place.n ? ' class="now"' : '') + '>' + e(x[1]) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.note ? '<section><h2>선생님 한마디</h2><p class="gr-note">' + e(p.note) + '</p></section>' : '') +
-      '<footer>웨일튜터에서 직접 푼 테스트 ' + (+p.n || 0) + '회를 바탕으로 분석했습니다. 돋보인 점은 학원 평균과 아이의 학습 흐름을 함께 보고 골랐습니다.<br>' +
+      '<footer>웨일튜터에서 직접 푼 테스트 ' + (+p.n || 0) + '회' + (p.mt ? '와 먼슬리테스트' : '') + '를 바탕으로 분석했습니다. 돋보인 점은 ' + (p.mt ? '전국 평균, ' : '') + '학원 평균과 아이의 학습 흐름을 함께 보고 골랐습니다.<br>' +
         e(p.academy.name) + ' ' + e(p.academy.campus || '') + (p.academy.phone ? ' · ' + e(p.academy.phone) : '') + ' · ' + e(p.issuedAt) + '</footer></div></article>';
   }
 
@@ -6555,7 +6651,7 @@ var Growth = (function () {
     save(sid, k);
     UI.modal({
       title: s.name + ' 분석표', wide: true,
-      body: (dg.good.length ? '' : '<p class="notify-state">평균 이상인 영역이 아직 없는 학생입니다. 분석표만 보내기보다 짧은 전화 상담과 함께 전하시길 권합니다.</p>') +
+      body: (dg.good.length || (dg.test && dg.test.up.length) ? '' : '<p class="notify-state">평균 이상인 영역이 아직 없는 학생입니다. 분석표만 보내기보다 짧은 전화 상담과 함께 전하시길 권합니다.</p>') +
         '<div id="gr-prev">' + html(p) + '</div>' +
         '<label class="fld no-print" style="margin-top:16px">선생님 한마디 (안 적어도 됩니다)<textarea id="gr-note" rows="2" placeholder="예: 발표할 때 목소리가 정말 커졌어요."></textarea></label>' +
         '<p class="hint" style="margin:10px 0 0">점수와 안 한 횟수는 학부모님 화면과 링크에 들어가지 않습니다. 자세한 숫자는 학생 창의 [성장 분석] 탭에서 보세요.</p>',
@@ -6590,6 +6686,20 @@ var Growth = (function () {
       (rd ? '분석표 만들기' : sent ? '분석표 ✓ ' + U.esc(U.shortDate(sent.at)) : '중간 분석표') + '</button>';
   }
 
+  /** 먼슬리테스트 영역별 점수 (선생님용) — 전국 평균보다 낮으면 빨갛게 */
+  function testTable(sid) {
+    var list = Store.grades({ studentId: sid }).filter(function (g) { return g.areas; });
+    if (!list.length) return '';
+    var keys = Object.keys(TEST);
+    return '<div class="bd-sec"><h4>먼슬리테스트 영역별 점수</h4><div class="table-wrap" style="max-height:230px;overflow:auto"><table class="tbl" style="min-width:auto"><thead><tr><th>교재</th>' +
+      keys.map(function (k) { return '<th>' + TEST[k] + '</th>'; }).join('') + '<th>등록일</th></tr></thead><tbody>' + list.map(function (g) {
+        return '<tr><td class="nm">' + U.esc(g.exam) + '</td>' + keys.map(function (k) {
+          var x = g.areas.filter(function (y) { return y[0] === k; })[0];
+          return '<td>' + (x ? (x[3] != null && x[1] < x[3] ? '<span class="tag bad">' + x[1] + '</span>' : '<b>' + x[1] + '</b>') + (x[3] != null ? ' <small class="hint">전국 ' + x[3] + '</small>' : '') : '-') + '</td>';
+        }).join('') + '<td>' + U.esc(String(g.registeredAt).slice(2, 10).replace(/-/g, '.')) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+
   /* ---------- 선생님용 [성장 분석] 탭 ---------- */
   function tab(s, r) {
     var list = books(r || {}).filter(function (b) { return b.rows.length >= 4; }).slice(-5), d = diagnose(s.id);
@@ -6602,6 +6712,7 @@ var Growth = (function () {
           var rp = (r.reports || {})[x.key];
           return '<tr><td class="nm">' + U.esc((WT.bookInfo(x.key) || {}).name) + '</td><td>' + U.esc((x.f ? x.f.slice(2).replace(/-/g, '.') : '') + ' ~ ' + (x.t ? x.t.slice(2).replace(/-/g, '.') : '')) + '</td><td>' + U.esc(Curriculum.get(x.key).u.join(', ')) + '</td><td>' + (rp ? U.esc(U.shortDate(rp.at)) : '-') + '</td></tr>';
         }).join('') + '</tbody></table></div></div>' : '') +
+      testTable(s.id) +
       '<div class="bd-sec"><h4>교재별 변화</h4><div class="table-wrap"><table class="tbl" style="min-width:auto"><thead><tr><th>영역</th>' +
         cols.map(function (c) { return '<th>' + U.esc(c.i.name) + '<br><small>' + c.b.rows.length + '회차</small></th>'; }).join('') + '<th>학원 평균</th></tr></thead><tbody>' +
         AREAS.map(function (k) {
@@ -6621,14 +6732,304 @@ var Growth = (function () {
           var v = cd.x.a[k], p = cd.pa && cd.pa[k];
           return '<li>지난 분석표에서 챙기기로 한 「' + NAME[k] + '」: ' + (v == null || p == null ? '아직 기록이 적어 판단 전' : p + ' → ' + v + (v - p >= STEP ? ' 개선됨' : v - p <= -STEP ? ' 떨어짐, 상담 권장' : ' 비슷함')) + '</li>';
         }).join('') + '</ul></div>' +
-      '<div class="bd-sec"><h4>분석표 만들기</h4><div class="bd-chips">' + cols.slice().reverse().filter(function (c) { return enough(c.b); }).map(function (c) {
+      '<div class="bd-sec"><h4>분석표 만들기</h4><div class="bd-chips">' + cols.slice().reverse().filter(function (c) { return enough(c.b, s.id); }).map(function (c) {
         var done = (r.reports || {})[c.b.key];
         return '<button class="btn sm" data-act="growth" data-k="' + c.b.key + '">' + U.esc(c.i.name) + (done ? ' ✓' : '') + '</button>'; }).join('') + '</div></div>';
   }
 
   return { books: books, analyze: analyze, diagnose: diagnose, build: build, html: html, renderPublic: renderPublic, linkFor: linkFor,
-    archive: archive, journey: journey, pastList: pastList,
+    archive: archive, journey: journey, pastList: pastList, target: target, TFOCUS: TFOCUS,
     open: open, button: button, ready: ready, readyList: readyList, tab: tab };
+})();
+
+</script>
+<script>
+/* ===== 먼슬리 리포트카드 (2026-12-29 추가) =====
+ * 본사 [성적 등록] 화면은 학생마다 이름 · 학교 · 학년 · 시험 · 코멘트 · 단어시험 20칸을 손으로 넣어야 합니다.
+ * 여기서는 영역별 맞은 개수만 넣으면 나머지를 원생관리 기록으로 채워 카드를 만듭니다.
+ *
+ *   점수      본사와 같은 방식 — 맞은 개수 100%, 태도 점수를 넣으면 시험 50% + 태도 50%
+ *   전국평균  본사 성적표에 교재별로 고정된 값 (NAT). 확인하지 못한 교재는 비워 두고 카드에도 넣지 않습니다
+ *   학원평균  Store.grades 에 쌓인 같은 교재 성적의 평균 (3명부터)
+ *
+ * 저장은 Store.grades 한 곳에 합니다. 그래서 시험 기록 · 성장 분석표에도 그대로 이어집니다.
+ *   { exam, areas, score, rc: { m: '2026-12', c: { listening: 9, … }, at: 95 | '', note: '' } }
+ */
+var ReportCard = (function () {
+  var e = U.esc;
+  var KO = { Listening: '듣기', Reading: '읽기', Voca: '어휘', Writing: '쓰기', Grammar: '문법' };
+  /** 본사 성적 등록 화면의 영역별 문항 수 (2026-12-29 확인) */
+  function items(key) {
+    if (/^SN/.test(key)) return [['Listening', 7], ['Reading', 10], ['Voca', 20], ['Grammar', 20]];
+    if (/^WE-L0/.test(key)) return [['Listening', 10], ['Reading', 10], ['Voca', 5]];
+    var late = /^WE-L5V[2-6]$/.test(key);
+    return [['Listening', 5], ['Reading', 6], ['Voca', 6], ['Writing', late ? 6 : 4], ['Grammar', late ? 2 : 4]];
+  }
+  /** 본사 성적표의 전국 평균 — 듣기 · 읽기 · 어휘 (· 쓰기 · 문법) */
+  var NAT = {
+    'WE-L0V1': [89, 89, 87], 'WE-L0V2': [88, 87, 83], 'WE-L0V3': [91, 88, 89], 'WE-L0V4': [90, 84, 84], 'WE-L0V5': [88, 84, 85], 'WE-L0V6': [86, 81, 83],
+    'WE-L1V1': [91, 85, 90, 88, 88], 'WE-L1V2': [92, 88, 90, 85, 88], 'WE-L1V3': [91, 90, 89, 86, 85], 'WE-L1V4': [93, 91, 88, 88, 85], 'WE-L1V5': [92, 86, 90, 86, 86], 'WE-L1V6': [93, 88, 91, 84, 90],
+    'WE-L2V1': [90, 87, 90, 81, 86], 'WE-L2V2': [90, 92, 93, 86, 90], 'WE-L2V3': [92, 89, 91, 87, 81], 'WE-L2V4': [93, 92, 91, 84, 88], 'WE-L2V6': [90, 90, 92, 82, 82],
+    'WE-L3V1': [83, 90, 84, 88, 88], 'WE-L3V2': [84, 86, 82, 84, 89], 'WE-L3V3': [83, 89, 79, 86, 89], 'WE-L3V4': [80, 90, 85, 77, 81], 'WE-L3V5': [86, 88, 84, 75, 70], 'WE-L3V6': [86, 89, 87, 77, 76],
+    'WE-L4V1': [89, 89, 83, 91, 90]
+  };
+  var SN = [1, 2, 3, 4].map(function (n) { return 'SN' + n; });
+  function examName(key) {
+    if (/^SN/.test(key)) return 'Supernova ' + key.slice(2) + ' Final Test';
+    var i = WT.bookInfo(key);
+    return i ? (i.phonics ? 'Phonics vol.' + i.vol : i.name) : '';
+  }
+  function keyOf(exam) { var m = /^super\s*nova\s*(\d)/i.exec(exam || ''); return m ? 'SN' + m[1] : WT.bookFromTitle(exam); }
+  function mean(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; }
+
+  /* ---------- 저장 ---------- */
+  function find(sid, key, month) {
+    return Store.grades({ studentId: sid }).filter(function (g) { return g.rc && g.rc.m === month && keyOf(g.exam) === key; })[0] || null;
+  }
+  function areasOf(key, c, at, skipId) {
+    var same = Store.grades().filter(function (g) { return g.areas && g.id !== skipId && keyOf(g.exam) === key; });
+    return items(key).map(function (it, i) {
+      var pct = c[it[0]] / it[1] * 100, s = Math.round(at === '' || at == null ? pct : (pct + at) / 2);
+      var peers = same.map(function (g) { return g.areas.filter(function (x) { return x[0] === it[0]; })[0]; }).filter(Boolean).map(function (x) { return x[1]; });
+      return [it[0], s, peers.length >= 3 ? mean(peers) : null, NAT[key] ? NAT[key][i] : null];
+    });
+  }
+  /** c = { Listening: 9, … } · 모두 채워졌을 때만 저장합니다 */
+  function save(sid, key, month, c, at) {
+    var full = items(key).every(function (it) { return c[it[0]] !== '' && c[it[0]] != null && c[it[0]] >= 0 && c[it[0]] <= it[1]; });
+    if (!full) return null;
+    var s = Store.student(sid), g = find(sid, key, month), areas = areasOf(key, c, at, g && g.id);
+    var rec = { studentId: sid, name: s.name, school: s.school || '', grade: s.grade || '', exam: examName(key), areas: areas,
+      score: areas.reduce(function (a, x) { return a + x[1]; }, 0) + '/' + areas.length * 100 + '점',
+      rc: { m: month, c: c, at: at, note: g ? g.rc.note || '' : '' } };
+    if (g) rec.id = g.id;
+    else {
+      rec.no = ''; rec.links = []; rec.memo = ''; rec.source = '리포트카드';
+      rec.registeredAt = U.ymd() + ' ' + new Date().toTimeString().slice(0, 8);
+    }
+    Store.saveGrade(rec);
+    return find(sid, key, month);
+  }
+
+  /* ---------- 카드 내용 ---------- */
+  function autoNote(name, book, up, low, total, before) {
+    var t = name + ' 학생이 ' + book + ' 교재를 마치고 먼슬리테스트를 보았습니다. ';
+    t += up.length ? KO[up[0]] + (up[1] ? (up[0] === 'Grammar' ? '과 ' : '와 ') + KO[up[1]] : '') + ' 영역에서 특히 좋은 모습을 보여 주었습니다. ' : '끝까지 집중해서 풀어낸 모습을 칭찬해 주세요. ';
+    if (before != null && total - before >= 3) t += '지난 시험보다도 한 걸음 더 올라섰습니다. ';
+    t += low.length ? KO[low[0]] + ' 영역은 수업에서 한 번 더 챙기며 다음 교재로 이어 가겠습니다.' : '지금의 좋은 흐름을 다음 교재에서도 이어 가겠습니다.';
+    return t;
+  }
+  function build(g, hide) {
+    var s = Store.student(g.studentId), key = keyOf(g.exam), ac = Store.get().academy, cu = Curriculum.get(key), n = Curriculum.indexOf(key);
+    var total = mean(g.areas.map(function (x) { return x[1]; }));
+    var nat = g.areas.every(function (x) { return x[3] != null; }) ? mean(g.areas.map(function (x) { return x[3]; })) : null;
+    var rank = g.areas.slice().sort(function (a, b) { return (b[1] - (b[3] || 0)) - (a[1] - (a[3] || 0)); });
+    var up = rank.filter(function (x) { return x[3] != null ? x[1] >= x[3] : x[1] >= 85; }).map(function (x) { return x[0]; });
+    var low = rank.slice().reverse().filter(function (x) { return x[3] != null ? x[3] - x[1] >= 5 : x[1] < 75; }).map(function (x) { return x[0]; });
+    // 지난 먼슬리 — 같은 교재는 최근 것 하나만, 이번 시험까지 최대 6번
+    var seen = {}, hist = Store.grades({ studentId: g.studentId }).filter(function (x) {
+      var k = keyOf(x.exam); if (!x.areas || !k || seen[k] || x.registeredAt > g.registeredAt) return false; seen[k] = 1; return true;
+    }).slice(0, 6).reverse().map(function (x) { return [x.exam.replace(' Final Test', ''), mean(x.areas.map(function (y) { return y[1]; }))]; });
+    var before = hist.length > 1 ? hist[hist.length - 2][1] : null, book = g.exam.replace(' Final Test', '');
+    var nk = n && n < 36 ? Curriculum.ORDER[n] : '', nx = Curriculum.get(nk);
+    var f = Growth.TFOCUS[low[0]];
+    var star = function (v) { return Math.max(1, Math.min(5, Math.round(v / 20))) * 20; };
+    return {
+      v: 1, kind: 'card', hide: hide ? 1 : 0,
+      academy: { name: ac.name, campus: ac.campus, phone: ac.phone },
+      student: { name: s.name, grade: s.grade || '', school: s.school || '', teacher: Store.scheduleOf(s).teacher || '' },
+      m: g.rc.m, book: book, at: g.rc.at === '' || g.rc.at == null ? 0 : 1,
+      // 점수를 숨긴 카드에는 숫자를 아예 싣지 않습니다 (별 개수만)
+      areas: g.areas.map(function (x) { return hide ? [x[0], star(x[1]), null] : [x[0], x[1], x[3]]; }),
+      total: hide ? null : total, over: !hide && nat != null && total > nat ? total - nat : 0,
+      up: up.slice(0, 3), all: up.length === g.areas.length && nat != null,
+      focus: f ? { t: f[0], a: f[2], h: f[3] } : null,
+      hist: hide || hist.length < 2 ? null : hist,
+      learn: cu ? { t: cu.t, u: cu.u, x: cu.x } : null, next: nx ? { b: examName(nk), t: nx.t } : null, n: n || 0,
+      note: g.rc.note || autoNote(s.name, book, up, low, total, before)
+    };
+  }
+
+  /* ---------- 그림 ---------- */
+  function radar(a) {
+    var N = a.length, R = 78, cx = 120, cy = 104;
+    function pt(i, v) { var t = -Math.PI / 2 + i * 2 * Math.PI / N; return [(cx + Math.cos(t) * R * v / 100).toFixed(1), (cy + Math.sin(t) * R * v / 100).toFixed(1)]; }
+    function poly(f) { return a.map(function (x, i) { return pt(i, f(x)).join(','); }).join(' '); }
+    var out = [100, 75, 50, 25].map(function (v) { return '<polygon points="' + poly(function () { return v; }) + '" fill="' + (v === 100 ? '#f3f8fc' : 'none') + '" stroke="#cfdeeb"/>'; }).join('');
+    out += a.map(function (x, i) { var p = pt(i, 100); return '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#cfdeeb"/>'; }).join('');
+    if (a.every(function (x) { return x[2] != null; })) out += '<polygon points="' + poly(function (x) { return x[2]; }) + '" fill="none" stroke="#8a9bab" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    out += '<polygon points="' + poly(function (x) { return x[1]; }) + '" fill="#1685c7" fill-opacity=".24" stroke="#0b63a5" stroke-width="2.6" stroke-linejoin="round"/>';
+    out += a.map(function (x, i) {
+      var p = pt(i, x[1]), l = pt(i, 121);
+      return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.6" fill="#003C70"/><text x="' + l[0] + '" y="' + (+l[1] + 4.5) + '" text-anchor="middle">' + KO[x[0]] + '</text>';
+    }).join('');
+    return '<svg class="rc-radar" viewBox="0 0 240 ' + (N === 3 ? 174 : 200) + '" role="img" aria-label="영역별 모양">' + out + '</svg>';
+  }
+  function histHtml(h) {
+    return '<section class="rc-hist"><h3>지금까지의 먼슬리</h3><div class="rc-cols">' + h.map(function (x, i) {
+      // 60점을 바닥으로 두면 낮아 보이는 폭이 과장되므로 0점부터 그립니다
+      return '<div' + (i === h.length - 1 ? ' class="on"' : '') + '><b>' + x[1] + '</b><i style="height:' + Math.round(x[1] * .56) + 'px"></i><span>' + e(x[0]) + '</span></div>';
+    }).join('') + '</div></section>';
+  }
+  function html(p) {
+    var m = String(p.m || '').split('-'), hide = !!p.hide, a = p.areas.filter(function (x) { return KO[x[0]]; });
+    var hasNat = !hide && a.every(function (x) { return x[2] != null; });
+    var good = p.all ? a.length + '개 영역 모두 전국 평균 이상' : p.up.length ? p.up.map(function (k) { return KO[k]; }).filter(Boolean).join(' · ') : '';
+    return '<article class="rc">' +
+      '<header><div class="rc-brand"><img src="assets/img/whale-english-logo.png" alt="고래영어"><span>' + e([p.academy.name, p.academy.campus].filter(Boolean).join(' ')) + '</span></div>' +
+        '<p class="rc-kind">MONTHLY REPORT CARD<b>' + e(m[0]) + '년 ' + (+m[1] || '') + '월</b></p></header>' +
+      '<div class="rc-hero"><div><h1>' + e(p.student.name) + '</h1><p>' + e([p.student.school, p.student.grade].filter(Boolean).join(' ')) + '</p><strong>' + e(p.book) + '</strong></div>' +
+        (hide ? '' : '<div class="rc-total"><b>' + (+p.total) + '</b><span>점</span>' + (p.over ? '<em>전국 평균보다 +' + (+p.over) + '</em>' : '') + '</div>') + '</div>' +
+      '<div class="rc-body">' +
+      '<section class="rc-area">' + radar(a) + '<div class="rc-bars">' + a.map(function (x) {
+          return '<div><span>' + KO[x[0]] + '<small>' + e(x[0]) + '</small></span>' + (hide
+            ? '<b class="rc-star">' + '★★★★★'.slice(0, x[1] / 20) + '<i>' + '★★★★★'.slice(x[1] / 20) + '</i></b>'
+            : '<u><i style="width:' + (+x[1]) + '%"></i>' + (x[2] != null ? '<s style="left:' + (+x[2]) + '%"></s>' : '') + '</u><b>' + (+x[1]) + '</b>') + '</div>';
+        }).join('') + (hasNat ? '<p class="rc-key"><i></i>우리 아이<s></s>전국 고래영어 평균</p>' : '') + '</div></section>' +
+      '<div class="rc-two">' + (good ? '<section class="rc-good"><h3>이번에 돋보인 영역</h3><p><b>' + e(good) + '</b></p><p>' + (p.all ? '배운 내용을 고르게 자기 실력으로 만들었습니다.' : hasNat ? '전국 고래영어 학생들의 평균 이상으로 해낸 영역입니다.' : '이번 시험에서 가장 자신 있게 풀어낸 영역입니다.') + '</p></section>' : '') +
+        '<section class="rc-next"><h3>' + (p.focus ? '다음에 함께 챙길 부분' : '다음 목표') + '</h3>' + (p.focus
+          ? '<p><b>' + e(p.focus.t) + '</b></p><p>학원에서 ' + e(p.focus.a) + '</p><p>집에서는 ' + e(p.focus.h) + '</p>'
+          : '<p><b>' + (p.next ? e(p.next.b) + ' 도전' : '지금 실력 이어 가기') + '</b></p>' + (p.next ? '<p>' + e(p.next.t) + '</p>' : '')) + '</section></div>' +
+      '<div class="rc-two">' + (p.learn ? '<section class="rc-learn"><h3>이번 교재에서 배운 내용</h3><p><b>' + e(p.learn.t) + '</b></p><ul>' + p.learn.u.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul></section>' : '') +
+      (p.hist ? histHtml(p.hist) : '') + '</div>' +
+      (p.n ? '<section class="rc-road"><h3>고래영어 전체 과정 36권 중 ' + (+p.n) + '번째 교재를 마쳤어요</h3><div><i style="width:' + (p.n / 36 * 100).toFixed(1) + '%"></i></div></section>' : '') +
+      '<section class="rc-note"><h3>선생님 한마디</h3><p>' + e(p.note).replace(/\n/g, '<br>') + '</p>' + (p.student.teacher ? '<p class="rc-sign">' + e(p.student.teacher) + ' 선생님</p>' : '') + '</section>' +
+      '</div><footer>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + e([p.academy.name, p.academy.phone].filter(Boolean).join(' · ')) + '</footer></article>';
+  }
+  function renderPublic(el, p) {
+    document.title = p.student.name + ' ' + p.book + ' 리포트카드 · ' + p.academy.name;
+    el.innerHTML = '<div class="share-view">' + html(p) + '<div class="row end no-print" style="margin-top:16px"><button class="btn" id="rc-pr">인쇄 / PDF 저장</button></div></div>';
+    el.querySelector('#rc-pr').addEventListener('click', function () { window.print(); });
+  }
+
+  /* ---------- 카드 창 (한 명 또는 여러 명) ---------- */
+  function hidePref(v) {
+    try { if (v !== undefined) localStorage.setItem('gorae-rc-hide', v ? '1' : ''); return localStorage.getItem('gorae-rc-hide') === '1'; } catch (x) { return !!v; }
+  }
+  function kakao(p) {
+    return '안녕하세요, ' + [p.academy.name, p.academy.campus].filter(Boolean).join(' ') + '입니다.\n' + p.student.name + ' 학생의 ' + p.book + ' 먼슬리 리포트카드를 보내드립니다.\n\n' + Growth.linkFor(p);
+  }
+  function open(ids, after) {
+    var one = ids.length === 1, hide = hidePref();
+    var cards = function () { return ids.map(function (id) { return build(Store.gradeRecord(id), hide); }); };
+    UI.modal({
+      title: one ? Store.gradeRecord(ids[0]).name + ' 리포트카드' : '리포트카드 ' + ids.length + '장', wide: true,
+      body: '<label class="chk no-print" style="display:inline-flex;gap:7px;align-items:center;margin-bottom:12px"><input type="checkbox" id="rc-hide"' + (hide ? ' checked' : '') + '> 점수 대신 별로 보여 주기</label>' +
+        '<div id="gr-prev"></div>' +
+        (one ? '<label class="fld no-print" style="margin-top:16px">선생님 한마디 (고치면 바로 저장됩니다)<textarea id="rc-note" rows="3"></textarea></label>' : ''),
+      footer: '<button class="btn" id="rc-print">인쇄 / PDF' + (one ? '' : ' (한 명당 1장)') + '</button>' + (one ? '<a class="btn" id="rc-view" target="_blank" rel="noopener">학부모 화면 보기</a><button class="btn primary" id="rc-copy">카톡으로 보낼 글 복사</button>' : ''),
+      onMount: function (w) {
+        var prev = w.querySelector('#gr-prev'), ta = w.querySelector('#rc-note');
+        function draw() {
+          var list = cards(); prev.innerHTML = list.map(html).join('');
+          if (one) w.querySelector('#rc-view').href = Growth.linkFor(list[0]);
+        }
+        draw();
+        w.querySelector('#rc-hide').addEventListener('change', function (ev) { hide = ev.target.checked; hidePref(hide); draw(); });
+        if (one) {
+          ta.value = cards()[0].note;
+          ta.addEventListener('change', function () { var g = Store.gradeRecord(ids[0]); Store.saveGrade({ id: g.id, rc: Object.assign({}, g.rc, { note: ta.value.trim() }) }); draw(); });
+          ta.addEventListener('input', function () { var x = prev.querySelector('.rc-note p'); if (x) x.textContent = ta.value; });
+          w.querySelector('#rc-copy').addEventListener('click', function () {
+            U.copy(kakao(cards()[0])).then(function () { UI.toast('복사했습니다. 카톡에 붙여 넣어 주세요.'); })
+              .catch(function () { UI.toast('복사에 실패했습니다. 학부모 화면을 열어 주소를 복사해 주세요.', true); });
+          });
+        }
+        w.querySelector('#rc-print').addEventListener('click', function () { document.body.classList.add('gr-printing'); window.print(); document.body.classList.remove('gr-printing'); });
+      }
+    });
+    if (after) after();
+  }
+
+  /* ---------- 입력 화면 ([성적 관리] → [리포트카드]) ---------- */
+  var st = { cls: '', month: U.ymd().slice(0, 7), pick: {} }, draft = {};
+  function bookOf(s) {
+    if (st.pick[s.id]) return st.pick[s.id];
+    var made = Store.grades({ studentId: s.id }).filter(function (g) { return g.rc && g.rc.m === st.month; })[0];
+    if (made) return keyOf(made.exam);
+    var r = Store.board(s.id), b = r && Growth.target(r);
+    return (b && b.key) || (r && WT.bookKey(r)) || '';
+  }
+  /** 웨일튜터 수업 참여율 — 태도 점수를 채울 때 씁니다 */
+  function attend(sid, key) {
+    var r = Store.board(sid), b = r && Growth.books(r).filter(function (x) { return x.key === key; })[0];
+    return b ? Growth.analyze(b).a['do'] : null;
+  }
+  function options(key) {
+    var h = '<option value="">교재 선택</option>';
+    for (var i = 1; i <= 36; i++) { var k = Curriculum.ORDER[i - 1]; h += '<option value="' + k + '"' + (k === key ? ' selected' : '') + '>' + e(examName(k)) + '</option>'; }
+    return h + SN.map(function (k) { return '<option value="' + k + '"' + (k === key ? ' selected' : '') + '>슈퍼노바 ' + k.slice(2) + '</option>'; }).join('');
+  }
+  function rowHtml(s) {
+    var key = bookOf(s), g = key && find(s.id, key, st.month), d = draft[s.id + key] || (g ? { c: g.rc.c, at: g.rc.at } : { c: {}, at: '' });
+    return '<div class="rc-row' + (g ? ' done' : '') + '" data-sid="' + s.id + '" data-key="' + key + '"><div class="rc-who"><b>' + e(s.name) + '</b><select data-book aria-label="' + e(s.name) + ' 교재">' + options(key) + '</select></div>' +
+      '<div class="rc-in">' + (key ? items(key).map(function (it) {
+        return '<label>' + KO[it[0]] + '<span><input type="text" inputmode="numeric" maxlength="2" data-a="' + it[0] + '" data-max="' + it[1] + '" value="' + (d.c[it[0]] == null ? '' : d.c[it[0]]) + '">/' + it[1] + '</span></label>';
+      }).join('') + '<label class="at">태도<span><input type="text" inputmode="numeric" maxlength="3" data-at data-max="100" value="' + (d.at == null ? '' : d.at) + '">점</span></label>' : '<span class="hint">교재를 고르면 입력칸이 나옵니다</span>') + '</div>' +
+      '<div class="rc-act">' + (g ? '<b>' + mean(g.areas.map(function (x) { return x[1]; })) + '점</b><button class="btn sm primary" data-card="' + g.id + '">카드 보기</button>' : '<span class="hint">맞은 개수 입력</span>') + '</div></div>';
+  }
+  function students() {
+    return Store.students({ active: true }).filter(function (s) { return Shell.mine(s) && (!st.cls || s.classId === st.cls); });
+  }
+  function render(root) {
+    var list = students(), made = [];
+    list.forEach(function (s) { var k = bookOf(s), g = k && find(s.id, k, st.month); if (g) made.push(g.id); });
+    root.innerHTML = '<div class="card"><div class="card-b"><div class="row between" style="gap:10px;flex-wrap:wrap"><div class="row" style="gap:8px;flex-wrap:wrap">' +
+        '<select id="rc-cls" aria-label="반" style="width:180px"><option value="">전체 학생</option>' + Store.classes().map(function (c) { return '<option value="' + c.id + '"' + (st.cls === c.id ? ' selected' : '') + '>' + e(c.name) + '</option>'; }).join('') + '</select>' +
+        '<input type="month" style="width:170px" id="rc-month" aria-label="시험 월" value="' + st.month + '"></div>' +
+        '<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" id="rc-at">태도 자동 채우기</button><button class="btn primary" id="rc-all"' + (made.length ? '' : ' disabled') + '>완성된 카드 ' + made.length + '장 한꺼번에 보기 · 인쇄</button></div></div>' +
+      '<p class="hint" style="margin:12px 0 0">시험지에서 <b>맞은 개수</b>만 넣으세요. 숫자를 넣으면 다음 칸으로 넘어가고, 마지막 칸까지 채우면 저장되어 카드가 완성됩니다. 태도는 비워 두면 시험 점수만 쓰고, 넣으면 시험 50% + 태도 50%로 계산합니다.</p></div></div>' +
+      '<div class="rc-list">' + (list.length ? list.map(rowHtml).join('') : '<div class="card"><div class="card-b"><p class="hint">학생이 없습니다.</p></div></div>') + '</div>';
+    root.querySelector('#rc-cls').addEventListener('change', function (ev) { st.cls = ev.target.value; render(root); });
+    root.querySelector('#rc-month').addEventListener('change', function (ev) { if (/^\d{4}-\d{2}$/.test(ev.target.value)) { st.month = ev.target.value; st.pick = {}; draft = {}; render(root); } });
+    root.querySelector('#rc-all').addEventListener('click', function () { open(made); });
+    root.querySelector('#rc-at').addEventListener('click', function () {
+      var n = 0;
+      root.querySelectorAll('.rc-row').forEach(function (row) {
+        var i = row.querySelector('[data-at]'), v = i && i.value === '' ? attend(row.getAttribute('data-sid'), row.getAttribute('data-key')) : null;
+        if (v != null) { i.value = v; n++; take(row); }
+      });
+      render(root);
+      UI.toast(n ? n + '명의 태도 칸을 웨일튜터 수업 참여율로 채웠습니다.' : '채울 수 있는 수업 기록이 없습니다.', !n);
+    });
+    /** 줄 하나를 읽어 저장. 다 채워졌으면 기록을 돌려줍니다 */
+    function take(row) {
+      var sid = row.getAttribute('data-sid'), key = row.getAttribute('data-key'), c = {}, at = row.querySelector('[data-at]').value;
+      row.querySelectorAll('[data-a]').forEach(function (i) { if (i.value !== '') c[i.getAttribute('data-a')] = +i.value; });
+      at = at === '' ? '' : +at;
+      draft[sid + key] = { c: c, at: at };
+      var g = save(sid, key, st.month, c, at);
+      if (g) delete draft[sid + key];
+      return g;
+    }
+    var box = root.querySelector('.rc-list');
+    function refresh(row) {
+      var s = Store.student(row.getAttribute('data-sid')), t = document.createElement('div');
+      t.innerHTML = rowHtml(s);
+      row.classList.toggle('done', t.firstChild.classList.contains('done'));
+      row.querySelector('.rc-act').innerHTML = t.querySelector('.rc-act').innerHTML;
+      made = students().map(function (x) { var k = bookOf(x), g = k && find(x.id, k, st.month); return g ? g.id : ''; }).filter(Boolean);
+      var b = root.querySelector('#rc-all'); b.disabled = !made.length; b.textContent = '완성된 카드 ' + made.length + '장 한꺼번에 보기 · 인쇄';
+    }
+    box.addEventListener('input', function (ev) {
+      var i = ev.target; if (i.tagName !== 'INPUT') return;
+      var max = +i.getAttribute('data-max'), v = i.value.replace(/\D/g, '');
+      if (v !== '' && +v > max) { UI.toast('이 영역은 ' + max + (max === 100 ? '점' : '문항') + '까지입니다.', true); v = ''; }
+      i.value = v;
+      var row = i.closest('.rc-row'); take(row); refresh(row);
+      // 더 이어 칠 숫자가 없으면 다음 칸으로 (10문항에서 1은 10일 수도 있어 기다립니다)
+      if (v !== '' && !i.hasAttribute('data-at') && +(v + '0') > max) next(i);
+    });
+    function next(i) { var all = [].slice.call(box.querySelectorAll('[data-a]')), n = all[all.indexOf(i) + 1]; if (n) { n.focus(); n.select(); } }
+    box.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && ev.target.hasAttribute('data-a')) { ev.preventDefault(); next(ev.target); } });
+    box.addEventListener('change', function (ev) {
+      if (!ev.target.hasAttribute('data-book')) return;
+      st.pick[ev.target.closest('.rc-row').getAttribute('data-sid')] = ev.target.value; render(root);
+    });
+    box.addEventListener('click', function (ev) { var b = ev.target.closest('[data-card]'); if (b) open([b.getAttribute('data-card')]); });
+  }
+
+  return { render: render, renderPublic: renderPublic, build: build, html: html, save: save, items: items, keyOf: keyOf, open: open };
 })();
 
 </script>
@@ -16669,6 +17070,7 @@ Views.share = (function () {
         '</div></div></div>';
       return;
     }
+    if (rep.kind === 'card') { ReportCard.renderPublic(el, rep); return; }   // 먼슬리 리포트카드
     if (rep.kind === 'growth') { Growth.renderPublic(el, rep); return; }   // 교재별 성장 분석표
     document.title = rep.student.name + (rep.kind === 'reading' ? ' 독서 리포트 · ' : ' 학습 리포트 · ') + rep.academy.name;
     el.innerHTML = '<div class="share-view">' + reportHtml(rep) +
@@ -16694,12 +17096,13 @@ window.Views = window.Views || {};
 Views.grades = (function () {
 
   var TABS = [
+    { id: 'cards',   label: '리포트카드' },
     { id: 'records', label: '시험 기록' },
     { id: 'counsel', label: '상담 이력' },
     { id: 'stats',   label: '통계' },
     { id: 'report',  label: '학부모 리포트' }
   ];
-  var tab = 'records';
+  var tab = 'cards';
   var appliedHash = '';     // 주소에 적힌 탭·학생은 주소가 바뀌었을 때 한 번만 따릅니다
   var host = null;
   var pendingImport = null; // 확장 프로그램이 보낸, 아직 확인하지 않은 성적
@@ -16712,6 +17115,7 @@ Views.grades = (function () {
 
   function title() { return '성적 관리'; }
   function sub() {
+    if (tab === 'cards') return '먼슬리테스트 맞은 개수만 넣으면 리포트카드가 완성됩니다';
     if (tab === 'stats') return Views.stats.sub();
     if (tab === 'report') return Views.share.sub();
     if (tab === 'counsel') return '학생별 상담 내용과 다음 확인(팔로우업)을 이어서 기록합니다';
@@ -16763,10 +17167,11 @@ Views.grades = (function () {
               (unlinked ? ' · <b style="color:#963934">명부에 연결 안 된 기록 ' + unlinked + '건</b>' : '') +
             '</div></div>' +
           '<div class="sp"></div>' +
+          '<button class="btn primary" id="gr-hq">스마트리포트 가져오기</button>' +
           '<button class="btn" id="gr-ext">확장 프로그램 안내</button>' +
           '<button class="btn" id="gr-paste">표 붙여넣기로 가져오기</button>' +
           '<button class="btn" id="gr-csv">CSV 내보내기</button>' +
-          '<button class="btn primary" id="gr-add">+ 직접 입력</button>' +
+          '<button class="btn" id="gr-add">+ 직접 입력</button>' +
         '</div></div></div>' +
 
       '<div class="card"><div class="card-b" style="padding-bottom:8px">' +
@@ -16816,6 +17221,7 @@ Views.grades = (function () {
     });
     root.querySelector('#gr-stu').addEventListener('change', function (e) { rf.studentId = e.target.value; redraw(); });
     root.querySelector('#gr-unlinked').addEventListener('change', function (e) { rf.unlinked = e.target.checked; redraw(); });
+    root.querySelector('#gr-hq').addEventListener('click', openHq);
     root.querySelector('#gr-ext').addEventListener('click', openExtensionHelp);
     root.querySelector('#gr-paste').addEventListener('click', openPaste);
     root.querySelector('#gr-add').addEventListener('click', function () { openGradeForm(null); });
@@ -17106,6 +17512,96 @@ Views.grades = (function () {
     else location.hash = '#/grades?tab=records';
   });
 
+  /* ---------- 스마트리포트 북마크 (2026-12-29 추가) ----------
+   * 본사 스마트리포트 목록(englishwhale.com/pt/grade_list.php)에서 누르는 북마크입니다.
+   * 원장님이 로그인한 그 화면 안에서 성적표를 읽어, 이 창으로 넘깁니다. 비밀번호와 쿠키는 읽지 않습니다.
+   * 순서: 북마크 → 이 창에 hello → 이미 있는 성적 목록을 돌려줌 → 새 성적표만 읽어서 보냄 → 저장 */
+  var HQ = 'https://englishwhale.com';
+  function hqSource() {
+    var f = function () {
+      var T = '__STAFF__';
+      if (!/englishwhale\.com$/.test(location.hostname) || location.pathname.indexOf('/pt/grade_list.php') < 0) { alert('고래영어 본사 홈페이지의 스마트리포트 목록에서 눌러 주세요.'); return; }
+      var w = window.open(T + '/#/grades?tab=records', 'gorae_wt');
+      if (!w) { alert('새 창이 막혀 있습니다. 주소창 오른쪽에서 팝업을 허용한 뒤 다시 눌러 주세요.'); return; }
+      var bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;z-index:2147483647;left:50%;top:18px;transform:translateX(-50%);background:#003C70;color:#fff;padding:14px 22px;border-radius:12px;font:700 15px sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.3)';
+      document.body.appendChild(bar);
+      var say = function (t) { bar.textContent = t; };
+      say('원생관리에 연결하는 중…');
+      var txt = function (n) { return String(n ? n.textContent : '').replace(/\s+/g, ' ').trim(); };
+      var rows = [].slice.call(document.querySelectorAll('tr[ged_idx]')).map(function (tr) {
+        var c = [].slice.call(tr.children).map(txt), id = tr.getAttribute('ged_idx');
+        return { no: c[0], name: c[1], school: c[2], grade: c[3], exam: c[4], registeredAt: c[c.length - 1], links: [{ label: '성적표', url: location.origin + '/pt/report/main.php?idx=' + id }], id: id };
+      });
+      var areas = function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html'), o = [];
+        [].slice.call(d.querySelectorAll('tr')).forEach(function (tr) {
+          var c = [].slice.call(tr.children).map(txt);
+          if (c.length === 4 && /^(Listening|Reading|Voca|Writing|Grammar)$/.test(c[0]) && c.slice(1).every(function (v) { return /^\d+(\.\d+)?$/.test(v); })) o.push([c[0], +c[1], +c[2], +c[3]]);
+        });
+        return o;
+      };
+      var started = false, done = false, n = 0;
+      addEventListener('message', function (e) {
+        if (e.origin !== T || !e.data) return;
+        if (e.data.type === 'gorae-hq-known' && !started) {
+          started = true;
+          var has = {}; (e.data.keys || []).forEach(function (k) { has[k] = 1; });
+          var q = rows.filter(function (r) { return !has[[r.name, r.exam, r.registeredAt].join('|')]; }), all = q.slice(), k = 0;
+          var one = function () {
+            var r = q.shift();
+            if (!r) return null;
+            return fetch('/pt/report/main.php?idx=' + r.id, { credentials: 'include' }).then(function (x) { return x.text(); }).then(function (h) { r.areas = areas(h); }).catch(function () {})
+              .then(function () { say('성적표 읽는 중… ' + (++k) + ' / ' + all.length); return one(); });
+          };
+          Promise.all([one(), one(), one()]).then(function () { say('원생관리에 저장하는 중…'); w.postMessage({ type: 'gorae-hq-grades', rows: all }, T); });
+        }
+        if (e.data.type === 'gorae-hq-done') { done = true; say(e.data.text); setTimeout(function () { bar.remove(); }, 8000); }
+      });
+      var iv = setInterval(function () {
+        if (started || done) return clearInterval(iv);
+        if (++n > 120) { clearInterval(iv); say('원생관리 창이 응답하지 않습니다. 원생관리에 로그인한 뒤 다시 눌러 주세요.'); return; }
+        try { w.postMessage({ type: 'gorae-hq-hello' }, T); } catch (x) {}
+      }, 500);
+    };
+    return '(' + String(f).replace('__STAFF__', location.protocol === 'file:' ? 'https://staff.whalejinju.kr' : location.origin) + ')()';
+  }
+  function hqHref() { return 'javascript:' + encodeURIComponent(hqSource().replace(/\s*\n\s*/g, ' ')); }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== HQ) return;
+    if (!e.data || !e.source) return;
+    if (Sync.isCloud() && !Sync.currentUser()) return;   // 로그인 전에는 답하지 않습니다 (북마크가 기다립니다)
+    if (e.data.type === 'gorae-hq-hello') {
+      e.source.postMessage({ type: 'gorae-hq-known', keys: Store.grades().filter(function (g) { return g.areas; }).map(gradeKey) }, e.origin);
+    }
+    if (e.data.type === 'gorae-hq-grades') {
+      var rows = (Array.isArray(e.data.rows) ? e.data.rows : []).slice(0, 5000).map(function (r) {
+        r.links = (r.links || []).filter(function (l) { return String(l.url).indexOf(HQ + '/') === 0; });
+        return r;
+      });
+      var res = Store.importGrades(rows, '스마트리포트');
+      var text = rows.length ? '원생관리에 저장했습니다. 새 성적 ' + res.added + '건' + (res.updated ? ' · 보완 ' + res.updated + '건' : '') : '새로 올라온 성적표가 없습니다.';
+      e.source.postMessage({ type: 'gorae-hq-done', text: text }, e.origin);
+      UI.toast(text);
+      if (location.hash.indexOf('#/grades') === 0 && host) render(host);
+    }
+  });
+
+  function openHq() {
+    UI.modal({
+      title: '스마트리포트 성적 가져오기',
+      body: '<p class="hint" style="margin:0 0 12px">본사 성적표의 듣기 · 읽기 · 어휘 · 쓰기 · 문법 점수가 학생별로 쌓이고, 학부모 분석표에 자동으로 쓰입니다. 이미 가져온 성적은 건너뜁니다.</p>' +
+        '<ol class="install-steps"><li><b>처음 한 번만</b> 아래 버튼을 크롬 북마크바로 끌어다 놓습니다. 북마크바가 안 보이면 Ctrl+Shift+B를 누르세요.<br>' +
+          '<a class="btn primary" id="gr-bm" draggable="true" style="margin:8px 0" href="' + U.esc(hqHref()) + '">🐳 성적표 원생관리로 보내기</a></li>' +
+        '<li><a href="' + HQ + '/pt/grade_list.php" target="_blank" rel="noopener" style="color:#215a86;font-weight:600">본사 스마트리포트 목록</a>을 열고 로그인합니다.</li>' +
+        '<li>북마크바의 <b>🐳 성적표 원생관리로 보내기</b>를 누릅니다.</li></ol>',
+      onMount: function (w) {
+        w.querySelector('#gr-bm').addEventListener('click', function (e) { e.preventDefault(); UI.toast('누르지 말고 북마크바로 끌어다 놓아 주세요.', true); });
+      }
+    });
+  }
+
   /* ============================================================
    * ② 상담 이력
    * ============================================================ */
@@ -17370,9 +17866,10 @@ Views.grades = (function () {
     el.innerHTML = '';
     el.insertAdjacentHTML('afterbegin', tabsHtml());
     var root = document.createElement('div');
-    if (tab === 'stats' || tab === 'report') root.style.marginTop = '16px';
+    if (tab === 'cards' || tab === 'stats' || tab === 'report') root.style.marginTop = '16px';
     el.appendChild(root);
-    if (tab === 'stats') Views.stats.render(root);
+    if (tab === 'cards') ReportCard.render(root);
+    else if (tab === 'stats') Views.stats.render(root);
     else if (tab === 'report') Views.share.render(root);
     else if (tab === 'counsel') renderCounsel(root);
     else renderRecords(root);

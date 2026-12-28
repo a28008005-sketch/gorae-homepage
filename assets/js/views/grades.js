@@ -10,12 +10,13 @@ window.Views = window.Views || {};
 Views.grades = (function () {
 
   var TABS = [
+    { id: 'cards',   label: '리포트카드' },
     { id: 'records', label: '시험 기록' },
     { id: 'counsel', label: '상담 이력' },
     { id: 'stats',   label: '통계' },
     { id: 'report',  label: '학부모 리포트' }
   ];
-  var tab = 'records';
+  var tab = 'cards';
   var appliedHash = '';     // 주소에 적힌 탭·학생은 주소가 바뀌었을 때 한 번만 따릅니다
   var host = null;
   var pendingImport = null; // 확장 프로그램이 보낸, 아직 확인하지 않은 성적
@@ -28,6 +29,7 @@ Views.grades = (function () {
 
   function title() { return '성적 관리'; }
   function sub() {
+    if (tab === 'cards') return '먼슬리테스트 맞은 개수만 넣으면 리포트카드가 완성됩니다';
     if (tab === 'stats') return Views.stats.sub();
     if (tab === 'report') return Views.share.sub();
     if (tab === 'counsel') return '학생별 상담 내용과 다음 확인(팔로우업)을 이어서 기록합니다';
@@ -79,10 +81,11 @@ Views.grades = (function () {
               (unlinked ? ' · <b style="color:#963934">명부에 연결 안 된 기록 ' + unlinked + '건</b>' : '') +
             '</div></div>' +
           '<div class="sp"></div>' +
+          '<button class="btn primary" id="gr-hq">스마트리포트 가져오기</button>' +
           '<button class="btn" id="gr-ext">확장 프로그램 안내</button>' +
           '<button class="btn" id="gr-paste">표 붙여넣기로 가져오기</button>' +
           '<button class="btn" id="gr-csv">CSV 내보내기</button>' +
-          '<button class="btn primary" id="gr-add">+ 직접 입력</button>' +
+          '<button class="btn" id="gr-add">+ 직접 입력</button>' +
         '</div></div></div>' +
 
       '<div class="card"><div class="card-b" style="padding-bottom:8px">' +
@@ -132,6 +135,7 @@ Views.grades = (function () {
     });
     root.querySelector('#gr-stu').addEventListener('change', function (e) { rf.studentId = e.target.value; redraw(); });
     root.querySelector('#gr-unlinked').addEventListener('change', function (e) { rf.unlinked = e.target.checked; redraw(); });
+    root.querySelector('#gr-hq').addEventListener('click', openHq);
     root.querySelector('#gr-ext').addEventListener('click', openExtensionHelp);
     root.querySelector('#gr-paste').addEventListener('click', openPaste);
     root.querySelector('#gr-add').addEventListener('click', function () { openGradeForm(null); });
@@ -422,6 +426,96 @@ Views.grades = (function () {
     else location.hash = '#/grades?tab=records';
   });
 
+  /* ---------- 스마트리포트 북마크 (2026-12-29 추가) ----------
+   * 본사 스마트리포트 목록(englishwhale.com/pt/grade_list.php)에서 누르는 북마크입니다.
+   * 원장님이 로그인한 그 화면 안에서 성적표를 읽어, 이 창으로 넘깁니다. 비밀번호와 쿠키는 읽지 않습니다.
+   * 순서: 북마크 → 이 창에 hello → 이미 있는 성적 목록을 돌려줌 → 새 성적표만 읽어서 보냄 → 저장 */
+  var HQ = 'https://englishwhale.com';
+  function hqSource() {
+    var f = function () {
+      var T = '__STAFF__';
+      if (!/englishwhale\.com$/.test(location.hostname) || location.pathname.indexOf('/pt/grade_list.php') < 0) { alert('고래영어 본사 홈페이지의 스마트리포트 목록에서 눌러 주세요.'); return; }
+      var w = window.open(T + '/#/grades?tab=records', 'gorae_wt');
+      if (!w) { alert('새 창이 막혀 있습니다. 주소창 오른쪽에서 팝업을 허용한 뒤 다시 눌러 주세요.'); return; }
+      var bar = document.createElement('div');
+      bar.style.cssText = 'position:fixed;z-index:2147483647;left:50%;top:18px;transform:translateX(-50%);background:#003C70;color:#fff;padding:14px 22px;border-radius:12px;font:700 15px sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.3)';
+      document.body.appendChild(bar);
+      var say = function (t) { bar.textContent = t; };
+      say('원생관리에 연결하는 중…');
+      var txt = function (n) { return String(n ? n.textContent : '').replace(/\s+/g, ' ').trim(); };
+      var rows = [].slice.call(document.querySelectorAll('tr[ged_idx]')).map(function (tr) {
+        var c = [].slice.call(tr.children).map(txt), id = tr.getAttribute('ged_idx');
+        return { no: c[0], name: c[1], school: c[2], grade: c[3], exam: c[4], registeredAt: c[c.length - 1], links: [{ label: '성적표', url: location.origin + '/pt/report/main.php?idx=' + id }], id: id };
+      });
+      var areas = function (h) {
+        var d = new DOMParser().parseFromString(h, 'text/html'), o = [];
+        [].slice.call(d.querySelectorAll('tr')).forEach(function (tr) {
+          var c = [].slice.call(tr.children).map(txt);
+          if (c.length === 4 && /^(Listening|Reading|Voca|Writing|Grammar)$/.test(c[0]) && c.slice(1).every(function (v) { return /^\d+(\.\d+)?$/.test(v); })) o.push([c[0], +c[1], +c[2], +c[3]]);
+        });
+        return o;
+      };
+      var started = false, done = false, n = 0;
+      addEventListener('message', function (e) {
+        if (e.origin !== T || !e.data) return;
+        if (e.data.type === 'gorae-hq-known' && !started) {
+          started = true;
+          var has = {}; (e.data.keys || []).forEach(function (k) { has[k] = 1; });
+          var q = rows.filter(function (r) { return !has[[r.name, r.exam, r.registeredAt].join('|')]; }), all = q.slice(), k = 0;
+          var one = function () {
+            var r = q.shift();
+            if (!r) return null;
+            return fetch('/pt/report/main.php?idx=' + r.id, { credentials: 'include' }).then(function (x) { return x.text(); }).then(function (h) { r.areas = areas(h); }).catch(function () {})
+              .then(function () { say('성적표 읽는 중… ' + (++k) + ' / ' + all.length); return one(); });
+          };
+          Promise.all([one(), one(), one()]).then(function () { say('원생관리에 저장하는 중…'); w.postMessage({ type: 'gorae-hq-grades', rows: all }, T); });
+        }
+        if (e.data.type === 'gorae-hq-done') { done = true; say(e.data.text); setTimeout(function () { bar.remove(); }, 8000); }
+      });
+      var iv = setInterval(function () {
+        if (started || done) return clearInterval(iv);
+        if (++n > 120) { clearInterval(iv); say('원생관리 창이 응답하지 않습니다. 원생관리에 로그인한 뒤 다시 눌러 주세요.'); return; }
+        try { w.postMessage({ type: 'gorae-hq-hello' }, T); } catch (x) {}
+      }, 500);
+    };
+    return '(' + String(f).replace('__STAFF__', location.protocol === 'file:' ? 'https://staff.whalejinju.kr' : location.origin) + ')()';
+  }
+  function hqHref() { return 'javascript:' + encodeURIComponent(hqSource().replace(/\s*\n\s*/g, ' ')); }
+
+  window.addEventListener('message', function (e) {
+    if (e.origin !== HQ) return;
+    if (!e.data || !e.source) return;
+    if (Sync.isCloud() && !Sync.currentUser()) return;   // 로그인 전에는 답하지 않습니다 (북마크가 기다립니다)
+    if (e.data.type === 'gorae-hq-hello') {
+      e.source.postMessage({ type: 'gorae-hq-known', keys: Store.grades().filter(function (g) { return g.areas; }).map(gradeKey) }, e.origin);
+    }
+    if (e.data.type === 'gorae-hq-grades') {
+      var rows = (Array.isArray(e.data.rows) ? e.data.rows : []).slice(0, 5000).map(function (r) {
+        r.links = (r.links || []).filter(function (l) { return String(l.url).indexOf(HQ + '/') === 0; });
+        return r;
+      });
+      var res = Store.importGrades(rows, '스마트리포트');
+      var text = rows.length ? '원생관리에 저장했습니다. 새 성적 ' + res.added + '건' + (res.updated ? ' · 보완 ' + res.updated + '건' : '') : '새로 올라온 성적표가 없습니다.';
+      e.source.postMessage({ type: 'gorae-hq-done', text: text }, e.origin);
+      UI.toast(text);
+      if (location.hash.indexOf('#/grades') === 0 && host) render(host);
+    }
+  });
+
+  function openHq() {
+    UI.modal({
+      title: '스마트리포트 성적 가져오기',
+      body: '<p class="hint" style="margin:0 0 12px">본사 성적표의 듣기 · 읽기 · 어휘 · 쓰기 · 문법 점수가 학생별로 쌓이고, 학부모 분석표에 자동으로 쓰입니다. 이미 가져온 성적은 건너뜁니다.</p>' +
+        '<ol class="install-steps"><li><b>처음 한 번만</b> 아래 버튼을 크롬 북마크바로 끌어다 놓습니다. 북마크바가 안 보이면 Ctrl+Shift+B를 누르세요.<br>' +
+          '<a class="btn primary" id="gr-bm" draggable="true" style="margin:8px 0" href="' + U.esc(hqHref()) + '">🐳 성적표 원생관리로 보내기</a></li>' +
+        '<li><a href="' + HQ + '/pt/grade_list.php" target="_blank" rel="noopener" style="color:#215a86;font-weight:600">본사 스마트리포트 목록</a>을 열고 로그인합니다.</li>' +
+        '<li>북마크바의 <b>🐳 성적표 원생관리로 보내기</b>를 누릅니다.</li></ol>',
+      onMount: function (w) {
+        w.querySelector('#gr-bm').addEventListener('click', function (e) { e.preventDefault(); UI.toast('누르지 말고 북마크바로 끌어다 놓아 주세요.', true); });
+      }
+    });
+  }
+
   /* ============================================================
    * ② 상담 이력
    * ============================================================ */
@@ -686,9 +780,10 @@ Views.grades = (function () {
     el.innerHTML = '';
     el.insertAdjacentHTML('afterbegin', tabsHtml());
     var root = document.createElement('div');
-    if (tab === 'stats' || tab === 'report') root.style.marginTop = '16px';
+    if (tab === 'cards' || tab === 'stats' || tab === 'report') root.style.marginTop = '16px';
     el.appendChild(root);
-    if (tab === 'stats') Views.stats.render(root);
+    if (tab === 'cards') ReportCard.render(root);
+    else if (tab === 'stats') Views.stats.render(root);
     else if (tab === 'report') Views.share.render(root);
     else if (tab === 'counsel') renderCounsel(root);
     else renderRecords(root);

@@ -27,6 +27,7 @@ worksheet.js     북리포트 워크시트 생성기 (Worksheet)
 views/*.js       화면 — 각각 { title(), sub(), render(el) } 를 Views.<이름> 에 등록
 curriculum.js    본사 교재 36권 학습 내용 (Curriculum)
 growth.js        교재별 성장 분석표 (Growth) — 학부모용에는 점수를 넣지 않습니다
+report-card.js   먼슬리 리포트카드 (ReportCard) — 맞은 개수만 넣으면 카드 완성, 저장은 Store.grades
 shell.js         메뉴 묶음 탭 · 보기(원장/실장/강사/알바) · 바탕화면 설치 (Shell)
 app.js           해시 라우터 (App)
 ```
