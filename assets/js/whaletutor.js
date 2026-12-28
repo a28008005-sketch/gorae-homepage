@@ -311,7 +311,7 @@ var WT = (function () {
     return '(' + String(f).replace('__STAFF__', STAFF).replace('__DAYS__', FETCH_DAYS) + ')()';
   }
   function bookmarkletHref() {
-    return 'javascript:' + encodeURIComponent(bookmarkletSource().replace(/\s*\n\s*/g, ' '));
+    return 'javascript:' + encodeURIComponent(bookmarkletSource().replace(/^\s*\/\/.*$/gm, '').replace(/\s*\n\s*/g, ' '))   // 줄 주석을 먼저 지워야 한 줄로 합쳐도 돕니다
   }
 
   return {

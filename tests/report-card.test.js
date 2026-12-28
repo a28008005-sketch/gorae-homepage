@@ -95,6 +95,17 @@ const ok = (n, c, d) => { if (!c) bad++; console.log(c ? '  ✓ ' : '  ✗ 실�
   const pdf = await p.pdf({ path: SHOT ? SHOT + '/rc.pdf' : undefined, preferCSSPageSize: true, printBackground: true });
   const pages = (pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length, n = await p.locator('.modal .rc').count();
   ok('인쇄는 한 명당 A4 두 쪽', pages === n * 2 && n === 2, n + '명 ' + pages + '장');
+  /* 북마크 — 한 줄로 합친 코드를 가짜 웨일튜터 화면에서 그대로 실행 */
+  const href = await p.evaluate(() => WT.bookmarkletHref());
+  await c.route('https://whale.cloubot.com/**', r => { const u = r.request().url(), j = d => r.fulfill({ contentType: 'application/json', body: JSON.stringify({ success: true, data: d }) });
+    if (/campusStudentList/.test(u)) return j([{ student_idx: 7, student_id: 'hana', student_name: '김하나', current_bookcode: 'WE-L2V1' }]);
+    if (/classwork\/7/.test(u)) return j([{ indate: '2026-12-01', lesson_code: 'WE-L2V1U1D1', quiz: '1 / 2' }, { indate: '2026-12-02', lesson_code: 'WE-L2V1U1D2', quiz: '' }]);
+    if (/aiTestResult/.test(u)) return j([{ no: '1', question: ' \n양', answer: 'sheep', ox: '1' }, { no: '2', question: '그는 의사니?', answer: null, ox: null }]);
+    if (/\/api\//.test(u)) return j([]);
+    return r.fulfill({ contentType: 'text/html', body: '<p>가짜 웨일튜터</p>' }); });
+  const wt = await c.newPage(); await wt.goto('https://whale.cloubot.com/x');
+  const sent = await wt.evaluate(code => new Promise(done => { window.open = () => ({ postMessage: d => done(d) }); (0, eval)(code); setTimeout(() => done(null), 15000); }), decodeURIComponent(href.slice(11)));
+  ok('북마크가 문항까지 모아 보냄', sent && sent.type === 'gorae-wt' && JSON.stringify(sent.q) === '{"hana":{"WE-L2V1U1D1":[["양","sheep","1"],["그는 의사니?",null,null]]}}' && sent.cw.hana.length === 1, JSON.stringify(sent && sent.q));
   ok('스크립트 오류 없음', !errs.length, errs.join(' / '));
   await b.close(); console.log(bad ? '실패 ' + bad + '건' : '모두 통과'); process.exit(bad ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(1); });
