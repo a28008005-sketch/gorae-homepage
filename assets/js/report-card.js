@@ -219,7 +219,7 @@ var ReportCard = (function () {
       sec('Vision', '앞으로의 길', roadHtml(n, sn) + ItemLab.visionHtml(ItemLab.vision(n, sn, p.m)) + '<p class="rc-fine">시기는 한 달에 한 권을 기준으로 한 예상이며, 아이의 속도에 맞춰 조정합니다.</p>') +
       '<section class="rc-note"><h3>선생님 한마디</h3><p>' + e(p.note).replace(/\n/g, '<br>') + '</p></section></div>' +
       ItemLab.quoteHtml(p.q || 0) + foot + '<span>2 / 2</span>' +
-      '<small>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + (p.qa ? '문항 분석은 웨일튜터 AI 말하기 테스트 ' + (+p.qa.n) + '회에서 아이가 답한 문항을 기준으로 했고, 음성 인식 오류를 줄이려고 되풀이된 실수만 골랐습니다.' : '') + '</small></footer></div></article>';
+      '<small>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + (p.qa ? '문항 분석은 웨일튜터 AI 말하기 테스트 ' + (+p.qa.n) + '회에서 아이가 답한 문항을 기준으로 했고, 음성 인식 오류를 줄이려고 되풀이된 실수와 한두 단어만 빠진 문장을 골랐습니다.' : '') + '</small></footer></div></article>';
   }
   function renderPublic(el, p) {
     document.title = p.student.name + ' ' + p.book + ' 리포트카드 · ' + p.academy.name;

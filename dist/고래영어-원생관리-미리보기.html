@@ -7310,7 +7310,7 @@ var ReportCard = (function () {
       sec('Vision', '앞으로의 길', roadHtml(n, sn) + ItemLab.visionHtml(ItemLab.vision(n, sn, p.m)) + '<p class="rc-fine">시기는 한 달에 한 권을 기준으로 한 예상이며, 아이의 속도에 맞춰 조정합니다.</p>') +
       '<section class="rc-note"><h3>선생님 한마디</h3><p>' + e(p.note).replace(/\n/g, '<br>') + '</p></section></div>' +
       ItemLab.quoteHtml(p.q || 0) + foot + '<span>2 / 2</span>' +
-      '<small>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + (p.qa ? '문항 분석은 웨일튜터 AI 말하기 테스트 ' + (+p.qa.n) + '회에서 아이가 답한 문항을 기준으로 했고, 음성 인식 오류를 줄이려고 되풀이된 실수만 골랐습니다.' : '') + '</small></footer></div></article>';
+      '<small>' + (p.at ? '점수는 시험 50%와 수업 태도 50%를 합한 값입니다. ' : '') + (p.qa ? '문항 분석은 웨일튜터 AI 말하기 테스트 ' + (+p.qa.n) + '회에서 아이가 답한 문항을 기준으로 했고, 음성 인식 오류를 줄이려고 되풀이된 실수와 한두 단어만 빠진 문장을 골랐습니다.' : '') + '</small></footer></div></article>';
   }
   function renderPublic(el, p) {
     document.title = p.student.name + ' ' + p.book + ' 리포트카드 · ' + p.academy.name;
@@ -10792,7 +10792,7 @@ Views.board = (function () {
         '<ol>' +
           '<li><b>처음 한 번만</b> — 아래 고래 버튼을 브라우저 <b>북마크바로 끌어다 놓으세요.</b> (북마크바가 안 보이면 Ctrl + Shift + B)</li>' +
           '<li>웨일튜터 관리자(whale.cloubot.com)에 로그인합니다.</li>' +
-          '<li>북마크바의 <b>「고래 현황판으로 보내기」</b>를 누르면 이 현황판이 새 창으로 열리고 자동으로 저장됩니다. 1~2분 정도 걸립니다. <b>2026년 12월 29일 전에 저장한 북마크</b>는 문항별 O/X를 읽지 못하니 지우고 다시 저장해 주세요.</li>' +
+          '<li>북마크바의 <b>「고래 현황판으로 보내기」</b>를 누르면 이 현황판이 새 창으로 열리고 자동으로 저장됩니다. 1~5분 정도 걸립니다. 끝날 때까지 두 창을 모두 열어 두세요. <b>2026년 12월 29일 전에 저장한 북마크</b>는 문항별 O/X를 읽지 못하니 지우고 다시 저장해 주세요.</li>' +
         '</ol>' +
         '<div class="bd-bmrow"><a class="btn primary bd-bm" href="' + WT.bookmarkletHref() + '" draggable="true" data-bm>🐳 고래 현황판으로 보내기</a>' +
           '<span class="hint">← 이 버튼을 북마크바로 끌어다 놓기</span></div>' +
