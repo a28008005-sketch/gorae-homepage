@@ -38,11 +38,24 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   ok('대신 아이 안에서 가장 나은 영역 하나', r.good.length === 1 && /가장 힘을 냈어요/.test(r.good[0].t));
   ok('낮은 아이도 챙길 부분은 2개까지만', r.focus.length === 2);
   for (const n of ['잘함이', '복습이', '힘듦이', '성장이']) {
-    const x = await B(n), t = JSON.stringify(Object.assign({}, x, { academy: 0, period: 0, issuedAt: 0, n: 0, student: 0, book: 0, prev: 0 }));
+    const x = await B(n), t = JSON.stringify(Object.assign({}, x, { academy: 0, period: 0, issuedAt: 0, n: 0, student: 0, book: 0, prev: 0, learn: 0, next: 0, place: 0, road: 0, sen: 0 }));
     ok(n + ' · 학부모용에 점수 · 안 한 횟수 없음', !/\d+\s*(점|%|회|일)|미응시|안 함|부족|못/.test(t) && !/"(ai|wk|dt|do)":/.test(t));
   }
   ok('기록이 적으면 만들지 않음', await B('적음이') === null);
   ok('다음 교재로 넘어간 아이는 끝낸 교재부터', (await D('진행이')).key === 'WE-L2V1' && !(await B('진행이')).mid);
+
+  r = await B('진행이');
+  ok('배운 내용 · 다음 교재 내용', r.learn.u.length === 4 && /감정 표현/.test(r.learn.u.join()) && r.next.b === '520 vol.2' && /물건값/.test(r.next.u.join()));
+  ok('초등 3년 과정에서의 위치', r.place.n === 13 && r.place.total === 36 && r.place.year === 2, JSON.stringify(r.place));
+  r = await B('성장이'); ok('지금까지 공부한 교재 누적', r.road.length === 2 && r.sen === 96, JSON.stringify([r.road, r.sen]));
+  const cur = await p.evaluate(() => [Curriculum.ORDER.length, Curriculum.ORDER.reduce((a, k) => a + Curriculum.sentences(k), 0), Curriculum.ORDER.every(k => Curriculum.get(k).u.length === 4 && WT.bookInfo(k))]);
+  ok('교재 36권 · 문장 1,680개', cur.join() === '36,1680,true', cur.join());
+  const kept = await p.evaluate(() => {
+    const s = Store.students().find(x => x.name === '성장이'), r = JSON.parse(JSON.stringify(Store.board(s.id)));
+    Growth.archive(r); Object.keys(r.wt.days).forEach(d => { if (/V1U/.test(r.wt.days[d][0])) delete r.wt.days[d]; }); Growth.archive(r);
+    return [r.log['WE-L2V1'].c, Growth.journey(r).length];
+  });
+  ok('날짜 기록이 지워져도 교재 이력은 남음', kept.join() === '20,2', kept.join());
 
   /* 한 번 누르기 */
   await p.goto(BASE + '#/dashboard'); await p.waitForTimeout(500);

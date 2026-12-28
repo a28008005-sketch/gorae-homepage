@@ -191,6 +191,7 @@ var WT = (function () {
       });
       res.fresh += changed;
       var sameBook = (s[2] || wt.book || '') === (wt.book || '') && !!r.tutorId;
+      Growth.archive(r);   // 오래된 날짜를 지우기 전에 교재별 요약을 남깁니다 (누적 이력)
       Object.keys(days).forEach(function (d) { if (d < cut) delete days[d]; });
       r.wt = { id: s[0], book: s[2] || wt.book || '', bookName: s[3] || '', start: s[4] || wt.start || '', at: p.at || new Date().toISOString(), days: days };
       if (wt.done && wt.done === r.wt.book) r.wt.done = wt.done;   // 이미 레벨 종료한 교재 — 새 교재가 배정되기 전까지 그대로

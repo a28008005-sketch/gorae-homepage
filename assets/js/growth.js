@@ -13,12 +13,14 @@
  * 약한 영역은 숨기지 않되 '다음 교재에서 키울 부분'으로 바꿔 말합니다. 링크에도 점수를 담지 않습니다.
  * 선생님용 숫자는 현황판 학생 창의 [성장 분석] 탭에만 나옵니다.
  *
+ * 누적: r.log = { 'WE-L2V2': { f 시작, t 끝, c 회차 수, a 영역별 } } — 날짜 기록은 180일 뒤 지워지지만 이 요약은 계속 남습니다.
  * 저장: r.reports = { 'WE-L2V2': { at, a: { ai: 82, ... }, f: ['wk'] } }  — 다음 교재에서 나아졌는지 비교하는 데 씁니다.
  */
 var Growth = (function () {
   var AREAS = ['ai', 'wk', 'dt', 'do'];
   var NAME = { ai: '배운 내용 이해', wk: '누적 복습 실력', dt: '수업 내용 기억', 'do': '끝까지 해내는 습관' };
   var NEED = { ai: 4, wk: 2, dt: 4, 'do': 6 };   // 이보다 기록이 적으면 그 영역은 판단하지 않습니다
+  var RISE = 8;                                  // 교재 앞 · 뒤 차이는 기록 수가 적어 더 크게 벌어져야 말합니다
   var STEP = 5;                                  // 이만큼 달라져야 '나아졌다'고 봅니다
 
   function mean(a) { return a.length ? Math.round(a.reduce(function (x, y) { return x + y; }, 0) / a.length) : null; }
@@ -61,7 +63,7 @@ var Growth = (function () {
     var us = [1, 2, 3, 4].filter(function (u) { return unit[u].length >= 2; })
       .map(function (u) { return { u: u, v: mean(unit[u]) }; }).sort(function (x, y) { return y.v - x.v; });
     return { a: a, n: n, took: took, days: b.rows.length,
-      best: us.length >= 2 && us[0].v - us[us.length - 1].v >= 12 ? us[0].u : 0,
+      best: us.length >= 2 && us[0].v - us[us.length - 1].v >= 12 ? us[0].u : 0, bestV: us.length ? us[0].v : 0,
       low: us.length >= 2 && us[0].v - us[us.length - 1].v >= 12 ? us[us.length - 1].u : 0,
       rise: half[0].length >= 3 && half[1].length >= 3 ? mean(half[1]) - mean(half[0]) : null,
       even: v.ai.length >= 6 ? Math.max.apply(null, v.ai) - Math.min.apply(null, v.ai) <= 30 : false };
@@ -83,6 +85,33 @@ var Growth = (function () {
     var use = same.length >= 5 ? same : all, out = { n: use.length };
     AREAS.forEach(function (k) { out[k] = mean(use.map(function (x) { return x[k]; }).filter(function (x) { return x != null; })); });
     return out;
+  }
+
+  /* ---------- 누적 이력 ---------- */
+  /** 교재마다 한 줄 요약을 남깁니다. 날짜 기록이 지워져 회차가 줄어도 더 자세했던 요약을 지킵니다 */
+  function archive(r) {
+    if (!r || !r.wt) return;
+    r.log = r.log || {};
+    books(r).forEach(function (b) {
+      var o = r.log[b.key];
+      if (b.rows.length < 4 || (o && o.c > b.rows.length)) return;
+      r.log[b.key] = { f: o && o.f < b.from ? o.f : b.from, t: b.to, c: b.rows.length, a: analyze(b).a };
+    });
+  }
+  /** 그 학생이 우리 학원에서 공부한 교재 전부 (커리큘럼 순) — 웨일튜터 기록 + 요약 + 지난 교재 히스토리 */
+  function journey(r) {
+    var m = {};
+    function put(k, f, t, c, a) {
+      if (!Curriculum.get(k)) return;
+      var o = m[k] = m[k] || { key: k, f: '', t: '', c: 0, a: null };
+      if (f && (!o.f || f < o.f)) o.f = f;
+      if (t && t > o.t) o.t = t;
+      if (c >= o.c && a) { o.c = c; o.a = a; }
+    }
+    (r.history || []).forEach(function (h) { put(WT.bookFromTitle(h.title), h.start, h.end, 0, null); });
+    Object.keys(r.log || {}).forEach(function (k) { var x = r.log[k]; put(k, x.f, x.t, x.c, x.a); });
+    books(r).forEach(function (b) { if (b.rows.length >= 2) put(b.key, b.from, b.to, b.rows.length, analyze(b).a); });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (x, y) { return Curriculum.indexOf(x.key) - Curriculum.indexOf(y.key); });
   }
 
   function finished(r, b) {
@@ -109,6 +138,18 @@ var Growth = (function () {
   }
   function readyList() { return Store.students({ active: true }).filter(function (s) { return Shell.mine(s) && ready(s.id); }); }
 
+  /** 끝냈지만 분석표를 안 만든 예전 교재 (지금 만들 교재는 빼고) */
+  function pastList() {
+    var out = [];
+    Store.students({ active: true }).filter(Shell.mine).forEach(function (s) {
+      var r = Store.board(s.id), now = ready(s.id);
+      if (!r || !r.wt) return;
+      books(r).filter(function (b) { return enough(b) && finished(r, b) && !(r.reports || {})[b.key] && !(now && now.key === b.key); })
+        .forEach(function (b) { out.push({ s: s, key: b.key }); });
+    });
+    return out;
+  }
+
   /** 한 학생 · 한 교재의 진단 (선생님용 숫자까지) */
   function diagnose(sid, key) {
     var r = Store.board(sid);
@@ -118,7 +159,12 @@ var Growth = (function () {
     for (i = 0; i < list.length; i++) if (list[i].key === key) { b = list[i]; prev = list[i - 1] || null; }
     if (!b) return null;
     var x = analyze(b), info = WT.bookInfo(key) || { name: key }, base = peers(!!info.phonics), reps = r.reports || {};
-    var pa = prev ? (reps[prev.key] && reps[prev.key].a) || analyze(prev).a : null;
+    // 바로 앞 교재가 날짜 기록에서 지워졌으면 누적 요약에서 찾습니다
+    if (!prev && r.log) {
+      var pk = Object.keys(r.log).filter(function (k) { return k !== key && r.log[k].t < b.from; }).sort(function (p, q) { return r.log[p].t < r.log[q].t ? 1 : -1; })[0];
+      if (pk) prev = { key: pk, a: r.log[pk].a };
+    }
+    var pa = prev ? (reps[prev.key] && reps[prev.key].a) || prev.a || analyze(prev).a : null;
     var good = AREAS.filter(function (k) { return x.a[k] != null && base[k] != null && x.a[k] >= base[k]; });
     var low = AREAS.filter(function (k) { return x.a[k] != null && good.indexOf(k) < 0; })
       .sort(function (p, q) { return (x.a[p] - base[p]) - (x.a[q] - base[q]); });
@@ -160,11 +206,12 @@ var Growth = (function () {
     var out = d.good.slice().sort(function (p, q) { return (d.x.a[q] - d.base[q]) - (d.x.a[p] - d.base[p]); })
       .map(function (k) { return { t: GOOD[k][0], d: GOOD[k][1] }; });
     var extra = [];
-    if (d.x.rise != null && d.x.rise >= STEP) extra.push({ t: '뒤로 갈수록 더 잘했어요', d: '교재 앞부분보다 뒷부분에서 더 좋은 모습을 보였습니다. 내용이 어려워지는 구간에서 오히려 힘이 붙었습니다.' });
+    if (d.x.rise != null && d.x.rise >= RISE) extra.push({ t: '뒤로 갈수록 더 잘했어요', d: '교재 앞부분보다 뒷부분에서 더 좋은 모습을 보였습니다. 배운 내용이 쌓이면서 힘이 붙었습니다.' });
     d.up.forEach(function (k) { if (d.good.indexOf(k) < 0) extra.push({ t: NAME[k] + '이 자랐어요', d: '지난 교재보다 눈에 띄게 좋아졌습니다. 꾸준히 연습한 시간이 결과로 이어지고 있습니다.' }); });
     if (d.x.even && !d.x.low && d.good.indexOf('ai') >= 0) extra.push({ t: '기복 없이 꾸준해요', d: '날마다 고른 모습으로 학습했습니다. 컨디션에 흔들리지 않는 것은 큰 장점입니다.' });
     if (d.attend) extra.push({ t: '성실하게 자리를 지켜요', d: '이번 교재를 공부하는 동안 결석이 거의 없었습니다. 꾸준함은 영어 실력의 가장 든든한 바탕입니다.' });
-    if (d.x.best) extra.push({ t: 'Unit ' + d.x.best + '에서 특히 돋보였어요', d: '이번 교재의 네 유닛 가운데 Unit ' + d.x.best + ' 내용을 가장 자신 있게 풀어냈습니다.' });
+    // 가장 잘한 유닛도 학원 평균을 넘을 때만 돋보였다고 말합니다
+    if (d.x.best && d.x.bestV >= d.base.ai) extra.push({ t: 'Unit ' + d.x.best + '에서 특히 돋보였어요', d: '이번 교재의 네 유닛 가운데 Unit ' + d.x.best + ' 내용을 가장 자신 있게 풀어냈습니다.' });
     var all = out.slice(0, 2).concat(extra).concat(out.slice(2)).slice(0, 3);
     if (all.length) return all;
     // 평균 이상인 영역이 아직 없는 아이 — 잘한다고 부풀리지 않고, 아이 안에서 가장 나은 영역을 짚어 줍니다
@@ -173,7 +220,7 @@ var Growth = (function () {
   }
 
   function headline(d) {
-    if (d.x.rise != null && d.x.rise >= STEP) return '교재를 해 나갈수록 힘이 붙은 시간이었습니다.';
+    if (d.x.rise != null && d.x.rise >= RISE) return '교재를 해 나갈수록 힘이 붙은 시간이었습니다.';
     if (d.up.length) return '지난 교재보다 한 걸음 더 자랐습니다.';
     if (d.good.length >= 3) return (d.low.length ? '여러 영역에서' : '모든 영역에서 고르게') + ' 탄탄한 모습을 보여 주었습니다.';
     if (d.good.length) return NAME[d.good[0]] + '에서 강점이 또렷하게 드러났습니다.';
@@ -190,7 +237,19 @@ var Growth = (function () {
       var better = d.x.a[k] - d.pa[k] >= STEP || (d.good.indexOf(k) >= 0 && d.x.a[k] >= d.pa[k]);
       return { t: NAME[k], up: better, d: better ? '함께 챙긴 뒤로 좋아졌습니다. 이 흐름을 계속 이어 가겠습니다.' : '아직 자리를 잡아 가는 중입니다. 방법을 바꿔 가며 계속 챙기겠습니다.' };
     }).filter(Boolean);
-    return { v: 1, kind: 'growth',
+    var r = Store.board(sid), cur = Curriculum.get(d.key), done = {};
+    d.b.rows.forEach(function (x) { done[x.p.u] = 1; });
+    // 실제로 배정된 다음 교재가 있으면 그것을, 없으면 커리큘럼의 다음 권을 알려 줍니다
+    var list = books(r), at = list.map(function (b) { return b.key; }).indexOf(d.key);
+    var nk = (list[at + 1] || {}).key || (d.done && WT.bookKey(r) !== d.key && Curriculum.indexOf(WT.bookKey(r)) > Curriculum.indexOf(d.key) ? WT.bookKey(r) : '') || Curriculum.next(d.key);
+    var nx = Curriculum.get(nk);
+    var road = journey(r).filter(function (x) { return x.key === d.key || (x.t && x.t <= d.b.to); });
+    var sen = road.reduce(function (a, x) { return a + (x.key === d.key && !d.done ? 0 : Curriculum.sentences(x.key)); }, 0);
+    return { v: 2, kind: 'growth',
+      learn: cur ? { u: cur.u.filter(function (t, i) { return done[i + 1]; }), x: cur.x, ph: d.phonics } : null,
+      next: nx ? { b: (WT.bookInfo(nk) || {}).name, u: nx.u, x: nx.x, ph: /L0V/.test(nk) } : null,
+      place: Curriculum.place(d.key),
+      road: road.map(function (x) { return [Curriculum.indexOf(x.key), (WT.bookInfo(x.key) || {}).name]; }), sen: sen,
       academy: { name: ac.name, campus: ac.campus, phone: ac.phone, address: ac.address },
       student: { name: s.name, grade: s.grade || '' },
       book: d.name, mid: !d.done, period: { from: d.b.from, to: d.b.to },
@@ -199,10 +258,28 @@ var Growth = (function () {
       follow: follow, stretch: d.stretch,
       focus: d.focus.map(function (k, i) {
         return { t: FOCUS[k][0], d: (d.stretch ? '지금도 잘하고 있습니다. ' : '') + focusText(d, k) +
-            (i === 0 && d.x.low && k !== 'do' ? ' 특히 Unit ' + d.x.low + ' 내용을 먼저 다시 살펴보겠습니다.' : ''),
+            (d.x.low && (k === 'ai' || k === 'wk') ? ' 특히 Unit ' + d.x.low + '(' + (Curriculum.get(d.key) || { u: [] }).u[d.x.low - 1] + ') 내용을 먼저 다시 살펴보겠습니다.' : ''),
           a: FOCUS[k][2], h: FOCUS[k][3] };
       }),
       n: d.x.took, note: String(note || '').trim(), issuedAt: U.ymd() };
+  }
+
+  /** 초등 3년 → 중등 3년 로드맵. 지금 교재와 우리 학원에서 공부한 교재를 칠합니다 */
+  function roadHtml(p) {
+    var been = {}, i, cells = '', yr = ['1년차', '2년차', '3년차'], lv = ['파닉스', '240', '520', '860', '1240', '1680'];
+    (p.road || []).forEach(function (x) { been[x[0]] = 1; });
+    for (i = 1; i <= p.place.total; i++) cells += (i % 6 === 1 ? '<div class="gr-lv' + (Math.ceil(i / 6) === Math.ceil(p.place.n / 6) ? ' now' : '') + '"><div class="gr-sq">' : '') +
+      '<i class="' + (i === p.place.n ? 'now' : been[i] ? 'on' : '') + '"></i>' + (i % 6 === 0 ? '</div><span>' + lv[i / 6 - 1] + '</span></div>' : '');
+    return '<section class="gr-road"><h2>지금 우리 아이의 위치</h2>' +
+      '<p class="gr-pos">초등 3년 과정 36권 가운데 <b>' + (+p.place.n) + '번째 교재</b>, ' + yr[p.place.year - 1] + ' 과정입니다.</p>' +
+      '<div class="gr-map" role="img" aria-label="36권 중 ' + (+p.place.n) + '번째">' + cells + '</div>' +
+      '<div class="gr-steps"><span class="now">초등 3년<small>파닉스 ~ 1680</small></span><span>중등 3년<small>W-MATRIX · 슈퍼노바</small></span><span>고등 · 수능</span></div></section>';
+  }
+  function learnHtml(title, L, lead) {
+    var e = U.esc;
+    return '<section><h2>' + e(title) + '</h2>' + (lead ? '<p class="gr-lead">' + e(lead) + '</p>' : '') +
+      '<ul class="gr-ln">' + L.u.map(function (t) { return '<li>' + e(t) + '</li>'; }).join('') + '</ul>' +
+      '<p class="gr-ex"><b>' + (L.ph ? '교재 속 단어' : '교재 속 문장') + '</b> ' + L.x.map(function (t) { return '<span lang="en">' + e(t) + '</span>'; }).join(' ') + '</p></section>';
   }
 
   /* ---------- 분석표 화면 (학부모 · 미리보기 공용) ---------- */
@@ -213,6 +290,8 @@ var Growth = (function () {
         '<h1>' + e(p.student.name) + ' 학생<br>' + e(p.book) + (p.mid ? ' 중간 분석표' : ' 성장 분석표') + '</h1>' +
         '<p>' + e(U.human(p.period.from)) + ' ~ ' + e(U.human(p.period.to)) + '</p></header>' +
       '<div class="gr-bd"><p class="gr-head">' + e(p.head) + '</p>' +
+      (p.place ? roadHtml(p) : '') +
+      (p.learn && p.learn.u.length ? learnHtml(p.mid ? '지금까지 배운 내용' : '이번 교재에서 배운 내용', p.learn) : '') +
       (p.good.length ? '<section><h2>이번 교재에서 돋보인 점</h2>' + p.good.map(function (g) {
         return '<div class="gr-good"><b>' + e(g.t) + '</b><p>' + e(g.d) + '</p></div>'; }).join('') + '</section>' : '') +
       (p.grew.length ? '<section><h2>지난 교재' + (p.prev ? '(' + e(p.prev) + ')' : '') + '보다 자란 부분</h2><div class="gr-up">' + p.grew.map(function (t) {
@@ -221,6 +300,9 @@ var Growth = (function () {
         return '<div class="gr-fl' + (f.up ? ' up' : '') + '"><b>' + e(f.t) + '</b><em>' + (f.up ? '좋아졌어요' : '계속 챙기는 중') + '</em><p>' + e(f.d) + '</p></div>'; }).join('') + '</section>' : '') +
       '<section><h2>' + (p.stretch ? '다음 교재에서 더 높일 부분' : '다음 교재에서 함께 키울 부분') + '</h2>' + p.focus.map(function (f) {
         return '<div class="gr-fc"><b>' + e(f.t) + '</b><p>' + e(f.d) + '</p><dl><dt>학원에서</dt><dd>' + e(f.a) + '</dd><dt>가정에서</dt><dd>' + e(f.h) + '</dd></dl></div>'; }).join('') + '</section>' +
+      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">초등 3년 과정의 마지막 교재입니다. 이제 중등 3년 과정으로 이어집니다.</p></section>' : '') +
+      (p.road && p.road.length > 1 ? '<section><h2>고래영어와 함께 쌓아 온 기록</h2><p class="gr-lead">지금까지 교재 ' + p.road.length + '권' + (p.sen ? ', 패턴 문장 ' + (+p.sen) + '개' : '') + '를 공부했습니다.</p>' +
+        '<div class="gr-been">' + p.road.map(function (x) { return '<span' + (p.place && x[0] === p.place.n ? ' class="now"' : '') + '>' + e(x[1]) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.note ? '<section><h2>선생님 한마디</h2><p class="gr-note">' + e(p.note) + '</p></section>' : '') +
       '<footer>웨일튜터에서 직접 푼 테스트 ' + (+p.n || 0) + '회를 바탕으로 분석했습니다. 돋보인 점은 학원 평균과 아이의 학습 흐름을 함께 보고 골랐습니다.<br>' +
         e(p.academy.name) + ' ' + e(p.academy.campus || '') + (p.academy.phone ? ' · ' + e(p.academy.phone) : '') + ' · ' + e(p.issuedAt) + '</footer></div></article>';
@@ -242,6 +324,7 @@ var Growth = (function () {
   /* ---------- 한 번에 만들기 ---------- */
   function save(sid, key) {
     var r = Store.board(sid), d = diagnose(sid, key);
+    archive(r);
     r.reports = r.reports || {};
     r.reports[d.key] = { at: U.ymd(), a: d.x.a, f: d.focus };
     Store.saveBoard(r);
@@ -294,7 +377,13 @@ var Growth = (function () {
     if (!list.length || !d) return '<div class="bd-sec"><p class="hint">웨일튜터 기록이 아직 적습니다. AI 테스트가 4회 이상 쌓이면 분석이 나옵니다.</p></div>';
     var cols = list.map(function (b) { return { b: b, a: analyze(b).a, i: WT.bookInfo(b.key) || { name: b.key } }; });
     var cur = cols[cols.length - 1], cd = diagnose(s.id, cur.b.key);
-    return '<div class="bd-sec"><h4>교재별 변화</h4><div class="table-wrap"><table class="tbl" style="min-width:auto"><thead><tr><th>영역</th>' +
+    var pl = Curriculum.place(cur.b.key), jr = journey(r);
+    return (pl ? '<div class="bd-sec"><h4>누적 학습 이력 · 초등 3년 과정 ' + pl.n + '/' + pl.total + '권째 (' + pl.year + '년차)</h4><div class="table-wrap" style="max-height:230px;overflow:auto"><table class="tbl" style="min-width:auto"><thead><tr><th>교재</th><th>기간</th><th>배운 내용</th><th>분석표</th></tr></thead><tbody>' +
+        jr.slice().reverse().map(function (x) {
+          var rp = (r.reports || {})[x.key];
+          return '<tr><td class="nm">' + U.esc((WT.bookInfo(x.key) || {}).name) + '</td><td>' + U.esc((x.f ? x.f.slice(2).replace(/-/g, '.') : '') + ' ~ ' + (x.t ? x.t.slice(2).replace(/-/g, '.') : '')) + '</td><td>' + U.esc(Curriculum.get(x.key).u.join(', ')) + '</td><td>' + (rp ? U.esc(U.shortDate(rp.at)) : '-') + '</td></tr>';
+        }).join('') + '</tbody></table></div></div>' : '') +
+      '<div class="bd-sec"><h4>교재별 변화</h4><div class="table-wrap"><table class="tbl" style="min-width:auto"><thead><tr><th>영역</th>' +
         cols.map(function (c) { return '<th>' + U.esc(c.i.name) + '<br><small>' + c.b.rows.length + '회차</small></th>'; }).join('') + '<th>학원 평균</th></tr></thead><tbody>' +
         AREAS.map(function (k) {
           return '<tr><td class="nm">' + NAME[k] + '</td>' + cols.map(function (c, i) {
@@ -319,5 +408,6 @@ var Growth = (function () {
   }
 
   return { books: books, analyze: analyze, diagnose: diagnose, build: build, html: html, renderPublic: renderPublic, linkFor: linkFor,
+    archive: archive, journey: journey, pastList: pastList,
     open: open, button: button, ready: ready, readyList: readyList, tab: tab };
 })();

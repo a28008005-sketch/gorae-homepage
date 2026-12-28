@@ -233,13 +233,17 @@ Views.board = (function () {
       }).join('') + '</div>';
   }
 
+  var pastOpen = false;
   /** 교재를 끝내고 아직 분석표를 안 만든 학생 — 이름을 누르면 바로 만들어집니다 */
   function growthHtml() {
-    var list = Growth.readyList();
-    if (!list.length) return '';
-    return '<div class="bd-orders gr-ready"><h2>' + Icon.svg('stats', 15) + ' 분석표 만들 학생</h2>' + list.map(function (s) {
+    var list = Growth.readyList(), past = Growth.pastList();
+    if (!list.length && !past.length) return '';
+    return '<div class="bd-orders gr-ready"><h2>' + Icon.svg('stats', 15) + ' 분석표 만들 학생</h2>' + (list.length ? '' : '<span class="hint">최근 끝낸 교재는 모두 만들었습니다.</span>') + list.map(function (s) {
       return '<button class="btn sm" data-act="growth" data-sid="' + s.id + '"><b>' + esc(s.name) + '</b> ' + esc((WT.bookInfo(Growth.ready(s.id).key) || {}).name) + '</button>';
-    }).join('') + '</div>';
+    }).join('') +
+    (past.length ? '<details class="gr-past"' + (pastOpen ? ' open' : '') + '><summary data-act="pastopen">지난 교재 ' + past.length + '건도 보기</summary><div class="bd-chips">' + past.map(function (x) {
+      return '<button class="btn sm" data-act="growth" data-sid="' + x.s.id + '" data-k="' + x.key + '"><b>' + esc(x.s.name) + '</b> ' + esc((WT.bookInfo(x.key) || {}).name) + '</button>';
+    }).join('') + '</div></details>' : '') + '</div>';
   }
 
   function toolsHtml() {
@@ -456,6 +460,7 @@ Views.board = (function () {
       case 'mode': mode = k; render(viewEl); break;
       case 'hmsort': hmSort = k; render(viewEl); break;
       case 'growth': Growth.open(sid, k || '', function () { if (viewEl && document.body.contains(viewEl)) render(viewEl); }); break;
+      case 'pastopen': pastOpen = !pastOpen; break;
       case 'wtimport': openImport(); break;
       case 'wtnow': wtRefreshNow(); break;
       case 'ses': mutate(sid, function (r) {
