@@ -185,7 +185,7 @@ var ReportCard = (function () {
   function month(m) { var a = String(m || '').split('-'); return a[0] + '년 ' + (+a[1] || '') + '월'; }
   function side(tag, m, k, book) {
     var c = Curriculum.get(k);
-    return '<div><em>' + tag + '</em><span>' + month(m) + '</span><b>' + e(book) + '</b><p>' + (c ? e(c.t) : '중3 심화 과정') + '</p>' + (c && c.x[0] ? '<q lang="en">' + e(c.x[c.x.length - 1]) + '</q>' : '') + '</div>';
+    return '<div><em>' + tag + '</em><span>' + month(m) + '</span><b>' + e(book) + '</b><p>' + (c ? e(c.t) : '중3 심화 · 수능 대비 과정') + '</p>' + (c && c.x[0] ? '<q lang="en">' + e(c.x[c.x.length - 1]) + '</q>' : '') + '</div>';
   }
   function growthHtml(p) {
     var h = p.b && p.b.k !== p.k ? '<div class="rc-ba">' + side('BEFORE', p.b.m, p.b.k, (WT.bookInfo(p.b.k) || {}).name) + '<i aria-hidden="true"></i>' + side('AFTER', p.m, p.k, p.book) + '</div>' : '';
@@ -196,7 +196,7 @@ var ReportCard = (function () {
   /** 전체 과정은 베이직(36권) → W-MATRIX → 슈퍼노바입니다 */
   function roadHtml(n, sn) {
     if (!n && !sn) return '';
-    return '<p class="rc-road"><b>' + (sn ? '마지막 과정 슈퍼노바 ' + sn + '권을 마쳤습니다.' : '베이직 과정 36권 중 ' + n + '번째 교재를 마쳤습니다.') + '</b> 전체 과정은 베이직, W-MATRIX, 슈퍼노바로 이어집니다.</p>';
+    return '<p class="rc-road"><b>' + (sn ? '마지막 과정 슈퍼노바 ' + sn + '권을 마쳤습니다.' : '베이직 과정 36권 중 ' + n + '번째 교재를 마쳤습니다.') + '</b> 전체 과정은 베이직, W-MATRIX를 거쳐 수능까지 대비하는 슈퍼노바로 이어집니다.</p>';
   }
   function html(p) {
     var hide = !!p.hide, a = p.areas.filter(function (x) { return KO[x[0]]; }), k = p.k || keyOf(p.book);

@@ -187,14 +187,14 @@ var ItemLab = (function () {
   function addMonth(m, n) { var a = String(m).split('-'), t = +a[0] * 12 + +a[1] - 1 + n; return Math.floor(t / 12) + '년 ' + (t % 12 + 1) + '월'; }
   /** 다음 교재 → 이번 레벨 → 베이직 완성 → 그다음. 한 달 한 권 기준 예상 */
   function vision(n, sn, m) {
-    if (sn) return sn < 4 ? [['다음 달', '슈퍼노바 ' + (sn + 1), '중3 심화 문법과 독해를 이어 갑니다'], ['슈퍼노바 완성', addMonth(m, 4 - sn) + ' 무렵', '중등 영어를 스스로 정리하는 실력']] : [['지금', '슈퍼노바 완성', '고래영어 마지막 과정을 마쳤습니다'], ['다음', '고등 영어 준비', '지금의 독해와 문법을 고등 과정으로 넓힙니다']];
+    if (sn) return sn < 4 ? [['다음 달', '슈퍼노바 ' + (sn + 1), '중3 심화 문법과 독해로 수능까지 대비합니다'], ['슈퍼노바 완성', addMonth(m, 4 - sn) + ' 무렵', '중등 영어를 완성하고 수능 영어의 바탕을 갖추기']] : [['지금', '슈퍼노바 완성', '고래영어 마지막 과정을 마쳤습니다'], ['다음', '고등 영어 준비', '지금의 독해와 문법을 고등 내신과 수능으로 넓힙니다']];
     if (!n) return [];
     var lv = Math.ceil(n / 6), end = lv * 6, out = [], nk = Curriculum.ORDER[n];
     if (n < 36) out.push(['다음 달', (WT.bookInfo(nk) || {}).name, Curriculum.get(nk).t]);
     var L = end - n >= 2 ? lv : lv + 1;           // 곧 끝나는 레벨이면 그다음 레벨을 보여 줍니다
     if (L <= 5) out.push([addMonth(m, L * 6 - n) + ' 무렵', (L === 1 ? '파닉스' : Curriculum.ROAD[L - 1].name) + ' 레벨 완성', CAN[L - 1]]);
     if (n < 36) out.push([addMonth(m, 36 - n) + ' 무렵', '베이직 과정 36권 완성', CAN[5]]);
-    out.push([n < 36 ? '그다음' : '다음 달', 'W-MATRIX · 슈퍼노바', '중등 심화 독해와 문법으로 이어 가기']);
+    out.push([n < 36 ? '그다음' : '다음 달', 'W-MATRIX · 슈퍼노바', '중등 심화를 거쳐 슈퍼노바에서 수능 대비까지']);
     return out;
   }
   function visionHtml(v) {

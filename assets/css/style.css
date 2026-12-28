@@ -1254,7 +1254,7 @@ body[data-role=assistant] .dash-cls [data-teach]{display:none}
 .gr-been span{padding:4px 10px;border-radius:7px;background:#eef2f5;font-size:13px}
 .gr-been .now{background:#003C70;color:#fff;font-weight:700}
 @media print{.gr-ln{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.gr-road{padding:12px 14px}}
-@media(max-width:480px){.gr-road{padding:16px 12px}.gr-map{font-size:13px}.gr-map th,.gr-map td{padding:7px 4px}  .gr-map td:nth-child(3){white-space:nowrap}.gr-sq{min-width:54px}}
+@media(max-width:480px){.gr-road{padding:16px 12px}.gr-map{font-size:13px}.gr-map th,.gr-map td{padding:7px 4px}  .gr-map tr:not(.after) td:nth-child(3){white-space:nowrap}.gr-sq{min-width:54px}}
 
 /* ===== 먼슬리 리포트카드 ===== */
 .rc-list{display:grid;gap:8px;margin-top:12px}

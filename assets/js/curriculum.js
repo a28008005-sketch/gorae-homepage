@@ -60,7 +60,7 @@ var Curriculum = (function () {
     { name: '1680', from: 31, kr: '중3 문법', us: '2학년 후반', lex: '625L' }
   ];
   // W-MATRIX 는 본사 가이드(2024)에 아직 없고, 슈퍼노바는 미국 학년 칸이 비어 있어 Lexile 을 씁니다
-  var AFTER = [{ name: 'W-MATRIX', vols: '1.1 ~ 1.5', kr: '중등 심화', us: '–' }, { name: '슈퍼노바', vols: '1 ~ 4권', kr: '중3 심화', us: 'Lexile 800~1050L' }];
+  var AFTER = [{ name: 'W-MATRIX', vols: '1.1 ~ 1.5', kr: '중등 심화', us: '–' }, { name: '슈퍼노바', vols: '1 ~ 4권', kr: '중3 심화 · 수능 대비', us: 'Lexile 800~1050L' }];
   var ORDER = Object.keys(BOOKS), TOTAL = ORDER.length;
 
   function get(key) { return BOOKS[key] || null; }

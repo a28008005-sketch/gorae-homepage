@@ -1266,7 +1266,7 @@ body[data-role=assistant] .dash-cls [data-teach]{display:none}
 .gr-been span{padding:4px 10px;border-radius:7px;background:#eef2f5;font-size:13px}
 .gr-been .now{background:#003C70;color:#fff;font-weight:700}
 @media print{.gr-ln{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}.gr-road{padding:12px 14px}}
-@media(max-width:480px){.gr-road{padding:16px 12px}.gr-map{font-size:13px}.gr-map th,.gr-map td{padding:7px 4px}  .gr-map td:nth-child(3){white-space:nowrap}.gr-sq{min-width:54px}}
+@media(max-width:480px){.gr-road{padding:16px 12px}.gr-map{font-size:13px}.gr-map th,.gr-map td{padding:7px 4px}  .gr-map tr:not(.after) td:nth-child(3){white-space:nowrap}.gr-sq{min-width:54px}}
 
 /* ===== 먼슬리 리포트카드 ===== */
 .rc-list{display:grid;gap:8px;margin-top:12px}
@@ -6307,7 +6307,7 @@ var Curriculum = (function () {
     { name: '1680', from: 31, kr: '중3 문법', us: '2학년 후반', lex: '625L' }
   ];
   // W-MATRIX 는 본사 가이드(2024)에 아직 없고, 슈퍼노바는 미국 학년 칸이 비어 있어 Lexile 을 씁니다
-  var AFTER = [{ name: 'W-MATRIX', vols: '1.1 ~ 1.5', kr: '중등 심화', us: '–' }, { name: '슈퍼노바', vols: '1 ~ 4권', kr: '중3 심화', us: 'Lexile 800~1050L' }];
+  var AFTER = [{ name: 'W-MATRIX', vols: '1.1 ~ 1.5', kr: '중등 심화', us: '–' }, { name: '슈퍼노바', vols: '1 ~ 4권', kr: '중3 심화 · 수능 대비', us: 'Lexile 800~1050L' }];
   var ORDER = Object.keys(BOOKS), TOTAL = ORDER.length;
 
   function get(key) { return BOOKS[key] || null; }
@@ -6510,14 +6510,14 @@ var ItemLab = (function () {
   function addMonth(m, n) { var a = String(m).split('-'), t = +a[0] * 12 + +a[1] - 1 + n; return Math.floor(t / 12) + '년 ' + (t % 12 + 1) + '월'; }
   /** 다음 교재 → 이번 레벨 → 베이직 완성 → 그다음. 한 달 한 권 기준 예상 */
   function vision(n, sn, m) {
-    if (sn) return sn < 4 ? [['다음 달', '슈퍼노바 ' + (sn + 1), '중3 심화 문법과 독해를 이어 갑니다'], ['슈퍼노바 완성', addMonth(m, 4 - sn) + ' 무렵', '중등 영어를 스스로 정리하는 실력']] : [['지금', '슈퍼노바 완성', '고래영어 마지막 과정을 마쳤습니다'], ['다음', '고등 영어 준비', '지금의 독해와 문법을 고등 과정으로 넓힙니다']];
+    if (sn) return sn < 4 ? [['다음 달', '슈퍼노바 ' + (sn + 1), '중3 심화 문법과 독해로 수능까지 대비합니다'], ['슈퍼노바 완성', addMonth(m, 4 - sn) + ' 무렵', '중등 영어를 완성하고 수능 영어의 바탕을 갖추기']] : [['지금', '슈퍼노바 완성', '고래영어 마지막 과정을 마쳤습니다'], ['다음', '고등 영어 준비', '지금의 독해와 문법을 고등 내신과 수능으로 넓힙니다']];
     if (!n) return [];
     var lv = Math.ceil(n / 6), end = lv * 6, out = [], nk = Curriculum.ORDER[n];
     if (n < 36) out.push(['다음 달', (WT.bookInfo(nk) || {}).name, Curriculum.get(nk).t]);
     var L = end - n >= 2 ? lv : lv + 1;           // 곧 끝나는 레벨이면 그다음 레벨을 보여 줍니다
     if (L <= 5) out.push([addMonth(m, L * 6 - n) + ' 무렵', (L === 1 ? '파닉스' : Curriculum.ROAD[L - 1].name) + ' 레벨 완성', CAN[L - 1]]);
     if (n < 36) out.push([addMonth(m, 36 - n) + ' 무렵', '베이직 과정 36권 완성', CAN[5]]);
-    out.push([n < 36 ? '그다음' : '다음 달', 'W-MATRIX · 슈퍼노바', '중등 심화 독해와 문법으로 이어 가기']);
+    out.push([n < 36 ? '그다음' : '다음 달', 'W-MATRIX · 슈퍼노바', '중등 심화를 거쳐 슈퍼노바에서 수능 대비까지']);
     return out;
   }
   function visionHtml(v) {
@@ -6903,7 +6903,7 @@ var Growth = (function () {
     return '<section class="gr-road"><h2>지금 우리 아이의 위치</h2>' +
       '<p class="gr-pos">베이직 과정 36권 가운데 <b>' + n + '번째 교재, ' + e(p.book) + '</b>입니다. 미국 학년으로는 ' + now.us + ', Lexile ' + now.lex + ' 수준의 교재입니다.</p>' +
       '<table class="gr-map"><thead><tr><th>레벨</th><th>교재</th><th>학교 영어</th><th>미국 학년</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p class="gr-goal">한 달에 한 권씩 약 3년이면 베이직 과정 36권을 마치며 <b>중학교 3학년 문법</b>까지 배우고, W-MATRIX와 슈퍼노바로 이어집니다.</p>' +
+      '<p class="gr-goal">한 달에 한 권씩 약 3년이면 베이직 과정 36권을 마치며 <b>중학교 3학년 문법</b>까지 배우고, W-MATRIX를 거쳐 <b>슈퍼노바에서 수능 대비</b>까지 이어집니다.</p>' +
       '<p class="gr-src">고래영어 본사 교재 소개와 커리큘럼 가이드(2024) 기준입니다. Lexile은 미국에서 쓰는 영어 읽기 지수입니다.</p></section>';
   }
   function learnHtml(title, L, lead) {
@@ -6944,7 +6944,7 @@ var Growth = (function () {
         return '<div class="gr-fl' + (f.up ? ' up' : '') + '"><b>' + e(f.t) + '</b><em>' + (f.up ? '좋아졌어요' : '계속 챙기는 중') + '</em><p>' + e(f.d) + '</p></div>'; }).join('') + '</section>' : '') +
       '<section><h2>' + (p.stretch ? '다음 교재에서 더 높일 부분' : '다음 교재에서 함께 키울 부분') + '</h2>' + p.focus.map(function (f) {
         return '<div class="gr-fc"><b>' + e(f.t) + '</b><p>' + e(f.d) + '</p><dl><dt>학원에서</dt><dd>' + e(f.a) + '</dd><dt>가정에서</dt><dd>' + e(f.h) + '</dd></dl></div>'; }).join('') + '</section>' +
-      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">베이직 과정의 마지막 교재입니다. 다음은 W-MATRIX, 그다음은 슈퍼노바입니다.</p></section>' : '') +
+      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">베이직 과정의 마지막 교재입니다. 다음은 W-MATRIX, 그다음은 수능까지 대비하는 슈퍼노바입니다.</p></section>' : '') +
       (p.road && p.road.length > 1 ? '<section><h2>고래영어와 함께 쌓아 온 기록</h2><p class="gr-lead">지금까지 교재 ' + p.road.length + '권' + (p.sen ? ', 패턴 문장 ' + (+p.sen) + '개' : '') + '를 공부했습니다.</p>' +
         '<div class="gr-been">' + p.road.map(function (x) { return '<span' + (p.place && x[0] === p.place.n ? ' class="now"' : '') + '>' + e(x[1]) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.note ? '<section><h2>선생님 한마디</h2><p class="gr-note">' + e(p.note) + '</p></section>' : '') +
@@ -7261,7 +7261,7 @@ var ReportCard = (function () {
   function month(m) { var a = String(m || '').split('-'); return a[0] + '년 ' + (+a[1] || '') + '월'; }
   function side(tag, m, k, book) {
     var c = Curriculum.get(k);
-    return '<div><em>' + tag + '</em><span>' + month(m) + '</span><b>' + e(book) + '</b><p>' + (c ? e(c.t) : '중3 심화 과정') + '</p>' + (c && c.x[0] ? '<q lang="en">' + e(c.x[c.x.length - 1]) + '</q>' : '') + '</div>';
+    return '<div><em>' + tag + '</em><span>' + month(m) + '</span><b>' + e(book) + '</b><p>' + (c ? e(c.t) : '중3 심화 · 수능 대비 과정') + '</p>' + (c && c.x[0] ? '<q lang="en">' + e(c.x[c.x.length - 1]) + '</q>' : '') + '</div>';
   }
   function growthHtml(p) {
     var h = p.b && p.b.k !== p.k ? '<div class="rc-ba">' + side('BEFORE', p.b.m, p.b.k, (WT.bookInfo(p.b.k) || {}).name) + '<i aria-hidden="true"></i>' + side('AFTER', p.m, p.k, p.book) + '</div>' : '';
@@ -7272,7 +7272,7 @@ var ReportCard = (function () {
   /** 전체 과정은 베이직(36권) → W-MATRIX → 슈퍼노바입니다 */
   function roadHtml(n, sn) {
     if (!n && !sn) return '';
-    return '<p class="rc-road"><b>' + (sn ? '마지막 과정 슈퍼노바 ' + sn + '권을 마쳤습니다.' : '베이직 과정 36권 중 ' + n + '번째 교재를 마쳤습니다.') + '</b> 전체 과정은 베이직, W-MATRIX, 슈퍼노바로 이어집니다.</p>';
+    return '<p class="rc-road"><b>' + (sn ? '마지막 과정 슈퍼노바 ' + sn + '권을 마쳤습니다.' : '베이직 과정 36권 중 ' + n + '번째 교재를 마쳤습니다.') + '</b> 전체 과정은 베이직, W-MATRIX를 거쳐 수능까지 대비하는 슈퍼노바로 이어집니다.</p>';
   }
   function html(p) {
     var hide = !!p.hide, a = p.areas.filter(function (x) { return KO[x[0]]; }), k = p.k || keyOf(p.book);

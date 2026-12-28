@@ -317,7 +317,7 @@ var Growth = (function () {
     return '<section class="gr-road"><h2>지금 우리 아이의 위치</h2>' +
       '<p class="gr-pos">베이직 과정 36권 가운데 <b>' + n + '번째 교재, ' + e(p.book) + '</b>입니다. 미국 학년으로는 ' + now.us + ', Lexile ' + now.lex + ' 수준의 교재입니다.</p>' +
       '<table class="gr-map"><thead><tr><th>레벨</th><th>교재</th><th>학교 영어</th><th>미국 학년</th></tr></thead><tbody>' + rows + '</tbody></table>' +
-      '<p class="gr-goal">한 달에 한 권씩 약 3년이면 베이직 과정 36권을 마치며 <b>중학교 3학년 문법</b>까지 배우고, W-MATRIX와 슈퍼노바로 이어집니다.</p>' +
+      '<p class="gr-goal">한 달에 한 권씩 약 3년이면 베이직 과정 36권을 마치며 <b>중학교 3학년 문법</b>까지 배우고, W-MATRIX를 거쳐 <b>슈퍼노바에서 수능 대비</b>까지 이어집니다.</p>' +
       '<p class="gr-src">고래영어 본사 교재 소개와 커리큘럼 가이드(2024) 기준입니다. Lexile은 미국에서 쓰는 영어 읽기 지수입니다.</p></section>';
   }
   function learnHtml(title, L, lead) {
@@ -358,7 +358,7 @@ var Growth = (function () {
         return '<div class="gr-fl' + (f.up ? ' up' : '') + '"><b>' + e(f.t) + '</b><em>' + (f.up ? '좋아졌어요' : '계속 챙기는 중') + '</em><p>' + e(f.d) + '</p></div>'; }).join('') + '</section>' : '') +
       '<section><h2>' + (p.stretch ? '다음 교재에서 더 높일 부분' : '다음 교재에서 함께 키울 부분') + '</h2>' + p.focus.map(function (f) {
         return '<div class="gr-fc"><b>' + e(f.t) + '</b><p>' + e(f.d) + '</p><dl><dt>학원에서</dt><dd>' + e(f.a) + '</dd><dt>가정에서</dt><dd>' + e(f.h) + '</dd></dl></div>'; }).join('') + '</section>' +
-      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">베이직 과정의 마지막 교재입니다. 다음은 W-MATRIX, 그다음은 슈퍼노바입니다.</p></section>' : '') +
+      (p.next ? learnHtml('다음 교재에서 배울 내용', p.next, p.next.b) : p.place && p.place.n === p.place.total ? '<section><h2>다음 과정</h2><p class="gr-lead">베이직 과정의 마지막 교재입니다. 다음은 W-MATRIX, 그다음은 수능까지 대비하는 슈퍼노바입니다.</p></section>' : '') +
       (p.road && p.road.length > 1 ? '<section><h2>고래영어와 함께 쌓아 온 기록</h2><p class="gr-lead">지금까지 교재 ' + p.road.length + '권' + (p.sen ? ', 패턴 문장 ' + (+p.sen) + '개' : '') + '를 공부했습니다.</p>' +
         '<div class="gr-been">' + p.road.map(function (x) { return '<span' + (p.place && x[0] === p.place.n ? ' class="now"' : '') + '>' + e(x[1]) + '</span>'; }).join('') + '</div></section>' : '') +
       (p.note ? '<section><h2>선생님 한마디</h2><p class="gr-note">' + e(p.note) + '</p></section>' : '') +

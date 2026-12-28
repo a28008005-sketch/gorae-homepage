@@ -65,7 +65,7 @@ const ok = (n, c, d) => { if (!c) bad++; console.log(c ? '  ✓ ' : '  ✗ 실�
   ok('강점 · 실수 · 해낸 문항', /자신 있게 맞히는 문항/.test(t) && /She is a doctor/.test(t) && /다시 만나 해낸/.test(t) && await p.locator('.il-miss mark').first().innerText() === 'a');
   ok('아이가 잘못 말한 원문은 안 나옴', !/she is doctor/i.test(t) && !/\ba be\b/.test(t));
   ok('낮은 유형은 숫자 대신 연습 중', /부정문 만들기\s*연습 중/.test(t) && !/\b0%/.test(t));
-  ok('비전: 베이직 → W-MATRIX · 슈퍼노바', /베이직 과정 36권 중 13번째/.test(t) && /520 레벨 완성/.test(t) && /베이직 과정 36권 완성/.test(t) && /W-MATRIX · 슈퍼노바/.test(t));
+  ok('비전: 베이직 → W-MATRIX · 슈퍼노바', /베이직 과정 36권 중 13번째/.test(t) && /520 레벨 완성/.test(t) && /베이직 과정 36권 완성/.test(t) && /W-MATRIX · 슈퍼노바/.test(t) && /수능 대비까지/.test(t));
   const q1 = await p.innerText('.il-q p'); await p.click('#rc-q'); const q2 = await p.innerText('.il-q p');
   ok('마무리 글귀 · 다른 글귀로', q1.length > 5 && q1 !== q2, q1 + ' → ' + q2);
   ok('글귀가 다 돌 때까지 안 겹침', await p.evaluate(() => { const u = []; for (let i = 0; i < ItemLab.QUOTES.length; i++) u.push(ItemLab.nextQuote('stu_1', u)); return new Set(u).size === u.length && u.length >= 30; }));
