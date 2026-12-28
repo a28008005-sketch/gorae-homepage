@@ -33,6 +33,7 @@ const ok = (n, c, d) => { if (!c) bad++; console.log(c ? '  ✓ ' : '  ✗ 실�
   ok('두 번 이상 틀린 문장이 맨 앞 · 빠뜨린 말까지', qa.miss.some(x => x[0] === '그녀는 의사다.' && x[1] === 'She is a doctor.' && x[2] === 'a' && x[3] === 20) && qa.er.art >= 4, JSON.stringify(qa.miss));
   ok('한 번 잘못 들린 단어는 실수로 안 봄', !qa.miss.some(x => /삼촌/.test(x[0])));
   ok('틀렸다가 해낸 문장', qa.fix.some(x => x[1] === 'We go to school on Monday.'), JSON.stringify(qa.fix));
+  ok('영어 표기 다듬기', await p.evaluate(() => { const r = [['그것은 흐려요.', 'its cloudy', '1'], ['그것은 Ben의 운동화다.', "it's ben's sneakers", '1'], ['당신은 요요를 가지고 있습니다.', 'you have a yo yo', '1']], k = ItemLab.answerKey({ a: { x: r }, b: { x: r } }), d = ItemLab.digest({ x: r, y: r }, k, {}); return d.hit.map(x => x[1]).sort().join('|'); }) === "It's Ben's sneakers.|It's cloudy.|You have a yo yo.");
   ok('못 푼 문항은 정답률에서 뺌', qa.ty.ask[1] === 32, JSON.stringify(qa.ty));
   await p.goto(BASE + '#/grades?tab=cards'); await p.waitForSelector('.rc-row');
   const row = n => p.locator('.rc-row', { hasText: n }).first();

@@ -213,7 +213,7 @@ var ReportCard = (function () {
       sec('Academic Insight', '학습 해석', '<ul class="rc-ins">' + ins.list.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>') +
       sec('Before &amp; After', '성장 비교', growthHtml(p)) + '</div>' + foot + '<span>1 / 2</span></footer></div>' +
       '<div class="rc-pg two"><div class="rc-run"><b>' + e(p.student.name) + '</b>' + e(p.book) + ' · ' + month(p.m) + '</div><div class="rc-body">' +
-      sec('Item Analysis', '문항 분석', p.qa ? ItemLab.html(p.qa, hide) : c ? '<p>이번 교재에서 배운 내용입니다.</p><ul class="rc-chips">' + c.u.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' : '<p>이 교재는 문항별 기록이 없습니다.</p>') +
+      (p.qa ? sec('Item Analysis', '문항 분석', ItemLab.html(p.qa, hide)) : c ? sec('What We Learned', '이번 교재에서 배운 내용', '<p><b>' + e(c.t) + '</b></p><ul class="rc-chips">' + c.u.map(function (x) { return '<li>' + e(x) + '</li>'; }).join('') + '</ul>' + (c.x.length ? '<p style="margin-top:10px">' + c.x.map(e).join(' &nbsp;/&nbsp; ') + '</p>' : '')) : '') +
       sec('Learning Plan', '다음 한 달 학습 계획', '<table class="rc-plan"><thead><tr><th>함께 키울 부분</th><th>학원에서</th><th>가정에서</th></tr></thead><tbody>' + plan(p).map(function (x) {
         return '<tr><th scope="row">' + e(x[0]) + '</th><td data-l="학원에서">' + e(x[1]) + '</td><td data-l="가정에서">' + e(x[2]) + '</td></tr>'; }).join('') + '</tbody></table>') +
       sec('Vision', '앞으로의 길', roadHtml(n, sn) + ItemLab.visionHtml(ItemLab.vision(n, sn, p.m)) + '<p class="rc-fine">시기는 한 달에 한 권을 기준으로 한 예상이며, 아이의 속도에 맞춰 조정합니다.</p>') +

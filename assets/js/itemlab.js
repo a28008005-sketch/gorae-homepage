@@ -34,7 +34,7 @@ var ItemLab = (function () {
   function squash(a) {
     var w = String(a || '').toLowerCase().trim().split(/\s+/), L, i;
     for (L = Math.floor(w.length / 2); L >= 1; L--) for (i = 0; i + 2 * L <= w.length; i++) {
-      if (w.slice(i, i + L).join(' ') === w.slice(i + L, i + 2 * L).join(' ')) { w.splice(i, L); i = -1; }
+      if (w.slice(i, i + L).join(' ') === w.slice(i + L, i + 2 * L).join(' ') && w[i] !== 'yo') { w.splice(i, L); i = -1; }
     }
     return w.join(' ');
   }
@@ -43,9 +43,11 @@ var ItemLab = (function () {
       .replace(/\b(it|he|she|that|what|who|where|there|how|when)'s\b/g, '$1 is').replace(/[^a-z' ]/g, ' ').split(/\s+/).filter(Boolean);
   }
   var PROPER = {};
-  'Sunday Monday Tuesday Wednesday Thursday Friday Saturday January February March April June July August September October November December Korea Korean Korean English China Chinese Japan Japanese America American Canada Canadian France French Paris London England Spain Italy Brazil Australia India Mexico Egypt Seoul Beijing Christmas Halloween Ella David Kelly Jane Danny Julie Jenny Anne'
+  'Sunday Monday Tuesday Wednesday Thursday Friday Saturday January February March April June July August September October November December Korea Korean Korean English China Chinese Japan Japanese America American Canada Canadian France French Paris London England Spain Italy Brazil Australia India Mexico Egypt Seoul Beijing Christmas Halloween Ella David Kelly Jane Danny Julie Jenny Anne Ben Emma Kay Sam Andy Kate Pam Tom Tim Amy Jack Mike Sue Jim Sara Sarah Peter Mary Lucy Max Anna Bob Nick Mia Leo TV'
     .split(' ').forEach(function (w) { PROPER[w.toLowerCase()] = w; });
   function pretty(en, ko) {
+    en = en.replace(/\band i'll\b/g, 'and i will');
+    if (/^its /.test(en) && ko.indexOf('그것의') < 0) en = en.replace(/^its /, "it's ");   // 음성 인식이 빠뜨린 작은따옴표
     var ty = typeOf(ko), s = en.split(' ').map(function (w) {
       var m = /^([a-z]+)(s?'?s?)$/.exec(w), b = w.replace(/('s|s)$/, '');
       return w === 'i' || /^i'/.test(w) ? 'I' + w.slice(1) : PROPER[w] || (m && PROPER[b] ? PROPER[b] + w.slice(b.length) : w);
@@ -71,6 +73,7 @@ var ItemLab = (function () {
     var T = words(key), S = words(squash(said)), rest = S.slice(), miss = [], hit = 0;
     if (T.length < 3) return null;
     T.forEach(function (w) { var i = rest.indexOf(w); if (i >= 0) { rest.splice(i, 1); hit++; } else miss.push(w); });
+    miss = miss.filter(function (w) { return !PROPER[w]; });   // 사람 · 땅 이름은 인식이 잘 안 됩니다
     if (hit / T.length < .6 || S.length > T.length + 3) return null;
     if (!miss.length) return T.join(' ') === S.join(' ') ? null : { er: 'ord', miss: [] };
     var er = '';
@@ -108,8 +111,8 @@ var ItemLab = (function () {
     var hit = all.filter(function (o) { return !bad(o) && key[o.q] && (o.r.length > 1 || o.k !== 'word'); })
       .sort(function (a, b) { return (b.r.length > 1) - (a.r.length > 1) || by(a, b); });
     var fix = all.filter(function (o) { return !o.r[0] && last(o) && key[o.q]; }).sort(by);
-    var miss = all.filter(function (o) { return !last(o) && (bad(o) > 1 || (o.c && o.k !== 'word')); })
-      .sort(function (a, b) { return bad(b) - bad(a) || !!b.c - !!a.c || by(a, b); });
+    var miss = all.filter(function (o) { return !last(o) && (bad(o) > 1 ? key[o.q] || o.k !== 'word' : o.c && o.k !== 'word'); })
+      .sort(function (a, b) { return !!key[b.q] - !!key[a.q] || bad(b) - bad(a) || !!b.c - !!a.c || by(a, b); });
     return { f: f, t: t, n: n, ty: ty, er: er, hit: hit.slice(0, 6).map(row), fix: fix.slice(0, 6).map(row), miss: miss.slice(0, 8).map(row), c: [hit.length, fix.length, miss.length] };
   }
 
@@ -147,10 +150,12 @@ var ItemLab = (function () {
     if (!b) return null;
     var pe = peer(key.slice(0, 5)), er = Object.keys(b.er).sort(function (x, y) { return b.er[y] - b.er[x]; }).filter(function (k) { return b.er[k] >= 2; }).slice(0, 2);
     var short = function (x) { return x[2] ? [x[0], x[1], x[2]] : [x[0], x[1]]; };
-    return { n: b.n, ty: Object.keys(TYPE).map(function (t) { var v = rate(b.ty[t]); var ok = pe[t] == null ? v >= 70 : v >= pe[t] || v >= 85;
+    var out = { n: b.n, ty: Object.keys(TYPE).map(function (t) { var v = rate(b.ty[t]); var ok = pe[t] == null ? v >= 70 : v >= pe[t] || v >= 85;
         // 평균에 못 미치는 유형은 숫자 대신 '연습 중' — 낮은 숫자는 링크에도 싣지 않습니다
         return v == null ? null : !ok ? [t, 0, null] : hide ? [t, U.star(v), null] : [t, v, pe[t] == null ? null : pe[t]]; }).filter(Boolean),
       hit: b.hit.slice(0, 4).map(function (x) { return [x[0], x[1]]; }), fix: b.fix.slice(0, 3).map(function (x) { return [x[0], x[1]]; }), miss: b.miss.slice(0, 4).map(short), er: er };
+    if (!out.ty.some(function (x) { return x[1]; })) out.ty = [];   // 모두 연습 중이면 이 표는 빼고 문항만
+    return out;
   }
   function mark(x) {
     if (!x[2] || !x[1]) return e(x[1]);
