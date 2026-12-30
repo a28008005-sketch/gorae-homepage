@@ -616,6 +616,102 @@ Views.resources = (function () {
     });
   }
 
+  /* ---------- 여러 파일 한 번에 올리기 (2026-12-30 추가) ----------
+   * 고른 파일을 하나씩 차례로 올리고, 한 개가 올라갈 때마다 바로 자료로 등록합니다.
+   * 중간에 끊겨도 올라간 것은 남고, 같은 파일을 다시 고르면 이미 있는 것은 건너뜁니다.
+   * AMERICA TEXT BOOK 파일은 이름의 [절약판]·[인쇄판] 을 보고 폴더를 알아서 나눕니다. */
+  function placeOf(name, cat, folder) {
+    var n = String(name).normalize ? String(name).normalize('NFC') : String(name);   // 맥에서 온 한글 이름도 같게
+    var m = n.match(/^AMERICA TEXT BOOK \[(절약판|인쇄판)\]/i);
+    if (m) return { category: '책', folder: 'AMERICA TEXT BOOK ' + m[1], name: n };
+    return { category: cat, folder: folder, name: n };
+  }
+
+  function sameFile(p) {
+    return Store.resources().some(function (r) {
+      return r.file && r.file.key && r.file.name === p.name && r.category === p.category && String(r.folder || '') === p.folder;
+    });
+  }
+
+  function openMany() {
+    var busy = false, stop = false;
+    if (!onServer()) { UI.toast('파일 올리기는 학원 주소(staff.whalejinju.kr)로 접속했을 때만 됩니다.', true); return; }
+    var cat0 = filter.category || '책';
+    UI.modal({
+      title: '여러 파일 한 번에 올리기',
+      body: '<div class="form-grid">' +
+        '<div class="fld full">파일 고르기<input type="file" id="m-files" multiple>' +
+          '<div class="hint">파일을 여러 개 고르거나 Ctrl+A 로 폴더 안 파일을 모두 고르세요. 한 개에 95MB까지 올릴 수 있습니다.</div></div>' +
+        '<label class="fld">분류(큰 폴더)<select id="m-cat">' + UI.options(catChoices(cat0), cat0) + '</select></label>' +
+        '<label class="fld">하위 폴더<input type="text" id="m-folder" list="m-folder-list" placeholder="비워 두셔도 됩니다">' +
+          '<datalist id="m-folder-list">' + folderOptions(cat0) + '</datalist></label>' +
+        '<div class="fld full"><div class="hint">AMERICA TEXT BOOK 파일은 분류를 고르지 않아도 <b>책</b> 안의 절약판·인쇄판 폴더로 들어갑니다.</div>' +
+          '<div class="res-progress" id="m-prog" hidden><div></div></div>' +
+          '<div class="hint" id="m-state" role="status"></div></div>' +
+      '</div>',
+      footer: '<div class="sp"></div><button class="btn" id="m-stop" hidden>멈추기</button>' +
+        '<button class="btn" data-close>닫기</button><button class="btn primary" id="m-go">올리기</button>',
+      onMount: function (w) {
+        var input = w.querySelector('#m-files'), go = w.querySelector('#m-go'), halt = w.querySelector('#m-stop');
+        var prog = w.querySelector('#m-prog'), state = w.querySelector('#m-state'), catSel = w.querySelector('#m-cat');
+        catSel.addEventListener('change', function () { w.querySelector('#m-folder-list').innerHTML = folderOptions(catSel.value); });
+        input.addEventListener('change', function () {
+          var n = input.files.length, sum = 0;
+          for (var i = 0; i < n; i++) sum += input.files[i].size;
+          state.textContent = n ? n + '개 · ' + size(sum) + ' 골랐습니다.' : '';
+        });
+        halt.addEventListener('click', function () { stop = true; halt.disabled = true; halt.textContent = '이 파일까지만 올립니다'; });
+        go.addEventListener('click', function () {
+          if (busy) return;
+          var files = Array.prototype.slice.call(input.files || []);
+          if (!files.length) { UI.toast('올릴 파일을 골라 주세요.', true); return; }
+          files.sort(function (a, b) { return natCmp(a.name, b.name); });
+          var cat = catSel.value, folder = w.querySelector('#m-folder').value.trim();
+          var done = 0, skip = 0, bad = [], fails = 0;
+          busy = true; stop = false;
+          go.disabled = input.disabled = true; halt.hidden = false; halt.disabled = false; halt.textContent = '멈추기'; prog.hidden = false;
+          var warn = function (e) { e.preventDefault(); e.returnValue = ''; };
+          window.addEventListener('beforeunload', warn);
+
+          function end(msg) {
+            busy = false;
+            window.removeEventListener('beforeunload', warn);
+            go.disabled = input.disabled = false; halt.hidden = true; prog.hidden = true;
+            state.innerHTML = '<b>' + U.esc(msg || (stop ? '멈췄습니다.' : '끝났습니다.')) + '</b> 올림 ' + done + '개' +
+              (skip ? ' · 이미 있어 건너뜀 ' + skip + '개' : '') +
+              (bad.length ? '<br>못 올린 파일 ' + bad.length + '개: ' + U.esc(bad.join(', ')) + '<br>같은 파일을 다시 골라 [올리기]를 누르면 남은 것만 올라갑니다.' : '');
+            // 창을 닫아 두었거나 다른 화면에 있어도 끝난 것을 알려 드립니다. 다른 화면은 다시 그리지 않습니다.
+            if (!document.body.contains(w)) UI.toast('파일 올리기: ' + state.textContent, !!bad.length);
+            if (/^#\/resources/.test(location.hash)) App.rerender();
+          }
+          function next(i) {
+            if (stop || i >= files.length) { end(); return; }
+            var f = files[i], p = placeOf(f.name, cat, folder);
+            if (f.size > MAX_FILE) { bad.push(f.name + ' (95MB 초과)'); next(i + 1); return; }
+            if (sameFile(p)) { skip++; setTimeout(function () { next(i + 1); }, 0); return; }
+            var show = function (x) {
+              prog.firstChild.style.width = Math.round((i + x) / files.length * 100) + '%';
+              state.textContent = (i + 1) + ' / ' + files.length + ' 올리는 중 · ' + f.name;
+            };
+            show(0);
+            upload(f, show).then(function (file) {
+              fails = 0; done++;
+              file.name = p.name;
+              Store.saveResource({ title: p.name.replace(/\.[^.]+$/, ''), category: p.category, folder: p.folder, date: U.ymd(), url: '', desc: '', file: file });
+              next(i + 1);
+            }, function (e) {
+              bad.push(f.name);
+              // 로그인이 풀렸거나 인터넷이 끊기면 나머지도 모두 실패하므로 두 번 이어지면 멈춥니다.
+              if (++fails >= 2) { end(e.message); return; }
+              next(i + 1);
+            });
+          }
+          next(0);
+        });
+      }
+    });
+  }
+
   function render(el) {
     seedOnce();
     injectCss();
@@ -628,6 +724,7 @@ Views.resources = (function () {
             '<button class="btn sm' + (viewMode === 'folder' ? ' primary' : '') + '" data-mode="folder">폴더로 보기</button>' +
             '<button class="btn sm' + (viewMode === 'card' ? ' primary' : '') + '" data-mode="card">카드로 보기</button>' +
           '</div>' +
+          '<button class="btn" id="r-many">여러 파일 한 번에 올리기</button>' +
           '<button class="btn primary" id="r-new">+ 자료 등록</button>' +
         '</div>' +
         '<div class="card-b">' +
@@ -655,6 +752,7 @@ Views.resources = (function () {
       '</div>';
 
     el.querySelector('#r-new').addEventListener('click', function () { openForm(); });
+    el.querySelector('#r-many').addEventListener('click', openMany);
 
     UI.on(el, '[data-cat]', 'click', function (e, btn) {
       filter.category = btn.getAttribute('data-cat');

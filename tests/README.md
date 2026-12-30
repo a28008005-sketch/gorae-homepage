@@ -95,6 +95,7 @@ node tests/auto-checkout.test.js         # 하원 안 누른 아이 → 등원 9
 ```bash
 node tests/hwvideo-server.mjs &
 node tests/resources-file.test.mjs    # 파일 올리기·열기·내려받기·교체·삭제, 데일리 시트지 인쇄 연결
+node tests/resources-many.test.mjs    # 여러 파일 한 번에 올리기 (폴더 자동 나누기 · 이어 올리기)
 ```
 
 ## 배포 뒤 새 화면이 바로 반영되는지
