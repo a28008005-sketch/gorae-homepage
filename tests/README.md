@@ -27,6 +27,7 @@ node tests/growth.test.js                      # 교재별 성장 분석표 · �
 node tests/shell.test.js                       # 메뉴 묶음 · 묶음 탭 · 원장/실장/강사/알바 보기 · 바탕화면 설치
 node tests/pads.test.js                        # 대시보드 · 오늘 학습 앱 현황 (보카·스피킹·카드 모아 보기)
 node tests/dailynews.test.js                   # Daily News 탭 · 학생용 신문 페이지 · 호마다 파일이 다 있는지
+node tests/tube.test.js                        # 학습채널방 — 영상 자료 · 학습 흐름 · 워크시트 A4 · 인쇄 장수
 node tests/bundle-check.js                   # dist 단일 파일이 제대로 동작하는지
 ```
 

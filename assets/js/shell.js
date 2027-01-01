@@ -11,7 +11,7 @@ var Shell = (function () {
   var FAMILY = {
     homework: [['homework', '숙제 내기 · 제출'], ['hwvideo', '숙제 영상'], ['speaking', '말하기 숙제 (웨일리)']],
     apps: [['vocab', '단어 학습'], ['survival', '센텐스 · 파닉스 서바이벌'], ['supernova', '슈퍼노바 (중등)']],
-    resources: [['resources', '학원자료실'], ['news', '영자신문 워크시트']]
+    resources: [['resources', '학원자료실'], ['news', '영자신문 워크시트'], ['tube', '학습채널방']]
   };
   function familyOf(route) {
     for (var k in FAMILY) {
