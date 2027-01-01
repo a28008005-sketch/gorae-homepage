@@ -20,7 +20,9 @@ button:focus-visible,input:focus-visible{outline:3px solid #ff7a1a;outline-offse
 .top{background:var(--navy);color:#fff}.top .in{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;padding-block:20px}
 .top h1{font-size:clamp(32px,5vw,50px)}.top h1 button{font:inherit;padding:0;text-align:left}.top label{display:flex;align-items:center;gap:10px;font-size:15px}
 .top input{width:130px;height:44px;border:0;border-radius:10px;padding:0 12px;background:#fff;color:var(--ink);font-size:17px}
+.in-app .top h1{display:none}.in-app .top .in{padding-block:10px}
 </style>
+<script>if (/[?&]in=1/.test(location.search)) document.body.className = 'in-app';</script>
 <header class="top"><div class="in"><div><h1><button id="home">나의 학습채널방</button></h1><p>예습하고, 보고, 복습해요</p></div><label for="who">이름 <input id="who" maxlength="12" autocomplete="off" placeholder="홍길동"></label></div></header>
 <main id="app"></main>
 <style>

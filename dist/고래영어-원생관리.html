@@ -122,6 +122,8 @@ button{font-family:inherit}
 .only-mobile{display:none}
 
 .content{padding:24px 26px 40px;flex:1}
+/* 학습채널방 — 대시보드 안에 끼운 화면 */
+.tube-if{display:block;width:100%;height:calc(100vh - 130px);min-height:620px;border:0;border-radius:14px;background:#fff}
 .app-foot{padding:16px 26px 24px;color:#93a0ac;font-size:11.5px;border-top:1px solid var(--line);background:#fff}
 
 .backdrop{display:none;position:fixed;inset:0;background:rgba(10,22,33,.5);z-index:25}
@@ -1564,6 +1566,7 @@ mark.sn-evm{background:#ffe58a;padding:1px 2px;border-radius:3px}
       <a href="#/board" data-route="board" data-hide="assistant"><i data-icon="book" data-icon-size="17"></i><span>학습 현황판</span></a>
       <a href="#/homework" data-route="homework" data-family="homework"><i data-icon="homework" data-icon-size="17"></i><span>숙제</span></a>
       <a href="#/vocab" data-route="vocab" data-family="apps"><i data-icon="vocab" data-icon-size="17"></i><span>학습앱 기록</span></a>
+      <a href="#/tube" data-route="tube"><i data-icon="video" data-icon-size="17"></i><span>학습채널방</span></a>
       <div class="nav-h">자료 · 도서</div>
       <a href="#/resources" data-route="resources" data-family="resources"><i data-icon="archive" data-icon-size="17"></i><span>자료실</span></a>
       <a href="#/library" data-route="library"><i data-icon="library" data-icon-size="17"></i><span>도서 대여</span></a>
@@ -16001,20 +16004,18 @@ Views.news = (function () {
 </script>
 <script>
 /* ===== 학습채널방 =====
- * 고른 유튜브 영상만 보며 예습·복습하는 학생 화면(tube/)으로 이어 주는 안내입니다.
- * 영상과 문제는 tube/data.js 에 있습니다.
+ * 고른 유튜브 영상으로 예습 · 보기 · 복습하고 워크시트를 뽑는 화면입니다.
+ * 본체는 tube/ 폴더에 있고, 대시보드 안에 그대로 끼워 보여 줍니다.
  */
 window.Views = window.Views || {};
 Views.tube = (function () {
-  var PUBLIC = 'https://staff.whalejinju.kr/p/tube/';
   return {
     title: function () { return '학습채널방'; },
     sub: function () { return '고른 유튜브 영상으로 예습 · 보기 · 복습 · 워크시트'; },
     render: function (el) {
-      el.innerHTML = '<div class="card"><h3>나의 학습채널방</h3>' +
-        '<p>Reading is · SciShow Kids · Storyline Online · Bluey · Homeschool Pop 에서 고른 영상만 모았습니다. 영상마다 예습 · 복습 워크시트가 함께 나옵니다.</p>' +
-        '<p><a class="btn primary" href="tube/" target="_blank" rel="noopener">학습채널방 열기</a></p>' +
-        '<p>학생 · 학부모님께 보낼 주소 (비밀번호 없이 열립니다)<br><b>' + U.esc(PUBLIC) + '</b></p></div>';
+      // 1분마다 오는 자동 새로고침 때 다시 그리면 보던 영상이 끊깁니다. 이미 떠 있으면 그대로 둡니다.
+      if (el.querySelector('#tube-if')) return;
+      el.innerHTML = '<iframe id="tube-if" class="tube-if" src="tube/index.html?in=1" title="학습채널방" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>';
     }
   };
 })();
@@ -18949,7 +18950,7 @@ var Shell = (function () {
   var FAMILY = {
     homework: [['homework', '숙제 내기 · 제출'], ['hwvideo', '숙제 영상'], ['speaking', '말하기 숙제 (웨일리)']],
     apps: [['vocab', '단어 학습'], ['survival', '센텐스 · 파닉스 서바이벌'], ['supernova', '슈퍼노바 (중등)']],
-    resources: [['resources', '학원자료실'], ['news', '영자신문 워크시트'], ['tube', '학습채널방']]
+    resources: [['resources', '학원자료실'], ['news', '영자신문 워크시트']]
   };
   function familyOf(route) {
     for (var k in FAMILY) {

@@ -35,5 +35,10 @@ let bad = 0; const ok = (c, m) => { if (!c) { bad++; console.log('✗ ' + m); } 
   for (const l of ['easy', 'mid', 'top']) { await p.click(`[data-l=${l}]`); if (SHOT) await p.locator('#ws').screenshot({ path: SHOT + '/ws-' + l + '.png' }); }
   const pdf = await p.pdf({ preferCSSPageSize: true, printBackground: true }); ok((pdf.toString('latin1').match(/\/Type \/Page\b/g) || []).length === 3, '인쇄 3장');
   await p.setViewportSize({ width: 375, height: 800 }); for (const h of ['home', 'clouds']) { await p.goto(HOST + '/tube/#' + h); await p.waitForTimeout(300); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '휴대폰 폭 ' + h); if (SHOT) await p.screenshot({ path: SHOT + '/m-' + h + '.png' }); }
+  // 대시보드 메뉴 안에서 열리고, 자동 새로고침에도 보던 화면이 그대로인지
+  await p.addInitScript(() => { window.GORAE_LOCAL_ONLY = true; }); await p.setViewportSize({ width: 1280, height: 850 }); await p.goto(HOST + '/index.html#/dashboard'); await p.waitForTimeout(700);
+  await p.click('#nav a[data-route=tube]'); const fr = p.frameLocator('#tube-if'); await fr.locator('.card').first().click(); await fr.locator('#st2').click();
+  await p.evaluate(() => Views.tube.render(document.getElementById('view'))); await p.waitForTimeout(300);
+  ok(await fr.locator('.pl iframe').count() === 1, '대시보드 안에서 보던 영상 유지'); if (SHOT) { await fr.locator('#back').click(); await p.waitForTimeout(300); await p.screenshot({ path: SHOT + '/dash.png' }); }
   ok(!errs.length, errs.join()); await b.close(); console.log(bad ? bad + '건 실패' : '✓ 학습채널방 통과'); process.exit(bad ? 1 : 0);
 })();
