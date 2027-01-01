@@ -26,7 +26,7 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   for (const r of ['homework', 'vocab', 'resources']) { await go(r); (await p.$$eval('#subtabs a', as => as.map(a => a.getAttribute('data-route')))).forEach(x => reach.add(x)); }
   const all = ['dashboard', 'students', 'board', 'attendance', 'homework', 'hwvideo', 'speaking', 'survival', 'supernova', 'vocab', 'points', 'library', 'classes', 'news', 'tube', 'resources', 'tuition', 'grades', 'settings'];
   ok('기존 18개 화면 모두 메뉴·탭으로 열림', all.every(r => reach.has(r)), all.filter(r => !reach.has(r)).join());
-  ok('메뉴는 14개', (await nav()).length === 14);
+  ok('메뉴는 13개', (await nav()).length === 13);
   await go('speaking');
   ok('묶음 안 화면이면 메뉴도 강조', await p.getAttribute('#nav a.active', 'data-route') === 'homework' && await p.getAttribute('#subtabs a.on', 'data-route') === 'speaking');
   await go('students'); ok('묶음이 아니면 탭 없음', !(await p.isVisible('#subtabs')));
@@ -48,10 +48,10 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   ok('강사: 담당 학생만 셈', /1\/ 1명/.test(await p.textContent('.kpi-grid')) && !/제이하나/.test(await p.textContent('[data-panel="today"]') + await p.textContent('#pads-card')), await p.textContent('.kpi'));
   await p.reload(); await p.waitForTimeout(500); ok('새로고침해도 보기 유지', /강사 · Binny/.test(await p.textContent('#role-btn')));
   await role('assistant'); n = await nav();
-  ok('알바: 간단한 메뉴', ['students', 'grades', 'board', 'tuition', 'settings', 'points'].every(r => !n.includes(r)) && n.length === 8, n.join());
+  ok('알바: 간단한 메뉴', ['students', 'grades', 'board', 'tuition', 'settings', 'points'].every(r => !n.includes(r)) && n.length === 7, n.join());
   ok('알바: 상담 · 메모 · 수강료 없음', !(await p.locator('#brief-q, #task-card, #fb-card, #care-card').count()) && !/수강료/.test(await p.textContent('#view')));
   await p.locator('.tl-dot').first().click(); ok('알바: 이름을 눌러도 연락처 창이 안 열림', !(await p.locator('.modal').count()));
-  await role('owner'); ok('원장으로 되돌리기', (await nav()).length === 14);
+  await role('owner'); ok('원장으로 되돌리기', (await nav()).length === 13);
 
   /* 설치 */
   const cdp = await ctx.newCDPSession(p);
