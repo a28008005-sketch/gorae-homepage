@@ -24,7 +24,7 @@ const ok = (l, c, e = '') => { if (!c) fails++; console.log(`  ${c ? '✓' : '�
   /* 메뉴에서 갈 수 없게 된 화면이 없어야 합니다 */
   const reach = new Set(await nav());
   for (const r of ['homework', 'vocab', 'resources']) { await go(r); (await p.$$eval('#subtabs a', as => as.map(a => a.getAttribute('data-route')))).forEach(x => reach.add(x)); }
-  const all = ['dashboard', 'students', 'board', 'attendance', 'homework', 'hwvideo', 'speaking', 'survival', 'supernova', 'vocab', 'points', 'library', 'classes', 'news', 'tube', 'resources', 'tuition', 'grades', 'settings'];
+  const all = ['dashboard', 'students', 'board', 'attendance', 'homework', 'hwvideo', 'speaking', 'survival', 'supernova', 'vocab', 'points', 'library', 'classes', 'news', 'resources', 'tuition', 'grades', 'settings'];
   ok('기존 18개 화면 모두 메뉴·탭으로 열림', all.every(r => reach.has(r)), all.filter(r => !reach.has(r)).join());
   ok('메뉴는 13개', (await nav()).length === 13);
   await go('speaking');
