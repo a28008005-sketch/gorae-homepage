@@ -401,13 +401,41 @@ window.Books = (function () {
   };
 
   /**
+   * 레벨별 책장 색 — 책등 색 스티커와 같은 색을 라벨 왼쪽 띠로 찍습니다.
+   * (Lv1 노랑 · Lv2 초록 · Lv3 파랑 · Lv4 보라 · Lv5 주황)
+   */
+  var LEVEL_COLORS = {
+    1: { hex: '#F2C200', name: '노랑' },
+    2: { hex: '#2EAD5B', name: '초록' },
+    3: { hex: '#2F6FE0', name: '파랑' },
+    4: { hex: '#8A4FD0', name: '보라' },
+    5: { hex: '#F07C1E', name: '주황' }
+  };
+
+  /** 청구기호 앞의 LvN 에서 레벨 번호를 읽습니다. 없으면 책 정보로 판정 */
+  function labelLevel(b) {
+    var m = String(b && b.code || '').match(/^lv([1-5])\b/i);
+    return m ? +m[1] : levelNo(b);
+  }
+
+  /** 위치 맞추기 값(mm) — 숫자가 아니거나 너무 크면 0 */
+  function mm(v) {
+    var n = parseFloat(v);
+    if (!isFinite(n) || Math.abs(n) > 20) return 0;
+    return Math.round(n * 10) / 10;
+  }
+
+  /**
    * 라벨 인쇄용 HTML 한 장(여러 쪽)을 만듭니다.
    * @param list   책 목록
-   * @param opts   { sheet: '4x10', skip: 이미 쓴 칸 수, barcode: true, title: true }
+   * @param opts   { sheet: '4x10', skip: 이미 쓴 칸 수, barcode: true, title: true,
+   *                 color: 레벨 색 띠, border: 칸 테두리도 인쇄(위치 맞추기용),
+   *                 dx: 오른쪽으로 옮길 mm(왼쪽은 -), dy: 아래로 옮길 mm(위는 -) }
    */
   function labelsHtml(list, opts) {
     opts = opts || {};
     var sh = SHEETS[opts.sheet] || SHEETS['4x10'];
+    var dx = mm(opts.dx), dy = mm(opts.dy);
     var per = sh.cols * sh.rows;
     var cellW = (210 - sh.side * 2 - sh.gapX * (sh.cols - 1)) / sh.cols;
     var cellH = (297 - sh.top * 2 - sh.gapY * (sh.rows - 1)) / sh.rows;
@@ -418,7 +446,10 @@ window.Books = (function () {
     for (var s = 0; s < (opts.skip || 0); s++) cells.push('');
     list.forEach(function (b) {
       var bc = opts.barcode === false ? '' : barcodeSvg(b.code);
-      cells.push(
+      var lv = labelLevel(b);
+      var stripe = opts.color && LEVEL_COLORS[lv]
+        ? '<span class="lb-lv" style="background:' + LEVEL_COLORS[lv].hex + '"></span>' : '';
+      cells.push(stripe +
         '<div class="lb-code">' + U.esc(b.code || '') + '</div>' +
         (bc ? '<div class="lb-bc">' + bc + '</div>' : '') +
         (opts.title === false ? '' : '<div class="lb-title">' + U.esc(b.title || '') + '</div>') +
@@ -439,15 +470,17 @@ window.Books = (function () {
       '*{box-sizing:border-box;margin:0;padding:0}' +
       'body{font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#000;background:#e9edf1}' +
       '.page{width:210mm;height:297mm;background:#fff;margin:0 auto 8mm;padding:' + sh.top + 'mm ' + sh.side + 'mm;overflow:hidden;page-break-after:always}' +
+      '.grid{position:relative;left:' + dx + 'mm;top:' + dy + 'mm}' +
       '.grid{display:grid;grid-template-columns:repeat(' + sh.cols + ',' + cellW.toFixed(2) + 'mm);' +
         'grid-auto-rows:' + cellH.toFixed(2) + 'mm;column-gap:' + sh.gapX + 'mm;row-gap:' + sh.gapY + 'mm}' +
-      '.cell{padding:' + (small ? '1.2mm 1.6mm' : '2mm 2.4mm') + ';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;outline:0.2mm dashed #c9d2da;outline-offset:-0.1mm}' +
+      '.cell{position:relative;padding:' + (small ? '1.2mm 1.6mm' : '2mm 2.4mm') + (opts.color ? ';padding-left:' + (small ? '3.4mm' : '4.4mm') : '') + ';display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;outline:0.2mm dashed #c9d2da;outline-offset:-0.1mm}' +
       '.lb-code{font-weight:800;font-size:' + (small ? '9pt' : '11.5pt') + ';letter-spacing:.02em;white-space:nowrap;font-family:ui-monospace,Menlo,Consolas,monospace}' +
       '.lb-bc{width:100%;margin-top:0.8mm}' +
       '.lb-bc svg{display:block;width:100%;height:' + (small ? '5mm' : '8mm') + '}' +
       '.lb-title{font-size:' + (small ? '5.5pt' : '6.5pt') + ';margin-top:0.8mm;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.lb-ac{font-size:5pt;color:#555;margin-top:0.3mm;white-space:nowrap}' +
-      '@media print{body{background:#fff}.page{margin:0}.cell{outline:none}}' +
+      '.lb-lv{position:absolute;left:0;top:0;bottom:0;width:' + (small ? '2mm' : '2.8mm') + ';-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      '@media print{body{background:#fff}.page{margin:0}' + (opts.border ? '.cell{outline:0.2mm solid #888}' : '.cell{outline:none}') + '}' +
       '</style></head><body>' + pages.join('') + '</body></html>';
   }
 
@@ -493,6 +526,7 @@ window.Books = (function () {
     readText: readText, parseTable: parseTable, parseBooks: parseBooks,
     TEMPLATE_HEAD: TEMPLATE_HEAD, templateRows: templateRows,
     code128: code128, barcodeSvg: barcodeSvg, SHEETS: SHEETS, labelsHtml: labelsHtml,
+    LEVEL_COLORS: LEVEL_COLORS, labelLevel: labelLevel,
     fixIme: fixIme
   };
 })();
