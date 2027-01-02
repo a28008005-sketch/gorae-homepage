@@ -75,6 +75,7 @@ Views.dashboard = (function () {
       add(Views.board.orderCount(), '교재 주문', '명', '#/board');
       add(Store.tasks().filter(function (t) { return !t.done && t.due && t.due <= today; }).length, '기한 된 메모', '건', 'plan:task-card', true);
     }
+    if (role !== 'assistant') add(Store.levelTests({ pending: true }).length, '입회테스트 등록', '명', '#/students');
     add(Store.overdueLoans().length, '도서 연체', '권', '#/library', true);
     if (boss) {
       var pay = Store.paymentSummary(U.ym(new Date()));

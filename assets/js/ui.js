@@ -69,8 +69,8 @@ var UI = (function () {
 
   /* ---------- 렌더 헬퍼 ---------- */
   function statusTag(status) {
-    var map = { '등록생': 'ok', '대기생': 'blue', '휴원생': 'gray', '퇴원생': 'gray' };
-    return '<span class="tag ' + (map[status] || 'gray') + '">' + U.esc(status || '-') + '</span>';
+    var map = { '등록생': 'ok', '일반회원': 'mint', '대기생': 'blue', '휴원생': 'gray', '퇴원생': 'gray' };
+    return '<span class="tag ' + (map[status] || 'gray') + '">' + U.esc(Store.statusLabel(status) || '-') + '</span>';
   }
 
   function attTag(rec) {

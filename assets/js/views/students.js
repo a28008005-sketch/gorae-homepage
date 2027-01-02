@@ -7,8 +7,9 @@ Views.students = (function () {
   function title() { return '학생 명부'; }
   function sub() {
     var all = Store.students();
-    return '등록생 ' + all.filter(function (s) { return s.status === '등록생'; }).length +
-      '명 · 전체 ' + all.length + '명';
+    return ['등록생', '일반회원', '대기생'].map(function (v) {
+      return Store.statusLabel(v) + ' ' + all.filter(function (s) { return s.status === v; }).length + '명';
+    }).join(' · ') + ' · 전체 ' + all.length + '명';
   }
 
   /* ---------- 목록 ---------- */
@@ -55,6 +56,10 @@ Views.students = (function () {
     }).join('');
   }
 
+  function statusOptions() {
+    return Store.STATUS.map(function (v) { return { value: v, label: Store.statusLabel(v) }; });
+  }
+
   /* ---------- 등록 / 수정 폼 ---------- */
   function form(s) {
     s = s || {};
@@ -62,7 +67,7 @@ Views.students = (function () {
     return '<div class="form-grid">' +
       '<label class="fld">학생 이름 *<input type="text" id="f-name" value="' + U.esc(s.name || '') + '" placeholder="홍길동"></label>' +
       '<label class="fld">학년<select id="f-grade">' + UI.options(Store.GRADES, s.grade, '선택 안 함') + '</select></label>' +
-      '<label class="fld">등록 여부<select id="f-status">' + UI.options(Store.STATUS, s.status || '등록생') + '</select></label>' +
+      '<label class="fld">회원 분류<select id="f-status">' + UI.options(statusOptions(), s.status || '등록생') + '</select></label>' +
       '<label class="fld">반<select id="f-class"><option value="">반 미배정</option>' +
         Store.classes().map(function (c) {
           return '<option value="' + c.id + '"' + (s.classId === c.id ? ' selected' : '') + '>' +
@@ -138,7 +143,7 @@ Views.students = (function () {
             UI.confirm(
               '<b>' + U.esc(s.name) + '</b> 학생을 삭제할까요?<br>' +
               '<span style="color:#6b7b8a;font-size:13px">출결 · 수강료 · 메모 기록이 모두 함께 삭제되며 되돌릴 수 없습니다.<br>' +
-              '기록을 남기려면 대신 등록 여부를 <b>퇴원생</b>으로 바꿔 주세요.</span>',
+              '기록을 남기려면 대신 회원 분류를 <b>퇴원생</b>으로 바꿔 주세요.</span>',
               function () {
                 Store.deleteStudent(s.id);
                 UI.toast('삭제했습니다.');
@@ -203,7 +208,7 @@ Views.students = (function () {
               ? '<span class="klass-dot" style="background:' + U.esc(sc.color) + '"></span>' + U.esc(sc.className)
               : '미배정') + '</dd>' +
           '<dt>수업</dt><dd>' + U.esc(sc.days.join('·') || '-') + (sc.time ? ' / ' + U.esc(sc.time) : '') + '</dd>' +
-          '<dt>등록 여부</dt><dd>' + UI.statusTag(s.status) + '</dd>' +
+          '<dt>회원 분류</dt><dd>' + UI.statusTag(s.status) + '</dd>' +
           '<dt>학생 연락처</dt><dd>' + U.esc(U.phone(s.phone) || '-') + '</dd>' +
           '<dt>학부모</dt><dd>' + U.esc(U.phone(s.parentPhone) || '-') + '</dd>' +
           '<dt>이메일</dt><dd>' + U.esc(s.parentEmail || '-') + '</dd>' +
@@ -224,6 +229,8 @@ Views.students = (function () {
           '<div class="hint" style="margin-top:8px">지각 ' + sum.flags['지각'] + ' · 외출 ' + sum.flags['외출'] + ' · 조퇴 ' + sum.flags['조퇴'] + '</div>' +
         '</div>' +
       '</div>' +
+
+      Views.leveltest.studentSection(s.id) +
 
       '<div class="section-title">최근 출결 (30일)</div>' +
       (recent.length ? '<div class="table-wrap"><table class="tbl" style="min-width:auto">' +
@@ -318,6 +325,7 @@ Views.students = (function () {
           UI.close();
           Views.grades.openCounselForm({ studentId: s.id });
         });
+        Views.leveltest.bind(w);
         UI.on(w, '[data-goto]', 'click', function (e, a) {
           e.preventDefault();
           UI.close();
@@ -342,7 +350,7 @@ Views.students = (function () {
 
   /* ---------- 렌더 ---------- */
   function render(el) {
-    el.innerHTML =
+    el.innerHTML = Views.leveltest.pendingCard() +
       '<div class="card">' +
         '<div class="card-h">' +
           '<h2>학생 목록</h2><div class="sp"></div>' +
@@ -352,7 +360,7 @@ Views.students = (function () {
         '<div class="card-b" style="padding-bottom:8px">' +
           '<div class="row">' +
             '<input type="search" id="q" placeholder="이름 · 연락처 · 특이사항 검색" value="' + U.esc(filter.q) + '" style="flex:1;min-width:180px">' +
-            '<select id="f-st" style="width:120px">' + UI.options(Store.STATUS, filter.status, '전체 상태') + '</select>' +
+            '<select id="f-st" style="width:120px">' + UI.options(statusOptions(), filter.status, '전체 회원') + '</select>' +
             '<select id="f-gr" style="width:120px">' + UI.options(Store.GRADES, filter.grade, '전체 학년') + '</select>' +
             '<select id="f-cl" style="width:140px">' +
               UI.options(Store.classes().map(function (c) { return { value: c.id, label: c.name }; })
@@ -361,11 +369,12 @@ Views.students = (function () {
           '</div>' +
         '</div>' +
         '<div class="table-wrap"><table class="tbl">' +
-          '<thead><tr><th>이름</th><th>학년</th><th>반</th><th>수업</th><th>등록</th><th>오늘 출결</th><th>이달 출석률</th><th>학부모 연락처</th></tr></thead>' +
+          '<thead><tr><th>이름</th><th>학년</th><th>반</th><th>수업</th><th>분류</th><th>오늘 출결</th><th>이달 출석률</th><th>학부모 연락처</th></tr></thead>' +
           '<tbody id="rows">' + rows() + '</tbody>' +
         '</table></div>' +
       '</div>';
 
+    Views.leveltest.bind(el);
     el.querySelector('#add').addEventListener('click', function () { openForm(null); });
     UI.on(el, '[data-open]', 'click', function (e, tr) { openDetail(tr.getAttribute('data-open')); });
 
@@ -377,7 +386,7 @@ Views.students = (function () {
     el.querySelector('#f-dy').addEventListener('change', function (e) { filter.day = e.target.value; refresh(); });
 
     el.querySelector('#csv').addEventListener('click', function () {
-      var head = ['이름', '학년', '반', '요일', '시간', '등록여부', '학생연락처', '학부모연락처',
+      var head = ['이름', '학년', '반', '요일', '시간', '회원분류', '학생연락처', '학부모연락처',
                   '학부모이메일', '월수강료', '납부일', '특이사항'];
       var body = Store.students().filter(matches).map(function (s) {
         var sc = Store.scheduleOf(s);
@@ -386,7 +395,7 @@ Views.students = (function () {
     var subDone = subs.filter(function (x) { return x.status !== '미제출'; }).length;
     var myLoans = Store.loans({ studentId: s.id });
     var myOpen = myLoans.filter(function (l) { return !l.returnDate; });
-        return [s.name, s.grade, sc.className, sc.days.join('·'), sc.time, s.status,
+        return [s.name, s.grade, sc.className, sc.days.join('·'), sc.time, Store.statusLabel(s.status),
                 s.phone, s.parentPhone, s.parentEmail,
                 Store.feeOf(s), s.billingDay || Store.get().academy.billingDay, s.note];
       });
