@@ -16,8 +16,9 @@ var Sync = (function () {
   var DEFAULT_URL = 'https://olzyfwiurfgaxctdemxa.supabase.co';
   var DEFAULT_KEY = 'sb_publishable_Iox5QRLACYO6FEhTtneQHQ_dsmucgv_';
 
-  var FULL_PULL_V = 1;   // 2026-10-26 고래 포인트(point) 추가
-  var cfg = { mode: 'local', url: '', anonKey: '', lastPulledAt: '', pending: [], lastUser: null };
+  // 나중에 추가된 기록 종류. 예전 화면이 건너뛴 것을 한 번만 처음부터 받습니다.
+  var LATE_KINDS = ['point', 'leveltest'];   // 2026-10-26 고래 포인트, 2027-01-02 입회 레벨테스트
+  var cfg = { mode: 'local', url: '', anonKey: '', lastPulledAt: '', pending: [], lastUser: null, fullPullV: 0 };
   var transport = null;
   var user = null;
   var status = 'off';        // off | connecting | online | offline | error | signedout
@@ -121,17 +122,19 @@ var Sync = (function () {
   function pull() {
     if (!isCloud() || !signedIn() || busy) return Promise.resolve(0);
     busy = true;
-    // 새 종류의 기록(고래 포인트)을 읽게 된 뒤 처음 한 번은 그 종류만 처음부터 받습니다.
+    // 새 종류의 기록을 읽게 된 뒤 처음 한 번은 그 종류만 처음부터 받습니다.
     // 예전 화면은 모르는 종류를 건너뛰고 받은 시각만 앞으로 옮겨 두었기 때문입니다.
-    var catchUp = cfg.lastPulledAt && cfg.fullPullV !== FULL_PULL_V
-      ? transport.fetchSince(null, 'point').then(function (rows) { Store.applyRemote(rows); })
-      : Promise.resolve();
+    var catchUp = Promise.resolve();
+    if (cfg.lastPulledAt) LATE_KINDS.slice(cfg.fullPullV || 0).forEach(function (kind) {
+      catchUp = catchUp.then(function () { return transport.fetchSince(null, kind); })
+        .then(function (rows) { Store.applyRemote(rows); });
+    });
     return catchUp.then(function () { return transport.fetchSince(cfg.lastPulledAt || null); }).then(function (rows) {
       var newest = cfg.lastPulledAt || '';
       rows.forEach(function (r) { if (r.updatedAt && r.updatedAt > newest) newest = r.updatedAt; });
       var applied = Store.applyRemote(rows);
       cfg.lastPulledAt = newest;
-      cfg.fullPullV = FULL_PULL_V;
+      cfg.fullPullV = LATE_KINDS.length;
       saveCfg();
       setStatus('online');
       if (applied && window.App && App.rerender) App.rerender();

@@ -1331,3 +1331,22 @@ body[data-role=assistant] .dash-cls [data-teach]{display:none}
 .rc header{padding-bottom:10px}.rc-body{gap:13px}.rc-hero{margin:11px 0 12px;padding:11px 22px}.rc-s h3{margin-bottom:8px;padding-bottom:4px}.rc-t th,.rc-t td{padding-top:3px;padding-bottom:3px}.rc-ins{gap:3px}.rc-ba{margin-bottom:9px}.rc-ba>div{padding:9px 14px}.rc footer{margin-top:9px;padding-top:6px}
 .two .rc-body{gap:11px;zoom:.95}.il-ty{gap:5px 28px;margin-bottom:9px}.il-hit,.il-miss,.il-fix{padding:9px 14px}.il-two ul,.il-fix ul{gap:4px 16px}.il-fix{margin-top:9px}.rc-plan th,.rc-plan td{padding:5px 10px}.rc-run{padding-bottom:7px}.rc-note{padding:9px 14px}.rc-fine{margin-top:5px!important}
 .il-q{margin-top:11px;padding:13px 16px 11px}.il-q p{font-size:25px;line-height:1.4}.il-q cite{margin-top:4px}.rc footer small{font-size:10.5px}}
+
+/* ---------- 입회 레벨테스트 (2027-01-02) ---------- */
+body.lt-on{overflow:hidden}
+.lt-full{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;background:#06264a}
+.lt-full iframe{flex:1;width:100%;border:0;background:#06264a}
+.lt-bar{display:flex;align-items:center;gap:12px;padding:7px 12px;background:var(--navy);color:#fff;font-size:13px}
+.lt-bar span{flex:1;text-align:right;color:#cfe3d8}
+.lt-start{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.lt-start>div:first-child{flex:1;min-width:260px}
+.lt-start h2{margin:0 0 6px;font-size:16px}
+.lt-start p{margin:0 0 4px;font-size:13.5px;line-height:1.6;word-break:keep-all}
+.lt-btns{display:flex;gap:8px;flex-wrap:wrap}
+.lt-act{text-align:right;white-space:nowrap}
+.lt-line{margin:0 0 14px;font-size:14px}
+.lt-join{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:600px){.lt-join{grid-template-columns:1fr}}
+.lt-join .role-card{display:block;word-break:keep-all}
+.lt-join .role-card b,.lt-join .role-card span{display:block}
+.lt-join .role-card span{margin-top:5px}

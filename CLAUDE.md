@@ -29,6 +29,7 @@ curriculum.js    본사 베이직 과정 36권 학습 내용 (Curriculum) — �
 itemlab.js       문항 분석 · 비전 · 마무리 글귀 (ItemLab) — 글귀는 번호로 저장되니 순서를 바꾸지 말고 뒤에만 추가
 growth.js        교재별 성장 분석표 (Growth) — 학부모용에는 점수를 넣지 않습니다
 report-card.js   먼슬리 리포트카드 (ReportCard) — 맞은 개수만 넣으면 카드 완성, 저장은 Store.grades
+views/leveltest.js  입회 레벨테스트 — leveltest/ 게임을 전체 창으로 띄우고 결과를 Store.levelTests 에 저장
 shell.js         메뉴 묶음 탭 · 보기(원장/실장/강사/알바) · 바탕화면 설치 (Shell)
 app.js           해시 라우터 (App)
 ```
@@ -46,6 +47,14 @@ app.js           해시 라우터 (App)
 - **삭제는 `deleted: true` 표시(소프트 삭제)** 입니다. 배열에서 빼면 다른 선생님 기기에 삭제가 전달되지 않습니다. 읽는 쪽은 `alive()` 로 거릅니다.
 - 새 컬렉션을 만들면 `KINDS` 에 등록해야 동기화됩니다.
 - 충돌은 **나중에 저장된 쪽이 남습니다** (서버 시각 기준).
+
+- 회원 분류는 `Store.STATUS` 입니다. 저장값 `등록생`·`대기생` 은 바꾸지 말고, 화면 이름(정회원·대기회원)은 `Store.statusLabel()` 로 씁니다. 출결·수강료 등은 `등록생` 만 셉니다.
+- 새 kind 를 추가하면 `sync.js` 의 `LATE_KINDS` 끝에도 넣습니다. 그래야 예전 화면이 건너뛴 기록을 한 번 다시 받습니다.
+
+## 입회 레벨테스트
+
+`leveltest/` 는 레벨테스트 게임을 복사해 둔 것입니다. `embed.js` 와 `index.html` 만 원생관리용이고, 나머지는 원본 그대로입니다.
+원본이 바뀌면 이 두 파일을 빼고 덮어쓴 뒤 `tests/leveltest.test.js` 를 돌립니다. 게임 파일을 여기서 직접 고치지 마세요.
 
 ## 워크시트
 

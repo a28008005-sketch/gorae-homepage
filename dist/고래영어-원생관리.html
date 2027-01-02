@@ -1344,6 +1344,25 @@ body[data-role=assistant] .dash-cls [data-teach]{display:none}
 .two .rc-body{gap:11px;zoom:.95}.il-ty{gap:5px 28px;margin-bottom:9px}.il-hit,.il-miss,.il-fix{padding:9px 14px}.il-two ul,.il-fix ul{gap:4px 16px}.il-fix{margin-top:9px}.rc-plan th,.rc-plan td{padding:5px 10px}.rc-run{padding-bottom:7px}.rc-note{padding:9px 14px}.rc-fine{margin-top:5px!important}
 .il-q{margin-top:11px;padding:13px 16px 11px}.il-q p{font-size:25px;line-height:1.4}.il-q cite{margin-top:4px}.rc footer small{font-size:10.5px}}
 
+/* ---------- 입회 레벨테스트 (2027-01-02) ---------- */
+body.lt-on{overflow:hidden}
+.lt-full{position:fixed;inset:0;z-index:110;display:flex;flex-direction:column;background:#06264a}
+.lt-full iframe{flex:1;width:100%;border:0;background:#06264a}
+.lt-bar{display:flex;align-items:center;gap:12px;padding:7px 12px;background:var(--navy);color:#fff;font-size:13px}
+.lt-bar span{flex:1;text-align:right;color:#cfe3d8}
+.lt-start{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.lt-start>div:first-child{flex:1;min-width:260px}
+.lt-start h2{margin:0 0 6px;font-size:16px}
+.lt-start p{margin:0 0 4px;font-size:13.5px;line-height:1.6;word-break:keep-all}
+.lt-btns{display:flex;gap:8px;flex-wrap:wrap}
+.lt-act{text-align:right;white-space:nowrap}
+.lt-line{margin:0 0 14px;font-size:14px}
+.lt-join{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:600px){.lt-join{grid-template-columns:1fr}}
+.lt-join .role-card{display:block;word-break:keep-all}
+.lt-join .role-card b,.lt-join .role-card span{display:block}
+.lt-join .role-card span{margin-top:5px}
+
 </style>
 <style>
 /* ===== 슈퍼노바 — 활동 화면(학생·선생님 공통) + 학생 태블릿 화면 ===== */
@@ -1558,6 +1577,7 @@ mark.sn-evm{background:#ffe58a;padding:1px 2px;border-radius:3px}
       <div class="nav-h">학생</div>
       <a href="#/attendance" data-route="attendance"><i data-icon="attendance" data-icon-size="17"></i><span>출결 · 일일학습</span></a>
       <a href="#/students" data-route="students" data-hide="assistant"><i data-icon="students" data-icon-size="17"></i><span>학생 명부</span></a>
+      <a href="#/leveltest" data-route="leveltest" data-hide="assistant"><i data-icon="flag" data-icon-size="17"></i><span>입회 레벨테스트</span></a>
       <a href="#/classes" data-route="classes"><i data-icon="classes" data-icon-size="17"></i><span>반 · 시간표</span></a>
       <a href="#/grades" data-route="grades" data-hide="assistant"><i data-icon="stats" data-icon-size="17"></i><span>성적 관리</span></a>
       <div class="nav-h">수업</div>
@@ -1671,6 +1691,7 @@ var Icon = (function () {
     settings:   '<circle cx="12" cy="12" r="3.1"/><path d="M19.2 14.6a1.5 1.5 0 0 0 .3 1.7l.1.1a1.8 1.8 0 1 1-2.6 2.6l-.1-.1a1.5 1.5 0 0 0-1.7-.3 1.5 1.5 0 0 0-.9 1.4v.3a1.8 1.8 0 1 1-3.6 0v-.2a1.5 1.5 0 0 0-1-1.4 1.5 1.5 0 0 0-1.7.3l-.1.1a1.8 1.8 0 1 1-2.6-2.6l.1-.1a1.5 1.5 0 0 0 .3-1.7 1.5 1.5 0 0 0-1.4-.9h-.3a1.8 1.8 0 1 1 0-3.6h.2a1.5 1.5 0 0 0 1.4-1 1.5 1.5 0 0 0-.3-1.7l-.1-.1a1.8 1.8 0 1 1 2.6-2.6l.1.1a1.5 1.5 0 0 0 1.7.3h.1a1.5 1.5 0 0 0 .9-1.4v-.3a1.8 1.8 0 1 1 3.6 0v.2a1.5 1.5 0 0 0 .9 1.4 1.5 1.5 0 0 0 1.7-.3l.1-.1a1.8 1.8 0 1 1 2.6 2.6l-.1.1a1.5 1.5 0 0 0-.3 1.7v.1a1.5 1.5 0 0 0 1.4.9h.3a1.8 1.8 0 1 1 0 3.6h-.2a1.5 1.5 0 0 0-1.4.9z"/>',
 
     /* 화면 안에서 쓰는 것들 */
+    flag:       '<path d="M5.4 21.2V3.6"/><path d="M5.4 4.4h12.4l-2.6 4.2 2.6 4.2H5.4"/>',
     check:      '<circle cx="12" cy="12" r="8.8"/><path d="M8.2 12.2l2.6 2.6 5-5.2"/>',
     calendar:   '<rect x="3.2" y="4.6" width="17.6" height="16.2" rx="2.2"/><path d="M8 2.8v3.6M16 2.8v3.6M3.2 9.6h17.6"/>',
     smile:      '<circle cx="12" cy="12" r="8.8"/><path d="M8.6 14.2c.8 1.2 2 1.9 3.4 1.9s2.6-.7 3.4-1.9"/><path d="M9.4 9.6h.01M14.6 9.6h.01"/>',
@@ -2317,8 +2338,12 @@ window.NEWSLETTER_DATA = [
 var Store = (function () {
   var KEY = 'gorae-academy-v1';
 
-  var STATUS = ['등록생', '대기생', '휴원생', '퇴원생'];
-  var GRADES = ['1학년', '2학년', '3학년', '4학년', '5학년', '6학년', '중1', '중2', '중3'];
+  // 회원 분류. 저장되는 값은 예전 그대로 두고(출결·수강료·다른 앱이 '등록생' 을 기준으로 씁니다)
+  // 화면에 보이는 이름만 STATUS_LABEL 로 바꿉니다.
+  var STATUS = ['등록생', '일반회원', '대기생', '휴원생', '퇴원생'];
+  var STATUS_LABEL = { '등록생': '정회원', '대기생': '대기회원' };
+  function statusLabel(v) { return STATUS_LABEL[v] || v || ''; }
+  var GRADES = ['유치', '1학년', '2학년', '3학년', '4학년', '5학년', '6학년', '중1', '중2', '중3'];
   var FLAGS = ['지각', '외출', '조퇴'];
   // 결석 사유 빠른 선택 (직접 쓰기도 됩니다 → attendance.absentReason)
   var ABSENT_REASONS = ['아파서', '가족 일정', '학교 행사', '여행·체험학습', '연락 없음'];
@@ -2388,7 +2413,8 @@ var Store = (function () {
     boards: [],       // 학습 현황판 — 학생 1명당 1줄 (웨일 프로그램·본사 교재·보유 교재·주간 숙제)
     snContents: [],   // 슈퍼노바 교재 자료 (레벨 1개 = 1줄, 원장님이 파일로 한 번 불러옴)
     snPlans: [],      // 슈퍼노바 운영 계획 — 반별(수업 방식 A/B/C·단체 배정), 학생별(개별 시작 유닛)
-    snWorks: []       // 슈퍼노바 학생 풀이 결과 — 활동 1번 = 1줄
+    snWorks: [],      // 슈퍼노바 학생 풀이 결과 — 활동 1번 = 1줄
+    levelTests: []    // 입회 레벨테스트 — 테스트 1번 = 1줄. 회원으로 등록하면 studentId 가 붙습니다
   };
 
   var data = null;
@@ -2404,7 +2430,8 @@ var Store = (function () {
     resource: 'resources', news: 'newsItems', newsprog: 'newsProgress',
     grade: 'grades', counsel: 'counsels', point: 'points',
     board: 'boards',
-    sncontent: 'snContents', snplan: 'snPlans', snwork: 'snWorks'
+    sncontent: 'snContents', snplan: 'snPlans', snwork: 'snWorks',
+    leveltest: 'levelTests'
   };
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -2660,6 +2687,7 @@ var Store = (function () {
     kill(d.counsels, 'counsel', function (c) { return c.studentId === id; });
     kill(d.boards, 'board', function (b) { return b.studentId === id; });
     kill(d.snWorks || [], 'snwork', function (w) { return w.studentId === id; });
+    kill(d.levelTests, 'leveltest', function (t) { return t.studentId === id; });
     save(changed);
   }
   /** 특정 요일에 수업이 있는 등록생 */
@@ -3902,6 +3930,24 @@ var Store = (function () {
     return snUpsert('snWorks', 'snwork', rec);
   }
 
+  /* ---------- 입회 레벨테스트 ---------- */
+  /** opts: studentId, pending(아직 회원으로 등록하지 않은 것만). 최근에 본 순서 */
+  function levelTests(opts) {
+    opts = opts || {};
+    return alive(get().levelTests).filter(function (t) {
+      if (opts.studentId && t.studentId !== opts.studentId) return false;
+      if (opts.pending && t.studentId) return false;
+      return true;
+    }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  }
+  function levelTest(id) { return snFind('levelTests', id); }
+  /** 같은 테스트를 다시 저장하면(채점·의견 수정) 연결된 학생은 그대로 두고 내용만 바꿉니다 */
+  function saveLevelTest(rec) {
+    var old = findRecord('leveltest', rec.id);
+    return snUpsert('levelTests', 'leveltest', Object.assign({ studentId: old ? old.studentId : '' }, rec));
+  }
+  function deleteLevelTest(id) { return softDelete('levelTests', 'leveltest', id); }
+
   /* ---------- 백업 / 복원 ---------- */
   function exportJson() { return JSON.stringify(get(), null, 2); }
   function importJson(text) {
@@ -3984,7 +4030,7 @@ var Store = (function () {
   migrateAttitudes();
 
   return {
-    STATUS: STATUS, GRADES: GRADES, FLAGS: FLAGS, ABSENT_REASONS: ABSENT_REASONS,
+    STATUS: STATUS, statusLabel: statusLabel, GRADES: GRADES, FLAGS: FLAGS, ABSENT_REASONS: ABSENT_REASONS,
     ATTITUDES: ATTITUDES, WEEKDAYS: WEEKDAYS, PAY_METHODS: PAY_METHODS,
     COUNSEL_WITH: COUNSEL_WITH, COUNSEL_CHANNELS: COUNSEL_CHANNELS, COUNSEL_TOPICS: COUNSEL_TOPICS,
     grades: grades, gradeRecord: gradeRecord, saveGrade: saveGrade, deleteGrade: deleteGrade,
@@ -4035,6 +4081,7 @@ var Store = (function () {
     markOnce: markOnce,
     board: board, saveBoard: saveBoard,
     snContent: snContent, saveSnContent: saveSnContent, snPlan: snPlan, saveSnPlan: saveSnPlan,
+    levelTests: levelTests, levelTest: levelTest, saveLevelTest: saveLevelTest, deleteLevelTest: deleteLevelTest,
     snWorks: snWorks, snWork: snWork, saveSnWork: saveSnWork,
     migratePatrols: migratePatrols, migrateSite: migrateSite,
     migrateAttitudes: migrateAttitudes
@@ -4114,8 +4161,8 @@ var UI = (function () {
 
   /* ---------- 렌더 헬퍼 ---------- */
   function statusTag(status) {
-    var map = { '등록생': 'ok', '대기생': 'blue', '휴원생': 'gray', '퇴원생': 'gray' };
-    return '<span class="tag ' + (map[status] || 'gray') + '">' + U.esc(status || '-') + '</span>';
+    var map = { '등록생': 'ok', '일반회원': 'mint', '대기생': 'blue', '휴원생': 'gray', '퇴원생': 'gray' };
+    return '<span class="tag ' + (map[status] || 'gray') + '">' + U.esc(Store.statusLabel(status) || '-') + '</span>';
   }
 
   function attTag(rec) {
@@ -4340,8 +4387,9 @@ var Sync = (function () {
   var DEFAULT_URL = 'https://olzyfwiurfgaxctdemxa.supabase.co';
   var DEFAULT_KEY = 'sb_publishable_Iox5QRLACYO6FEhTtneQHQ_dsmucgv_';
 
-  var FULL_PULL_V = 1;   // 2026-10-26 고래 포인트(point) 추가
-  var cfg = { mode: 'local', url: '', anonKey: '', lastPulledAt: '', pending: [], lastUser: null };
+  // 나중에 추가된 기록 종류. 예전 화면이 건너뛴 것을 한 번만 처음부터 받습니다.
+  var LATE_KINDS = ['point', 'leveltest'];   // 2026-10-26 고래 포인트, 2027-01-02 입회 레벨테스트
+  var cfg = { mode: 'local', url: '', anonKey: '', lastPulledAt: '', pending: [], lastUser: null, fullPullV: 0 };
   var transport = null;
   var user = null;
   var status = 'off';        // off | connecting | online | offline | error | signedout
@@ -4445,17 +4493,19 @@ var Sync = (function () {
   function pull() {
     if (!isCloud() || !signedIn() || busy) return Promise.resolve(0);
     busy = true;
-    // 새 종류의 기록(고래 포인트)을 읽게 된 뒤 처음 한 번은 그 종류만 처음부터 받습니다.
+    // 새 종류의 기록을 읽게 된 뒤 처음 한 번은 그 종류만 처음부터 받습니다.
     // 예전 화면은 모르는 종류를 건너뛰고 받은 시각만 앞으로 옮겨 두었기 때문입니다.
-    var catchUp = cfg.lastPulledAt && cfg.fullPullV !== FULL_PULL_V
-      ? transport.fetchSince(null, 'point').then(function (rows) { Store.applyRemote(rows); })
-      : Promise.resolve();
+    var catchUp = Promise.resolve();
+    if (cfg.lastPulledAt) LATE_KINDS.slice(cfg.fullPullV || 0).forEach(function (kind) {
+      catchUp = catchUp.then(function () { return transport.fetchSince(null, kind); })
+        .then(function (rows) { Store.applyRemote(rows); });
+    });
     return catchUp.then(function () { return transport.fetchSince(cfg.lastPulledAt || null); }).then(function (rows) {
       var newest = cfg.lastPulledAt || '';
       rows.forEach(function (r) { if (r.updatedAt && r.updatedAt > newest) newest = r.updatedAt; });
       var applied = Store.applyRemote(rows);
       cfg.lastPulledAt = newest;
-      cfg.fullPullV = FULL_PULL_V;
+      cfg.fullPullV = LATE_KINDS.length;
       saveCfg();
       setStatus('online');
       if (applied && window.App && App.rerender) App.rerender();
@@ -9330,6 +9380,7 @@ Views.dashboard = (function () {
       add(Views.board.orderCount(), '교재 주문', '명', '#/board');
       add(Store.tasks().filter(function (t) { return !t.done && t.due && t.due <= today; }).length, '기한 된 메모', '건', 'plan:task-card', true);
     }
+    if (role !== 'assistant') add(Store.levelTests({ pending: true }).length, '입회테스트 등록', '명', '#/students');
     add(Store.overdueLoans().length, '도서 연체', '권', '#/library', true);
     if (boss) {
       var pay = Store.paymentSummary(U.ym(new Date()));
@@ -10965,8 +11016,9 @@ Views.students = (function () {
   function title() { return '학생 명부'; }
   function sub() {
     var all = Store.students();
-    return '등록생 ' + all.filter(function (s) { return s.status === '등록생'; }).length +
-      '명 · 전체 ' + all.length + '명';
+    return ['등록생', '일반회원', '대기생'].map(function (v) {
+      return Store.statusLabel(v) + ' ' + all.filter(function (s) { return s.status === v; }).length + '명';
+    }).join(' · ') + ' · 전체 ' + all.length + '명';
   }
 
   /* ---------- 목록 ---------- */
@@ -11013,6 +11065,10 @@ Views.students = (function () {
     }).join('');
   }
 
+  function statusOptions() {
+    return Store.STATUS.map(function (v) { return { value: v, label: Store.statusLabel(v) }; });
+  }
+
   /* ---------- 등록 / 수정 폼 ---------- */
   function form(s) {
     s = s || {};
@@ -11020,7 +11076,7 @@ Views.students = (function () {
     return '<div class="form-grid">' +
       '<label class="fld">학생 이름 *<input type="text" id="f-name" value="' + U.esc(s.name || '') + '" placeholder="홍길동"></label>' +
       '<label class="fld">학년<select id="f-grade">' + UI.options(Store.GRADES, s.grade, '선택 안 함') + '</select></label>' +
-      '<label class="fld">등록 여부<select id="f-status">' + UI.options(Store.STATUS, s.status || '등록생') + '</select></label>' +
+      '<label class="fld">회원 분류<select id="f-status">' + UI.options(statusOptions(), s.status || '등록생') + '</select></label>' +
       '<label class="fld">반<select id="f-class"><option value="">반 미배정</option>' +
         Store.classes().map(function (c) {
           return '<option value="' + c.id + '"' + (s.classId === c.id ? ' selected' : '') + '>' +
@@ -11096,7 +11152,7 @@ Views.students = (function () {
             UI.confirm(
               '<b>' + U.esc(s.name) + '</b> 학생을 삭제할까요?<br>' +
               '<span style="color:#6b7b8a;font-size:13px">출결 · 수강료 · 메모 기록이 모두 함께 삭제되며 되돌릴 수 없습니다.<br>' +
-              '기록을 남기려면 대신 등록 여부를 <b>퇴원생</b>으로 바꿔 주세요.</span>',
+              '기록을 남기려면 대신 회원 분류를 <b>퇴원생</b>으로 바꿔 주세요.</span>',
               function () {
                 Store.deleteStudent(s.id);
                 UI.toast('삭제했습니다.');
@@ -11161,7 +11217,7 @@ Views.students = (function () {
               ? '<span class="klass-dot" style="background:' + U.esc(sc.color) + '"></span>' + U.esc(sc.className)
               : '미배정') + '</dd>' +
           '<dt>수업</dt><dd>' + U.esc(sc.days.join('·') || '-') + (sc.time ? ' / ' + U.esc(sc.time) : '') + '</dd>' +
-          '<dt>등록 여부</dt><dd>' + UI.statusTag(s.status) + '</dd>' +
+          '<dt>회원 분류</dt><dd>' + UI.statusTag(s.status) + '</dd>' +
           '<dt>학생 연락처</dt><dd>' + U.esc(U.phone(s.phone) || '-') + '</dd>' +
           '<dt>학부모</dt><dd>' + U.esc(U.phone(s.parentPhone) || '-') + '</dd>' +
           '<dt>이메일</dt><dd>' + U.esc(s.parentEmail || '-') + '</dd>' +
@@ -11182,6 +11238,8 @@ Views.students = (function () {
           '<div class="hint" style="margin-top:8px">지각 ' + sum.flags['지각'] + ' · 외출 ' + sum.flags['외출'] + ' · 조퇴 ' + sum.flags['조퇴'] + '</div>' +
         '</div>' +
       '</div>' +
+
+      Views.leveltest.studentSection(s.id) +
 
       '<div class="section-title">최근 출결 (30일)</div>' +
       (recent.length ? '<div class="table-wrap"><table class="tbl" style="min-width:auto">' +
@@ -11276,6 +11334,7 @@ Views.students = (function () {
           UI.close();
           Views.grades.openCounselForm({ studentId: s.id });
         });
+        Views.leveltest.bind(w);
         UI.on(w, '[data-goto]', 'click', function (e, a) {
           e.preventDefault();
           UI.close();
@@ -11300,7 +11359,7 @@ Views.students = (function () {
 
   /* ---------- 렌더 ---------- */
   function render(el) {
-    el.innerHTML =
+    el.innerHTML = Views.leveltest.pendingCard() +
       '<div class="card">' +
         '<div class="card-h">' +
           '<h2>학생 목록</h2><div class="sp"></div>' +
@@ -11310,7 +11369,7 @@ Views.students = (function () {
         '<div class="card-b" style="padding-bottom:8px">' +
           '<div class="row">' +
             '<input type="search" id="q" placeholder="이름 · 연락처 · 특이사항 검색" value="' + U.esc(filter.q) + '" style="flex:1;min-width:180px">' +
-            '<select id="f-st" style="width:120px">' + UI.options(Store.STATUS, filter.status, '전체 상태') + '</select>' +
+            '<select id="f-st" style="width:120px">' + UI.options(statusOptions(), filter.status, '전체 회원') + '</select>' +
             '<select id="f-gr" style="width:120px">' + UI.options(Store.GRADES, filter.grade, '전체 학년') + '</select>' +
             '<select id="f-cl" style="width:140px">' +
               UI.options(Store.classes().map(function (c) { return { value: c.id, label: c.name }; })
@@ -11319,11 +11378,12 @@ Views.students = (function () {
           '</div>' +
         '</div>' +
         '<div class="table-wrap"><table class="tbl">' +
-          '<thead><tr><th>이름</th><th>학년</th><th>반</th><th>수업</th><th>등록</th><th>오늘 출결</th><th>이달 출석률</th><th>학부모 연락처</th></tr></thead>' +
+          '<thead><tr><th>이름</th><th>학년</th><th>반</th><th>수업</th><th>분류</th><th>오늘 출결</th><th>이달 출석률</th><th>학부모 연락처</th></tr></thead>' +
           '<tbody id="rows">' + rows() + '</tbody>' +
         '</table></div>' +
       '</div>';
 
+    Views.leveltest.bind(el);
     el.querySelector('#add').addEventListener('click', function () { openForm(null); });
     UI.on(el, '[data-open]', 'click', function (e, tr) { openDetail(tr.getAttribute('data-open')); });
 
@@ -11335,7 +11395,7 @@ Views.students = (function () {
     el.querySelector('#f-dy').addEventListener('change', function (e) { filter.day = e.target.value; refresh(); });
 
     el.querySelector('#csv').addEventListener('click', function () {
-      var head = ['이름', '학년', '반', '요일', '시간', '등록여부', '학생연락처', '학부모연락처',
+      var head = ['이름', '학년', '반', '요일', '시간', '회원분류', '학생연락처', '학부모연락처',
                   '학부모이메일', '월수강료', '납부일', '특이사항'];
       var body = Store.students().filter(matches).map(function (s) {
         var sc = Store.scheduleOf(s);
@@ -11344,7 +11404,7 @@ Views.students = (function () {
     var subDone = subs.filter(function (x) { return x.status !== '미제출'; }).length;
     var myLoans = Store.loans({ studentId: s.id });
     var myOpen = myLoans.filter(function (l) { return !l.returnDate; });
-        return [s.name, s.grade, sc.className, sc.days.join('·'), sc.time, s.status,
+        return [s.name, s.grade, sc.className, sc.days.join('·'), sc.time, Store.statusLabel(s.status),
                 s.phone, s.parentPhone, s.parentEmail,
                 Store.feeOf(s), s.billingDay || Store.get().academy.billingDay, s.note];
       });
@@ -11354,6 +11414,215 @@ Views.students = (function () {
   }
 
   return { title: title, sub: sub, render: render, openDetail: openDetail };
+})();
+
+</script>
+<script>
+/* ===== 입회 레벨테스트 (2027-01-02 추가) =====
+ * 아이가 푸는 화면은 leveltest/ 폴더(게임 원본)에 있고, 여기서는 그 화면을 전체 창으로 띄웁니다.
+ * 테스트가 끝나면 결과가 Store.levelTests 에 저장되어 학생 명부 위쪽 '등록을 기다리는 아이'에 나타나고,
+ * 거기서 정회원 · 일반회원 · 대기회원 가운데 골라 회원으로 등록합니다. */
+window.Views = window.Views || {};
+Views.leveltest = (function () {
+
+  /* ---------- 기록 줄여 담기 ----------
+   * 문항 기록은 한 번에 60~100줄입니다. 칸 이름을 빼고 값만 저장해 브라우저 저장 공간을 아낍니다. */
+  var COLS = ['k', 't', 'v', 'n', 'u', 'x', 'h', 's', 'ms', 'm', 'edit'];
+  var KEEP = ['hero', 'mode', 'ko', 'pearl', 'rel', 'ms', 'comment'];
+  function pack(g, r) {
+    var rec = { id: g.id, name: g.name, grade: g.grade || '', at: g.at, end: g.end || g.at, start: r.start, alt: r.alt,
+      gates: g.f && g.f.gates || [], log: g.log.map(function (a) { return COLS.map(function (c) { return a[c] === undefined ? null : a[c]; }); }) };
+    KEEP.forEach(function (k) { if (g[k] !== undefined) rec[k] = g[k]; });
+    return rec;
+  }
+  function unpack(rec) {
+    var g = { id: rec.id, name: rec.name, grade: rec.grade, at: rec.at, end: rec.end, done: true, f: { gates: rec.gates || [] },
+      log: rec.log.map(function (row) { var a = {}; COLS.forEach(function (c, i) { if (row[i] !== null && row[i] !== undefined) a[c] = row[i]; }); return a; }) };
+    KEEP.forEach(function (k) { if (rec[k] !== undefined) g[k] = rec[k]; });
+    return g;
+  }
+
+  /* ---------- 전체 창 ---------- */
+  var layer = null;
+  /** mode: test(아이가 풀기) · sample(예시 성적표) · report(저장된 성적표) */
+  function open(mode, rec) {
+    if (!/^https?:$/.test(location.protocol)) { UI.toast('파일로 연 화면에서는 레벨테스트가 열리지 않습니다. 원생관리 주소로 접속해 주세요.', true); return; }
+    if (layer) return;
+    var saved = false;
+    layer = document.createElement('div');
+    layer.className = 'lt-full';
+    layer.setAttribute('role', 'dialog');
+    layer.setAttribute('aria-label', '레벨테스트');
+    layer.innerHTML = '<div class="lt-bar"><b>' + (mode === 'test' ? '고래영어 레벨테스트' : mode === 'sample' ? '성적표 예시' : U.esc(rec.name) + ' 입회테스트 성적표') + '</b>' +
+      '<span id="lt-state" role="status"></span><button class="btn sm" id="lt-close">' + (mode === 'test' ? '나가기' : '닫기') + '</button></div>';
+    function shut() {
+      layer.remove(); layer = null;
+      window.GoraeLevelTest = null;
+      document.body.classList.remove('lt-on');
+      if (mode === 'test' && saved && location.hash !== '#/students') location.hash = '#/students';
+      else App.rerender();
+    }
+    window.GoraeLevelTest = {
+      mode: mode, record: rec ? unpack(rec) : null, close: shut,
+      save: function (g, r) {
+        Store.saveLevelTest(pack(g, r));
+        saved = true;
+        layer.querySelector('#lt-state').textContent = mode === 'test' ? '결과가 학생 명부에 올라갔습니다.' : '고친 내용을 저장했습니다.';
+      }
+    };
+    var f = document.createElement('iframe');
+    f.title = '레벨테스트 화면';
+    f.allow = 'microphone; autoplay';
+    f.src = 'leveltest/index.html';
+    layer.appendChild(f);
+    document.body.appendChild(layer);
+    document.body.classList.add('lt-on');
+    layer.querySelector('#lt-close').addEventListener('click', function () {
+      if (mode === 'test' && !saved && !window.confirm('테스트를 나갈까요? 풀던 문제는 이 기기에서 [이어서 하기]로 다시 열 수 있습니다.')) return;
+      shut();
+    });
+    f.addEventListener('load', function () { f.contentWindow.focus(); });
+  }
+
+  /* ---------- 회원으로 등록 ---------- */
+  var JOIN = [
+    ['등록생', '수업을 시작합니다. 출결 · 숙제 · 수강료에 바로 들어갑니다.'],
+    ['일반회원', '명부에만 올립니다. 출결 · 수강료에는 들어가지 않습니다.'],
+    ['대기생', '자리를 기다립니다. 출결 · 수강료에는 들어가지 않습니다.']
+  ];
+  /** 게임의 학년(초3)을 명부의 학년(3학년)으로 */
+  function gradeOf(g) { return String(g || '').replace(/^초(\d)$/, '$1학년'); }
+  function squash(n) { return String(n || '').replace(/\s/g, ''); }
+
+  function register(id) {
+    var t = Store.levelTest(id);
+    if (!t) return;
+    var pick = '';
+    var same = Store.students({ includeArchived: true }).filter(function (s) { return squash(s.name) === squash(t.name); });
+    UI.modal({
+      title: t.name + ' 회원 등록',
+      body: '<p class="lt-line">추천 시작 <b>' + U.esc(t.start) + '</b>' + (t.alt ? ' <span class="hint">또는 ' + U.esc(t.alt) + '</span>' : '') + '</p>' +
+        (same.length ? '<label class="fld" style="margin-bottom:14px">명부에 같은 이름이 있습니다<select id="lt-who">' + UI.options(
+          same.map(function (s) { return { value: s.id, label: '기존 학생에 연결: ' + [s.name, s.grade, Store.statusLabel(s.status), s.parentPhone ? '학부모 ' + String(s.parentPhone).replace(/\D/g, '').slice(-4) : ''].filter(Boolean).join(' · ') }; })
+            .concat([{ value: 'new', label: '이름만 같은 다른 아이입니다. 새로 등록' }]), '', '골라 주세요') + '</select></label>' : '') +
+        '<div class="section-title" style="margin-top:0">회원 분류</div>' +
+        '<div class="lt-join">' + JOIN.map(function (j) {
+          return '<button type="button" class="role-card" data-join="' + j[0] + '" aria-pressed="false"><b>' + Store.statusLabel(j[0]) + '</b><span>' + j[1] + '</span></button>';
+        }).join('') + '</div>' +
+        '<div class="form-grid" style="margin-top:14px">' +
+          '<label class="fld">학생 이름 *<input type="text" id="lt-name" value="' + U.esc(t.name) + '"></label>' +
+          '<label class="fld">학년<select id="lt-grade">' + UI.options(Store.GRADES, gradeOf(t.grade), '선택 안 함') + '</select></label>' +
+          '<label class="fld full">학부모 연락처<input type="tel" id="lt-phone" placeholder="010-0000-0000"></label>' +
+        '</div>' +
+        '<p class="hint" style="margin:12px 0 0">반 · 수업 요일 · 수강료는 등록한 뒤 학생 이름을 눌러 [정보 수정]에서 넣습니다. 회원 분류도 거기서 언제든 바꿀 수 있습니다.</p>',
+      footer: '<button class="btn" data-close>취소</button><button class="btn primary" id="lt-save">등록</button>',
+      onMount: function (w) {
+        var who = w.querySelector('#lt-who');
+        function choose(v) {
+          pick = v;
+          w.querySelectorAll('[data-join]').forEach(function (b) {
+            var on = b.getAttribute('data-join') === v;
+            b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+          });
+        }
+        UI.on(w, '[data-join]', 'click', function (e, b) { choose(b.getAttribute('data-join')); });
+        if (who) who.addEventListener('change', function () {
+          var s = Store.student(who.value);
+          if (!s) return;
+          w.querySelector('#lt-name').value = s.name;
+          w.querySelector('#lt-grade').value = s.grade || gradeOf(t.grade);
+          w.querySelector('#lt-phone').value = s.parentPhone || '';
+          choose(JOIN.some(function (j) { return j[0] === s.status; }) ? s.status : '');
+        });
+        w.querySelector('#lt-save').addEventListener('click', function () {
+          var name = w.querySelector('#lt-name').value.trim();
+          if (who && !who.value) { UI.toast('기존 학생인지 새로 등록할 아이인지 골라 주세요.', true); return; }
+          if (!pick) { UI.toast('회원 분류를 골라 주세요.', true); return; }
+          if (!name) { UI.toast('학생 이름을 입력해 주세요.', true); return; }
+          var old = who && who.value !== 'new' ? Store.student(who.value) : null;
+          var rec = { id: old ? old.id : null, name: name, grade: w.querySelector('#lt-grade').value, status: pick,
+            parentPhone: w.querySelector('#lt-phone').value.trim() };
+          if (old) rec.archived = false;   // 퇴원 처리했던 아이가 다시 오면 명부에 다시 보이게
+          var sid = Store.saveStudent(rec), cur = Store.levelTest(id);
+          if (cur) Store.saveLevelTest(Object.assign({}, cur, { studentId: sid }));
+          UI.close();
+          UI.toast(name + ' 학생을 ' + Store.statusLabel(pick) + '으로 등록했습니다.');
+          App.rerender();
+        });
+      }
+    });
+  }
+
+  function remove(id) {
+    var t = Store.levelTest(id);
+    if (!t) return;
+    UI.confirm('<b>' + U.esc(t.name) + '</b> 입회테스트 기록을 삭제할까요?<br><span style="color:#6b7b8a;font-size:13px">성적표도 함께 지워지며 되돌릴 수 없습니다. 학생 명부의 학생 정보는 그대로 남습니다.</span>',
+      function () { Store.deleteLevelTest(id); UI.toast('삭제했습니다.'); App.rerender(); }, { danger: true, yes: '삭제', title: '입회테스트 기록 삭제' });
+  }
+
+  /* ---------- 다른 화면에 끼워 넣는 조각 ---------- */
+  function day(t) { return U.ymd(new Date(t.at)); }
+  function startCell(t) { return '<b>' + U.esc(t.start) + '</b>' + (t.alt ? '<br><span class="hint">또는 ' + U.esc(t.alt) + '</span>' : ''); }
+
+  /** 학생 명부 맨 위 — 테스트는 봤지만 아직 회원으로 등록하지 않은 아이들 */
+  function pendingCard() {
+    var list = Store.levelTests({ pending: true });
+    if (!list.length) return '';
+    return '<div class="card" id="lt-pending" style="margin-bottom:16px"><div class="card-h"><h2>입회테스트를 본 아이 · 등록 전 ' + list.length + '명</h2></div>' +
+      '<div class="table-wrap"><table class="tbl" style="min-width:auto"><thead><tr><th>이름</th><th>학년</th><th>응시일</th><th>추천 시작</th><th></th></tr></thead><tbody>' +
+      list.map(function (t) {
+        return '<tr><td class="nm">' + U.esc(t.name) + '</td><td>' + U.esc(gradeOf(t.grade) || '-') + '</td><td>' + U.esc(day(t)) + '</td><td>' + startCell(t) + '</td>' +
+          '<td class="lt-act"><button class="btn sm" data-lt-open="' + U.esc(t.id) + '">성적표</button> <button class="btn sm primary" data-lt-join="' + U.esc(t.id) + '">회원 등록</button></td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+
+  /** 학생 상세 — 이 학생의 입회테스트 */
+  function studentSection(studentId) {
+    var list = Store.levelTests({ studentId: studentId });
+    if (!list.length) return '';
+    return '<div class="section-title">입회 레벨테스트</div>' + list.map(function (t) {
+      return '<div class="memo-item"><span class="dt">' + U.shortDate(day(t)) + '</span><div class="txt">추천 시작 <b>' + U.esc(t.start) + '</b>' +
+        (t.alt ? ' <span class="hint">또는 ' + U.esc(t.alt) + '</span>' : '') + '</div><button class="btn sm" data-lt-open="' + U.esc(t.id) + '">성적표</button></div>';
+    }).join('');
+  }
+
+  function bind(el) {
+    el.querySelectorAll('[data-lt-open]').forEach(function (b) { b.addEventListener('click', function () { var t = Store.levelTest(b.getAttribute('data-lt-open')); if (t) open('report', t); }); });
+    el.querySelectorAll('[data-lt-join]').forEach(function (b) { b.addEventListener('click', function () { register(b.getAttribute('data-lt-join')); }); });
+    el.querySelectorAll('[data-lt-del]').forEach(function (b) { b.addEventListener('click', function () { remove(b.getAttribute('data-lt-del')); }); });
+  }
+
+  /* ---------- 화면 ---------- */
+  function title() { return '입회 레벨테스트'; }
+  function sub() {
+    return '본 아이 ' + Store.levelTests().length + '명 · 등록 전 ' + Store.levelTests({ pending: true }).length + '명';
+  }
+  function render(el) {
+    var list = Store.levelTests();
+    el.innerHTML = '<div class="stack">' +
+      '<div class="card"><div class="card-b lt-start">' +
+        '<div><h2>신규생 레벨테스트</h2><p>아이에게 이 기기를 건네고 시작하세요. 끝나면 추천 시작 교재와 권, 성적표가 학생 명부에 자동으로 올라갑니다.</p>' +
+        '<p class="hint">마이크로 말하기는 크롬에서 됩니다. 추천 시작 권은 추정치이니 첫 수업에서 한 번 더 확인해 주세요.</p></div>' +
+        '<div class="lt-btns"><button class="btn primary" id="lt-go">테스트 시작</button><button class="btn" id="lt-sample">성적표 예시</button></div>' +
+      '</div></div>' +
+      '<div class="card"><div class="card-h"><h2>입회테스트 기록</h2></div>' +
+      (list.length ? '<div class="table-wrap"><table class="tbl"><thead><tr><th>이름</th><th>학년</th><th>응시일</th><th>추천 시작</th><th>회원 분류</th><th></th></tr></thead><tbody>' +
+        list.map(function (t) {
+          var s = t.studentId && Store.student(t.studentId);
+          return '<tr><td class="nm">' + U.esc(s ? s.name : t.name) + '</td><td>' + U.esc(gradeOf(t.grade) || '-') + '</td><td>' + U.esc(day(t)) + '</td><td>' + startCell(t) + '</td>' +
+            '<td>' + (s ? UI.statusTag(s.status) : '<span class="tag warn">등록 전</span>') + '</td>' +
+            '<td class="lt-act"><button class="btn sm" data-lt-open="' + U.esc(t.id) + '">성적표</button> ' +
+            (s ? '' : '<button class="btn sm primary" data-lt-join="' + U.esc(t.id) + '">회원 등록</button> ') +
+            '<button class="btn sm ghost" data-lt-del="' + U.esc(t.id) + '">삭제</button></td></tr>';
+        }).join('') + '</tbody></table></div>'
+        : UI.emptyBox('아직 레벨테스트를 본 아이가 없습니다.', 'flag')) +
+      '</div></div>';
+    el.querySelector('#lt-go').addEventListener('click', function () { open('test'); });
+    el.querySelector('#lt-sample').addEventListener('click', function () { open('sample'); });
+    bind(el);
+  }
+
+  return { title: title, sub: sub, render: render, bind: bind, pendingCard: pendingCard, studentSection: studentSection, pack: pack, unpack: unpack };
 })();
 
 </script>

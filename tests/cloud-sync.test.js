@@ -163,6 +163,19 @@ const ok = (label, cond, extra='') => console.log(`  ${cond ? '✓' : '✗ 실�
   const bGone = await B.evaluate(() => !Store.students().some(s => s.name === '한소원'));
   ok('삭제 전파 (다른 기기에서도 사라짐)', bGone);
 
+  // 입회 레벨테스트 전파 + 예전 화면이 건너뛴 기록도 새 화면에서 한 번 더 받는지
+  await A.evaluate(() => Store.saveLevelTest({ id: 'LTSYNC', name: '입회아이', at: Date.now(), start: '240 3권', log: [] }));
+  await A.waitForTimeout(1500);
+  await B.evaluate(() => Sync.syncNow()); await B.waitForTimeout(900);
+  ok('A → B 입회테스트 전파', await B.evaluate(() => Store.levelTests({ pending: true }).some(t => t.id === 'LTSYNC')));
+  await B.evaluate(() => {
+    var d = JSON.parse(localStorage.getItem('gorae-academy-v1')); delete d.levelTests; localStorage.setItem('gorae-academy-v1', JSON.stringify(d));
+    var c = JSON.parse(localStorage.getItem('gorae-academy-sync')); c.fullPullV = 1; c.lastPulledAt = new Date(Date.now() + 1000).toISOString(); localStorage.setItem('gorae-academy-sync', JSON.stringify(c));
+  });
+  await B.reload({ waitUntil: 'domcontentloaded' }); await B.waitForTimeout(1500);
+  ok('예전 화면이 건너뛴 입회테스트도 받음', await B.evaluate(() => Store.levelTests().some(t => t.id === 'LTSYNC')));
+  await B.evaluate(() => { var c = JSON.parse(localStorage.getItem('gorae-academy-sync')); return c.fullPullV; }).then(v => ok('한 번만 다시 받도록 표시', v === 2, String(v)));
+
   // ============ 오프라인 → 복구 ============
   await fetch(API + '/fail?on=1');
   await B.evaluate(() => Store.saveStudent({ name: '오프라인학생', grade: '5학년', status: '등록생', days: ['월'], time: '3시' }));

@@ -25,6 +25,7 @@ node tests/resources-voca-install.test.mjs   # 학원자료실 · 보카 앱 설
 node tests/dashboard-brief.test.js            # 대시보드 · 학생 한눈에 보기 · 먼저 챙길 학생 · 학부모 피드백 · 할 일 기한 · 달력
 node tests/growth.test.js                      # 교재별 성장 분석표 · 점수가 학부모용에 새지 않는지 · 개선 추적
 node tests/shell.test.js                       # 메뉴 묶음 · 묶음 탭 · 원장/실장/강사/알바 보기 · 바탕화면 설치
+node tests/leveltest.test.js                   # 입회 레벨테스트 끝까지 풀기 · 명부 자동 올리기 · 정회원/일반회원/대기회원 등록
 node tests/pads.test.js                        # 대시보드 · 오늘 학습 앱 현황 (보카·스피킹·카드 모아 보기)
 node tests/dailynews.test.js                   # Daily News 탭 · 학생용 신문 페이지 · 호마다 파일이 다 있는지
 node tests/bundle-check.js                   # dist 단일 파일이 제대로 동작하는지

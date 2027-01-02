@@ -9,8 +9,12 @@
 var Store = (function () {
   var KEY = 'gorae-academy-v1';
 
-  var STATUS = ['등록생', '대기생', '휴원생', '퇴원생'];
-  var GRADES = ['1학년', '2학년', '3학년', '4학년', '5학년', '6학년', '중1', '중2', '중3'];
+  // 회원 분류. 저장되는 값은 예전 그대로 두고(출결·수강료·다른 앱이 '등록생' 을 기준으로 씁니다)
+  // 화면에 보이는 이름만 STATUS_LABEL 로 바꿉니다.
+  var STATUS = ['등록생', '일반회원', '대기생', '휴원생', '퇴원생'];
+  var STATUS_LABEL = { '등록생': '정회원', '대기생': '대기회원' };
+  function statusLabel(v) { return STATUS_LABEL[v] || v || ''; }
+  var GRADES = ['유치', '1학년', '2학년', '3학년', '4학년', '5학년', '6학년', '중1', '중2', '중3'];
   var FLAGS = ['지각', '외출', '조퇴'];
   // 결석 사유 빠른 선택 (직접 쓰기도 됩니다 → attendance.absentReason)
   var ABSENT_REASONS = ['아파서', '가족 일정', '학교 행사', '여행·체험학습', '연락 없음'];
@@ -80,7 +84,8 @@ var Store = (function () {
     boards: [],       // 학습 현황판 — 학생 1명당 1줄 (웨일 프로그램·본사 교재·보유 교재·주간 숙제)
     snContents: [],   // 슈퍼노바 교재 자료 (레벨 1개 = 1줄, 원장님이 파일로 한 번 불러옴)
     snPlans: [],      // 슈퍼노바 운영 계획 — 반별(수업 방식 A/B/C·단체 배정), 학생별(개별 시작 유닛)
-    snWorks: []       // 슈퍼노바 학생 풀이 결과 — 활동 1번 = 1줄
+    snWorks: [],      // 슈퍼노바 학생 풀이 결과 — 활동 1번 = 1줄
+    levelTests: []    // 입회 레벨테스트 — 테스트 1번 = 1줄. 회원으로 등록하면 studentId 가 붙습니다
   };
 
   var data = null;
@@ -96,7 +101,8 @@ var Store = (function () {
     resource: 'resources', news: 'newsItems', newsprog: 'newsProgress',
     grade: 'grades', counsel: 'counsels', point: 'points',
     board: 'boards',
-    sncontent: 'snContents', snplan: 'snPlans', snwork: 'snWorks'
+    sncontent: 'snContents', snplan: 'snPlans', snwork: 'snWorks',
+    leveltest: 'levelTests'
   };
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -352,6 +358,7 @@ var Store = (function () {
     kill(d.counsels, 'counsel', function (c) { return c.studentId === id; });
     kill(d.boards, 'board', function (b) { return b.studentId === id; });
     kill(d.snWorks || [], 'snwork', function (w) { return w.studentId === id; });
+    kill(d.levelTests, 'leveltest', function (t) { return t.studentId === id; });
     save(changed);
   }
   /** 특정 요일에 수업이 있는 등록생 */
@@ -1594,6 +1601,24 @@ var Store = (function () {
     return snUpsert('snWorks', 'snwork', rec);
   }
 
+  /* ---------- 입회 레벨테스트 ---------- */
+  /** opts: studentId, pending(아직 회원으로 등록하지 않은 것만). 최근에 본 순서 */
+  function levelTests(opts) {
+    opts = opts || {};
+    return alive(get().levelTests).filter(function (t) {
+      if (opts.studentId && t.studentId !== opts.studentId) return false;
+      if (opts.pending && t.studentId) return false;
+      return true;
+    }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+  }
+  function levelTest(id) { return snFind('levelTests', id); }
+  /** 같은 테스트를 다시 저장하면(채점·의견 수정) 연결된 학생은 그대로 두고 내용만 바꿉니다 */
+  function saveLevelTest(rec) {
+    var old = findRecord('leveltest', rec.id);
+    return snUpsert('levelTests', 'leveltest', Object.assign({ studentId: old ? old.studentId : '' }, rec));
+  }
+  function deleteLevelTest(id) { return softDelete('levelTests', 'leveltest', id); }
+
   /* ---------- 백업 / 복원 ---------- */
   function exportJson() { return JSON.stringify(get(), null, 2); }
   function importJson(text) {
@@ -1676,7 +1701,7 @@ var Store = (function () {
   migrateAttitudes();
 
   return {
-    STATUS: STATUS, GRADES: GRADES, FLAGS: FLAGS, ABSENT_REASONS: ABSENT_REASONS,
+    STATUS: STATUS, statusLabel: statusLabel, GRADES: GRADES, FLAGS: FLAGS, ABSENT_REASONS: ABSENT_REASONS,
     ATTITUDES: ATTITUDES, WEEKDAYS: WEEKDAYS, PAY_METHODS: PAY_METHODS,
     COUNSEL_WITH: COUNSEL_WITH, COUNSEL_CHANNELS: COUNSEL_CHANNELS, COUNSEL_TOPICS: COUNSEL_TOPICS,
     grades: grades, gradeRecord: gradeRecord, saveGrade: saveGrade, deleteGrade: deleteGrade,
@@ -1727,6 +1752,7 @@ var Store = (function () {
     markOnce: markOnce,
     board: board, saveBoard: saveBoard,
     snContent: snContent, saveSnContent: saveSnContent, snPlan: snPlan, saveSnPlan: saveSnPlan,
+    levelTests: levelTests, levelTest: levelTest, saveLevelTest: saveLevelTest, deleteLevelTest: deleteLevelTest,
     snWorks: snWorks, snWork: snWork, saveSnWork: saveSnWork,
     migratePatrols: migratePatrols, migrateSite: migrateSite,
     migrateAttitudes: migrateAttitudes
