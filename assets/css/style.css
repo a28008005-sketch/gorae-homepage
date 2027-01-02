@@ -727,6 +727,17 @@ div.fld input[type=file]{font-size:13px;color:var(--ink);font-weight:400}
 
 /* ---------- 도서 대여 · 탭 / 학생별 독서 현황 / 워크시트 자료실 ---------- */
 .lib-tabs{display:inline-flex;margin-bottom:0}
+/* 도서관 운영 안내 탭 */
+.lib-guide .card{margin-bottom:16px}
+.lp-list{margin:0;padding-left:18px;line-height:1.7}
+.lp-list li{margin:3px 0}
+.lp-steps{margin:0;padding-left:22px;line-height:1.7}
+.lp-steps li{margin:6px 0}
+.lp-dot{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.lp-copy{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+.lp-copy-h{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#f6f8fa;border-bottom:1px solid var(--line)}
+.lp-copy-h .sp{flex:1}
+.lp-text{margin:0;padding:12px;white-space:pre-wrap;word-break:keep-all;font-family:inherit;font-size:13.5px;line-height:1.65}
 .lib-badge{display:inline-block;min-width:18px;padding:0 6px;border-radius:99px;background:var(--warn-soft);color:#8a6226;font-size:11px;font-weight:700;line-height:18px;margin-left:4px}
 .seg button.on .lib-badge{background:#fff;color:#8a6226}
 .lib-ws{display:flex;flex-direction:column;align-items:flex-start;gap:4px}

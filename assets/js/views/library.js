@@ -2,7 +2,7 @@
 window.Views = window.Views || {};
 Views.library = (function () {
 
-  var tab = 'books';    // books: 도서 목록·대여 | students: 학생별 독서 현황 | sheets: 워크시트 자료실
+  var tab = 'books';    // books: 도서 목록·대여 | students: 학생별 독서 현황 | sheets: 워크시트 자료실 | guide: 도서관 운영 안내
   var filter = { q: '', category: '', state: 'all' };  // state: all | out | overdue | in
   var sf = { q: '', classId: '', level: '', br: 'all' }; // 학생별 현황 거르기 — br: all | waiting | done
   var wf = { q: '', level: 0, src: '' };                 // 자료실 거르기 — src: file | link | auto
@@ -341,6 +341,22 @@ Views.library = (function () {
   }
 
   /* ---------- 대여 ---------- */
+  /**
+   * 이 학생이 전에 빌렸던 같은 책 기록 (최근 것 먼저).
+   * 같은 책이 여러 권이어도 잡히도록 ISBN 이나 제목이 같으면 같은 책으로 봅니다.
+   */
+  function readBefore(b, studentId) {
+    var isbn = Books.normIsbn(b.isbn || '');
+    var title = String(b.title || '').trim().toLowerCase();
+    return Store.loans({ studentId: studentId }).filter(function (l) {
+      var x = Store.book(l.bookId);
+      if (!x) return false;
+      if (x.id === b.id) return true;
+      if (isbn && Books.normIsbn(x.isbn || '') === isbn) return true;
+      return !!title && String(x.title || '').trim().toLowerCase() === title;
+    });
+  }
+
   function openLend(bookId) {
     var b = Store.book(bookId);
     if (!b) return;
@@ -371,10 +387,16 @@ Views.library = (function () {
         w.querySelector('#l-stu').addEventListener('change', function (e) {
           var s = Store.student(e.target.value);
           var c = levelCheck(b, s);
-          w.querySelector('#l-lvcheck').innerHTML = !s ? '' : c
+          var before = s ? readBefore(b, s.id) : [];
+          w.querySelector('#l-lvcheck').innerHTML = (!s ? '' : c
             ? '<span class="tag ' + c.tag + '">' + (c.tag === 'warn' ? '레벨 확인' : c.tag === 'ok' ? '레벨 적합' : '쉬운 책') + '</span> ' +
               '<span class="hint">' + U.esc(c.text) + '</span>'
-            : '<span class="hint">' + U.esc(s.name) + ' 학생은 권장 도서 레벨이 아직 정해지지 않았습니다. [학생별 독서 현황] 탭에서 정할 수 있습니다.</span>';
+            : '<span class="hint">' + U.esc(s.name) + ' 학생은 권장 도서 레벨이 아직 정해지지 않았습니다. [학생별 독서 현황] 탭에서 정할 수 있습니다.</span>') +
+            (before.length
+              ? '<div style="margin-top:8px"><span class="tag blue">이미 읽은 책</span> <span class="hint">' + U.esc(s.name) + ' 학생이 ' +
+                  before.length + '번 빌렸던 책입니다 (마지막 ' + U.esc(before[0].outDate) + ').' +
+                  (before.length >= 2 ? ' 같은 레벨의 다른 책도 함께 권해 보세요.' : ' 다시 읽는 것도 좋습니다.') + '</span></div>'
+              : '');
         });
         w.querySelector('#l-save').addEventListener('click', function () {
           var sid = w.querySelector('#l-stu').value;
@@ -614,7 +636,23 @@ Views.library = (function () {
   }
 
   /* ---------- 라벨 출력 ---------- */
+  // 라벨지 규격·위치 맞추기 값은 이 컴퓨터에 기억해 둡니다 (프린터마다 밀리는 정도가 달라서)
+  var LABEL_PREF_KEY = 'gorae.labelPrefs';
+  function labelPrefs() {
+    var d = { sheet: '4x10', dx: 0, dy: 0, color: false, barcode: true, title: true };
+    try {
+      var v = JSON.parse(localStorage.getItem(LABEL_PREF_KEY) || '{}');
+      Object.keys(d).forEach(function (k) { if (v[k] !== undefined) d[k] = v[k]; });
+    } catch (e) { /* 기억된 값이 없거나 깨졌으면 기본값 */ }
+    if (!Books.SHEETS[d.sheet]) d.sheet = '4x10';
+    return d;
+  }
+  function saveLabelPrefs(p) {
+    try { localStorage.setItem(LABEL_PREF_KEY, JSON.stringify(p)); } catch (e) { /* 저장 못 해도 인쇄는 됩니다 */ }
+  }
+
   function openLabels(preset) {
+    var pref = labelPrefs();
     var today = U.ymd();
     var groups = {
       preset: preset || null,
@@ -639,15 +677,27 @@ Views.library = (function () {
             }).join('') + '</select></label>' +
           '<label class="fld">라벨지<select id="lb-sheet">' +
             Object.keys(Books.SHEETS).map(function (k) {
-              return '<option value="' + k + '"' + (k === '4x10' ? ' selected' : '') + '>' + Books.SHEETS[k].name + '</option>';
+              return '<option value="' + k + '"' + (k === pref.sheet ? ' selected' : '') + '>' + Books.SHEETS[k].name + '</option>';
             }).join('') + '</select></label>' +
           '<label class="fld">이미 쓴 칸<input type="number" id="lb-skip" min="0" value="0"></label>' +
         '</div>' +
         '<div class="row" style="margin-top:10px">' +
-          '<label class="check on" style="display:inline-flex"><input type="checkbox" id="lb-bc" checked>바코드 넣기</label>' +
-          '<label class="check on" style="display:inline-flex"><input type="checkbox" id="lb-title" checked>책 제목 넣기</label>' +
+          '<label class="check' + (pref.barcode ? ' on' : '') + '" style="display:inline-flex"><input type="checkbox" id="lb-bc"' + (pref.barcode ? ' checked' : '') + '>바코드 넣기</label>' +
+          '<label class="check' + (pref.title ? ' on' : '') + '" style="display:inline-flex"><input type="checkbox" id="lb-title"' + (pref.title ? ' checked' : '') + '>책 제목 넣기</label>' +
+          '<label class="check' + (pref.color ? ' on' : '') + '" style="display:inline-flex"><input type="checkbox" id="lb-color"' + (pref.color ? ' checked' : '') + '>레벨 색 띠 (컬러 프린터)</label>' +
+          '<label class="check" style="display:inline-flex"><input type="checkbox" id="lb-border">칸 테두리도 인쇄 (위치 맞추기용)</label>' +
           '<span class="hint" id="lb-info"></span>' +
         '</div>' +
+        '<div class="row" style="margin-top:10px;align-items:flex-end">' +
+          '<label class="fld" style="max-width:190px">위치 맞추기 · 가로 (mm)<input type="number" id="lb-dx" step="0.5" min="-20" max="20" value="' + pref.dx + '"></label>' +
+          '<label class="fld" style="max-width:190px">위치 맞추기 · 세로 (mm)<input type="number" id="lb-dy" step="0.5" min="-20" max="20" value="' + pref.dy + '"></label>' +
+          '<span class="hint" style="flex:1;min-width:200px">인쇄가 라벨 칸보다 오른쪽으로 밀렸으면 가로에 -1, 아래로 밀렸으면 세로에 -1처럼 반대쪽으로 적으세요. 이 컴퓨터에 기억됩니다.</span>' +
+        '</div>' +
+        '<p class="hint" id="lb-colors" style="margin:8px 0 0">' +
+          [1, 2, 3, 4, 5].map(function (n) {
+            var c = Books.LEVEL_COLORS[n];
+            return '<span style="display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;background:' + c.hex + '"></span> Lv' + n + ' ' + c.name;
+          }).join(' · ') + ' — 책장 색 스티커도 같은 색으로 붙이면 제자리를 찾기 쉽습니다.</p>' +
         '<div class="ws-frame" style="margin-top:12px"><iframe id="lb-if" title="라벨 미리보기"></iframe></div>' +
         '<p class="hint" style="margin-top:10px">인쇄 창에서 <b>A4 · 배율 100%(실제 크기) · 여백 없음</b>으로 뽑으세요. ' +
           '라벨지마다 칸 위치가 조금씩 달라서, 처음에는 <b>일반 종이에 한 장 뽑아 라벨지에 겹쳐 비춰 보고</b> 맞는 규격을 고르시길 권합니다. ' +
@@ -666,19 +716,26 @@ Views.library = (function () {
           var pages = Math.max(1, Math.ceil((l.length + skip) / (sh.cols * sh.rows)));
           $('#lb-info').textContent = l.length + '장 · A4 ' + pages + '쪽' +
             (all.length > l.length ? ' · 청구기호 없는 ' + (all.length - l.length) + '권은 빠집니다' : '');
+          var p = {
+            sheet: $('#lb-sheet').value,
+            dx: parseFloat($('#lb-dx').value) || 0, dy: parseFloat($('#lb-dy').value) || 0,
+            color: $('#lb-color').checked, barcode: $('#lb-bc').checked, title: $('#lb-title').checked
+          };
+          saveLabelPrefs(p);
           $('#lb-if').srcdoc = Books.labelsHtml(l, {
-            sheet: $('#lb-sheet').value, skip: skip,
-            barcode: $('#lb-bc').checked, title: $('#lb-title').checked
+            sheet: p.sheet, skip: skip,
+            barcode: p.barcode, title: p.title, color: p.color,
+            border: $('#lb-border').checked, dx: p.dx, dy: p.dy
           });
           $('#lb-print').disabled = !l.length;
         }
-        ['#lb-who', '#lb-sheet', '#lb-skip', '#lb-bc', '#lb-title'].forEach(function (s) {
+        ['#lb-who', '#lb-sheet', '#lb-skip', '#lb-bc', '#lb-title', '#lb-color', '#lb-border', '#lb-dx', '#lb-dy'].forEach(function (s) {
           $(s).addEventListener('change', function (e) {
             if (e.target.type === 'checkbox') e.target.parentNode.classList.toggle('on', e.target.checked);
             draw();
           });
         });
-        $('#lb-skip').addEventListener('input', draw);
+        ['#lb-skip', '#lb-dx', '#lb-dy'].forEach(function (s) { $(s).addEventListener('input', draw); });
         $('#lb-print').addEventListener('click', function () {
           var f = $('#lb-if');
           f.contentWindow.focus();
@@ -888,6 +945,7 @@ Views.library = (function () {
       '<button data-tab="students"' + (tab === 'students' ? ' class="on"' : '') + '>학생별 독서 현황' +
         (waiting ? ' <span class="lib-badge">' + waiting + '</span>' : '') + '</button>' +
       '<button data-tab="sheets"' + (tab === 'sheets' ? ' class="on"' : '') + '>워크시트 자료실</button>' +
+      '<button data-tab="guide"' + (tab === 'guide' ? ' class="on"' : '') + '>도서관 운영 안내</button>' +
     '</div>';
   }
 
@@ -904,12 +962,19 @@ Views.library = (function () {
     el.appendChild(root);
     if (tab === 'students') renderStudents(root);
     else if (tab === 'sheets') renderSheets(root);
+    else if (tab === 'guide') renderGuide(root);
     else renderBooks(root);
     root.insertAdjacentHTML('afterbegin', tabsHtml());
     UI.on(root, '[data-tab]', 'click', function (e, btn) {
       tab = btn.getAttribute('data-tab');
       render(host);
     });
+  }
+
+  /* ---------- 탭 4: 도서관 운영 안내 (기획안 · 원서 정리 순서) ---------- */
+  function renderGuide(el) {
+    el.innerHTML = '<div style="margin-top:16px">' + LibraryPlan.html() + '</div>';
+    LibraryPlan.mount(el);
   }
 
   /* ---------- 탭 2: 학생별 독서 현황 ---------- */
